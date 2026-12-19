@@ -21,8 +21,10 @@ export default function PhotoModal({ photo, onDismiss }: PhotoModalProps) {
         <figcaption className={classes.caption}>
           <h2>{title}</h2>
           <p className={classes.date}>
-            {polish ? "Rok wykonania zdjęcia" : "Year the photo was taken"}:{" "}
-            {photo.year}
+            {polish
+              ? "Rok z archiwalnego podpisu"
+              : "Year in the original caption"}{" "}
+            ·&nbsp;{photo.year}
           </p>
           <h3>{polish ? "Ciekawostka" : "Fun fact"}</h3>
           <p>{photo.info[language]}</p>
