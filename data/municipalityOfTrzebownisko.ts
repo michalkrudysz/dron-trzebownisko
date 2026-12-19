@@ -722,66 +722,149 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
     materials: [
       {
         src: terliczkaChurch2017,
-        alt: { PL: "zdjęcie portu lotniczego", EN: "photo of the airport" },
+        alt: {
+          PL: "Sanktuarium św. Ojca Pio i dzwonnica w Terliczce",
+          EN: "The Shrine of St Padre Pio and its bell tower in Terliczka",
+        },
         year: 2017,
         info: {
-          PL: "Port lotniczy Rzeszów-Jasionka był pierwszym w Polsce, który wprowadził bezkontaktowe bramki bezpieczeństwa.",
-          EN: "Rzeszów-Jasionka Airport was the first in Poland to introduce contactless security gates.",
+          PL: "Dwa biegi schodów prowadzą do kościoła Matki Bożej Fatimskiej na piętrze. Na parterze mieści się kaplica św. Ojca Pio z jego relikwiami.",
+          EN: "Two flights of steps lead up to the church dedicated to Our Lady of Fatima. The chapel of St Padre Pio on the ground floor houses his relics.",
         },
+        sources: [
+          {
+            label: "Niedziela Rzeszowska",
+            url: "https://rzeszow.niedziela.pl/artykul/157793/nd/Terliczka-%E2%80%93-pierwsza-parafia-nowej-diecezji",
+          },
+          {
+            label: "Gmina Trzebownisko · PDF 132",
+            url: "https://trzebownisko.pl/wp-content/uploads/2024/12/Trzebownisko-Odkrywamy-dziedzictwo.pdf#page=132",
+          },
+        ],
       },
       {
         src: terliczkaFootbridge2017,
-        alt: { PL: "zdjęcie portu lotniczego", EN: "photo of the airport" },
+        alt: {
+          PL: "Wisząca kładka nad Wisłokiem w Terliczce widziana z boku",
+          EN: "Side view of the suspension footbridge over the Wisłok in Terliczka",
+        },
         year: 2017,
         info: {
-          PL: "Port lotniczy Rzeszów-Jasionka był pierwszym w Polsce, który wprowadził bezkontaktowe bramki bezpieczeństwa.",
-          EN: "Rzeszów-Jasionka Airport was the first in Poland to introduce contactless security gates.",
+          PL: "Kładka nad Wisłokiem w Terliczce powstała w latach 60. XX wieku. Przed II wojną światową w tym miejscu kursował prom linowy.",
+          EN: "The footbridge over the Wisłok in Terliczka was built in the 1960s. Before the Second World War, a cable ferry carried people across the river here.",
         },
+        sources: [
+          {
+            label: "Gmina Trzebownisko · PDF 109",
+            url: "https://trzebownisko.pl/wp-content/uploads/2026/09/Trzebownisko-Odkrywamy-Dziedzictwo-Wydanie-rozszerzone.pdf#page=109",
+          },
+          {
+            label: "Gmina Trzebownisko · PDF 42",
+            url: "https://trzebownisko.pl/wp-content/uploads/2026/09/Trzebownisko-Odkrywamy-Dziedzictwo-Wydanie-rozszerzone.pdf#page=42",
+          },
+        ],
       },
       {
         src: terliczkaHighwayInterchange2017,
-        alt: { PL: "zdjęcie portu lotniczego", EN: "photo of the airport" },
+        alt: {
+          PL: "Pętle węzła Rzeszów Wschód koło Terliczki",
+          EN: "Loop ramps at the Rzeszów Wschód interchange near Terliczka",
+        },
         year: 2017,
         info: {
-          PL: "Port lotniczy Rzeszów-Jasionka był pierwszym w Polsce, który wprowadził bezkontaktowe bramki bezpieczeństwa.",
-          EN: "Rzeszów-Jasionka Airport was the first in Poland to introduce contactless security gates.",
+          PL: "Węzeł łączący A4, S19 i DK97 ma układ zwany „podwójną trąbką”. Jedną pętlę widać na pierwszym planie, drugą w głębi po prawej.",
+          EN: "The A4, S19 and DK97 meet at a double trumpet interchange. One loop fills the foreground, and the other is visible in the distance on the right.",
         },
+        sources: [
+          {
+            label: "Generalna Dyrekcja Dróg Krajowych i Autostrad",
+            url: "https://www.gov.pl/web/gddkia/a4-rzeszow-polnoc---rzeszow-wschod",
+          },
+          {
+            label: "GDDKiA, Oddział w Rzeszowie",
+            url: "https://www.gov.pl/web/gddkia-rzeszow/uwaga-kierowcy-czasowe-zamkniecie-dk9-w-m-rudna-mala",
+          },
+        ],
       },
       {
         src: terliczkaWaterfall2017,
-        alt: { PL: "zdjęcie portu lotniczego", EN: "photo of the airport" },
+        alt: {
+          PL: "Piana u stóp przelewu zbiornika Terliczka, widok z góry",
+          EN: "Foam at the foot of the spillway at Terliczka Reservoir, seen from above",
+        },
         year: 2017,
         info: {
-          PL: "Port lotniczy Rzeszów-Jasionka był pierwszym w Polsce, który wprowadził bezkontaktowe bramki bezpieczeństwa.",
-          EN: "Rzeszów-Jasionka Airport was the first in Poland to introduce contactless security gates.",
+          PL: "Tędy ze zbiornika Terliczka odpływa nadmiar wody. Około 150 metrów dalej Mrowla, zwana też Czarną, wpada do Wisłoka.",
+          EN: "Excess water flows out of Terliczka Reservoir here. About 150 metres downstream, the Mrowla, also known as the Czarna, joins the Wisłok.",
         },
+        sources: [
+          {
+            label: "BIP Miasta Rzeszowa · PDF 138",
+            url: "https://bip.erzeszow.pl/static/img/k02/FP/ROF/StaryBIP%20do%20przeniesienia/wody%2030%2007%202015/Studium%20programowo-przestrzenne%20w%20zakresie%20odprowadzania%20w%C3%B3d%20opadowych%20ROF_30_07_2017_cz.1.pdf#page=138",
+          },
+          {
+            label: "Gmina Trzebownisko · PDF 22",
+            url: "https://trzebownisko.pl/wp-content/uploads/2025/12/PROJEKT-PROGNOZY-ODDZIALYWANIA-NA-SRODOWISKO.pdf#page=22",
+          },
+        ],
       },
       {
         src: terliczkaWaterfall2017_2,
-        alt: { PL: "zdjęcie portu lotniczego", EN: "photo of the airport" },
+        alt: {
+          PL: "Przelew zapory zbiornika Terliczka widziany od strony odpływu",
+          EN: "The spillway at Terliczka Reservoir seen from downstream",
+        },
         year: 2017,
         info: {
-          PL: "Port lotniczy Rzeszów-Jasionka był pierwszym w Polsce, który wprowadził bezkontaktowe bramki bezpieczeństwa.",
-          EN: "Rzeszów-Jasionka Airport was the first in Poland to introduce contactless security gates.",
+          PL: "Zapora czołowa zbiornika Terliczka ma trzy metry wysokości. Między betonowymi ścianami przelewu woda spływa szeroką, równą kurtyną.",
+          EN: "The dam at Terliczka Reservoir is three metres high. Water falls in a broad, even curtain between the concrete walls of the spillway.",
         },
+        sources: [
+          {
+            label: "BIP Miasta Rzeszowa · PDF 138",
+            url: "https://bip.erzeszow.pl/static/img/k02/FP/ROF/StaryBIP%20do%20przeniesienia/wody%2030%2007%202015/Studium%20programowo-przestrzenne%20w%20zakresie%20odprowadzania%20w%C3%B3d%20opadowych%20ROF_30_07_2017_cz.1.pdf#page=138",
+          },
+        ],
       },
       {
         src: terliczkaWaterfall2017_3,
-        alt: { PL: "zdjęcie portu lotniczego", EN: "photo of the airport" },
+        alt: {
+          PL: "Zbiornik Terliczka widziany znad przelewu zapory",
+          EN: "Terliczka Reservoir seen from above the spillway",
+        },
         year: 2017,
         info: {
-          PL: "Port lotniczy Rzeszów-Jasionka był pierwszym w Polsce, który wprowadził bezkontaktowe bramki bezpieczeństwa.",
-          EN: "Rzeszów-Jasionka Airport was the first in Poland to introduce contactless security gates.",
+          PL: "Zbiornik Terliczka zajmuje niespełna cztery hektary i może pomieścić około 76 milionów litrów wody.",
+          EN: "Terliczka Reservoir covers just under four hectares and can hold about 76 million litres of water.",
         },
+        sources: [
+          {
+            label: "Gmina Trzebownisko · PDF 72",
+            url: "https://trzebownisko.pl/wp-content/uploads/2024/12/Program-Ochrony-Srodowiska-na-lata-2024-2027-dla-Gminy-Trzebownisko-z-perspektywa-na-lata-2028-2031.pdf#page=72",
+          },
+          {
+            label: "BIP Miasta Rzeszowa · PDF 138",
+            url: "https://bip.erzeszow.pl/static/img/k02/FP/ROF/StaryBIP%20do%20przeniesienia/wody%2030%2007%202015/Studium%20programowo-przestrzenne%20w%20zakresie%20odprowadzania%20w%C3%B3d%20opadowych%20ROF_30_07_2017_cz.1.pdf#page=138",
+          },
+        ],
       },
       {
         src: terliczkaFootbridge2019,
-        alt: { PL: "zdjęcie portu lotniczego", EN: "photo of the airport" },
+        alt: {
+          PL: "Kładka nad Wisłokiem w Terliczce widziana pionowo z góry",
+          EN: "The footbridge over the Wisłok in Terliczka seen from directly above",
+        },
         year: 2017,
         info: {
-          PL: "Port lotniczy Rzeszów-Jasionka był pierwszym w Polsce, który wprowadził bezkontaktowe bramki bezpieczeństwa.",
-          EN: "Rzeszów-Jasionka Airport was the first in Poland to introduce contactless security gates.",
+          PL: "Podczas powodzi w maju 2010 roku Wisłok sięgnął pomostu kładki w Terliczce. Na zdjęciu lotniczym z tamtych dni przebieg zalanych brzegów można rozpoznać po koronach drzew.",
+          EN: "During the May 2010 flood, the Wisłok rose to the deck of the Terliczka footbridge. In an aerial photograph from the flood, the treetops trace the submerged riverbanks.",
         },
+        sources: [
+          {
+            label: "Gmina Trzebownisko · PDF 379",
+            url: "https://trzebownisko.pl/wp-content/uploads/2024/12/Trzebownisko-Odkrywamy-dziedzictwo.pdf#page=379",
+          },
+        ],
       },
     ],
   },
