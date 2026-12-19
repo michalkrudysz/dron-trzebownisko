@@ -4,6 +4,7 @@ import QUESTIONS from "../../data/questions";
 import Question from "../components/Question";
 import QuizEnd from "../components/QuizEnd";
 import type { Result } from "../types/quiz";
+import { previewSources, quizPhotoSizes } from "../utils/previewSources";
 import Loading from "./Loading";
 
 export default function Quiz() {
@@ -16,6 +17,8 @@ export default function Quiz() {
     let active = true;
     const images = QUESTIONS.map(({ image }) => {
       const photo = new Image();
+      photo.sizes = quizPhotoSizes;
+      photo.srcset = previewSources(image) ?? "";
       photo.src = image;
       return photo.decode();
     });

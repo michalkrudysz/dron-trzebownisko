@@ -380,20 +380,26 @@ test("loads small previews and opens the original only on request", async ({
     if (request.resourceType() === "image") requests.add(request.url());
   });
 
-  for (const path of ["/discover", "/portfolio"]) {
-    await page.goto(path);
-    const preview = page.locator("main button[aria-haspopup=dialog]").first();
-    const { original, selected } = await preview
-      .locator("img")
-      .evaluate(async (img) => {
-        if (!(img instanceof HTMLImageElement))
-          throw new Error("Missing preview");
-        await img.decode();
-        return { original: img.src, selected: img.currentSrc };
-      });
+  async function expectPreview(image: Locator) {
+    const { original, selected } = await image.evaluate(async (img) => {
+      if (!(img instanceof HTMLImageElement))
+        throw new Error("Missing preview");
+      await img.decode();
+      return { original: img.src, selected: img.currentSrc };
+    });
 
     expect(selected).toMatch(/\.webp$/);
     expect(requests.has(original)).toBe(false);
+    return original;
+  }
+
+  await page.goto("/quiz");
+  await expectPreview(page.getByRole("main").getByRole("img"));
+
+  for (const path of ["/discover", "/portfolio"]) {
+    await page.goto(path);
+    const preview = page.locator("main button[aria-haspopup=dialog]").first();
+    const original = await expectPreview(preview.locator("img"));
     await preview.click();
     const image = page.getByRole("dialog").locator("figure img");
     await expect(image).toHaveJSProperty("currentSrc", original);

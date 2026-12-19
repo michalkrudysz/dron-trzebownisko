@@ -18,3 +18,6 @@ const variants = new Map(
 export function previewSources(src: string) {
   return variants.get(src);
 }
+
+export const quizPhotoSizes =
+  "(min-width: 60rem) min(50vw, 39rem), (max-height: 27rem) 53svh, min(94vw, 34rem)";
