@@ -390,7 +390,7 @@ test("loads small previews and opens the original only on request", async ({
 
     expect(selected).toMatch(/\.webp$/);
     expect(requests.has(original)).toBe(false);
-    return original;
+    return { original, selected };
   }
 
   await page.goto("/quiz");
@@ -399,11 +399,19 @@ test("loads small previews and opens the original only on request", async ({
   for (const path of ["/discover", "/portfolio"]) {
     await page.goto(path);
     const preview = page.locator("main button[aria-haspopup=dialog]").first();
-    const original = await expectPreview(preview.locator("img"));
-    await preview.click();
+    const { original, selected } = await expectPreview(preview.locator("img"));
     const image = page.getByRole("dialog").locator("figure img");
+    await page.route(original, (route) => route.abort(), { times: 1 });
+    await preview.click();
+    await expect(image).toHaveJSProperty("currentSrc", selected);
+    await expect(image).toHaveJSProperty("complete", true);
+    const fallback = await bounds(image);
+    await page.keyboard.press("Escape");
+
+    await preview.click();
     await expect(image).toHaveJSProperty("currentSrc", original);
     await expect(image).toHaveJSProperty("complete", true);
+    expect(await bounds(image)).toEqual(fallback);
     expect(requests.has(original)).toBe(true);
     await page.keyboard.press("Escape");
   }

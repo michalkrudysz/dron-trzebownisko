@@ -6,10 +6,15 @@ import classes from "./PhotoModal.module.scss";
 
 type PhotoModalProps = {
   photo: Photo;
+  preview: string;
   onDismiss: () => void;
 };
 
-export default function PhotoModal({ photo, onDismiss }: PhotoModalProps) {
+export default function PhotoModal({
+  photo,
+  preview,
+  onDismiss,
+}: PhotoModalProps) {
   const { language } = useLanguage();
   const title = photo.alt[language];
   const polish = language === "PL";
@@ -17,7 +22,17 @@ export default function PhotoModal({ photo, onDismiss }: PhotoModalProps) {
   return (
     <Dialog mount="photo" label={title} onDismiss={onDismiss}>
       <figure className={classes.photo} tabIndex={0} aria-label={title}>
-        <img src={photo.src} alt={title} />
+        <img
+          width="1920"
+          height="1080"
+          style={{ backgroundImage: preview ? `url("${preview}")` : undefined }}
+          src={photo.src}
+          alt={title}
+          onError={({ currentTarget }) => {
+            if (preview && currentTarget.src !== preview)
+              currentTarget.src = preview;
+          }}
+        />
         <figcaption className={classes.caption}>
           <h2>{title}</h2>
           <p className={classes.date}>

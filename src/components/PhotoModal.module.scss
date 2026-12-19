@@ -13,6 +13,7 @@
     height: auto;
     max-height: var(--available);
     object-fit: contain;
+    background: center / contain no-repeat;
   }
 }
 
@@ -57,7 +58,7 @@
       align-self: start;
       height: 100%;
       max-height: calc(var(--available) - 2px);
-      background: #070b10;
+      background-color: #070b10;
     }
   }
 

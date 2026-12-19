@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { Photo } from "../../data/photos";
 import { useLanguage } from "../store/language/languageContext";
 import { previewSources } from "../utils/previewSources";
@@ -9,7 +9,8 @@ type PhotoButtonProps = { photo: Photo; eager?: boolean };
 
 export function PhotoButton({ photo, eager = false }: PhotoButtonProps) {
   const { language } = useLanguage();
-  const [isOpen, setIsOpen] = useState(false);
+  const image = useRef<HTMLImageElement>(null);
+  const [preview, setPreview] = useState<string | null>(null);
 
   return (
     <>
@@ -17,9 +18,10 @@ export function PhotoButton({ photo, eager = false }: PhotoButtonProps) {
         type="button"
         className={classes.preview}
         aria-haspopup="dialog"
-        onClick={() => setIsOpen(true)}
+        onClick={() => setPreview(image.current?.currentSrc ?? "")}
       >
         <img
+          ref={image}
           loading={eager ? "eager" : "lazy"}
           sizes={
             eager
@@ -32,8 +34,12 @@ export function PhotoButton({ photo, eager = false }: PhotoButtonProps) {
           src={photo.src}
         />
       </button>
-      {isOpen && (
-        <PhotoModal photo={photo} onDismiss={() => setIsOpen(false)} />
+      {preview !== null && (
+        <PhotoModal
+          photo={photo}
+          preview={preview}
+          onDismiss={() => setPreview(null)}
+        />
       )}
     </>
   );
