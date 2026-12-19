@@ -111,6 +111,7 @@ for (const language of ["PL", "EN"]) {
           [320, 568, 150],
           [320, 568, 200],
           [568, 320, 200],
+          [576, 320, 200],
         ] satisfies [number, number, number][]) {
           await page.setViewportSize({ width, height });
           await page.evaluate(async (percent) => {
