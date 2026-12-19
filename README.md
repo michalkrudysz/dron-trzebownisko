@@ -1,173 +1,66 @@
-# DronTrzebownisko.pl Interactive Portfolio
+# DronTrzebownisko.pl
 
-## Project Overview
+Michał Krudysz’s aerial photography and film portfolio. Visitors can explore nine villages in the municipality of Trzebownisko, browse photos, play six films, read client references and take a quiz about Jasionka. The site supports Polish and English.
 
-DronTrzebownisko is an interactive web application showcasing drone photography, video editing, and videography services. It presents a comprehensive portfolio through dynamic references, personalized modals, and galleries of photos and videos. The application features location-based content filtering, multilingual support, and an interactive quiz about the Trzebownisko municipality.
+## Run locally
 
-## Technology Stack
+Use Node.js 24 and npm 11. If you have nvm, run `nvm install` in the project directory to select the version in `.nvmrc`.
 
-### Core Technologies
-- **TypeScript 7** - Strict type checking for the application, content, tooling and tests
-- **React 18** - User interface components written in TSX
-- **React Router 6** - For client-side routing
-- **Vite** - Modern build tool and development server
-- **SCSS/Sass** - CSS preprocessor for styling
-- **Context API** - For state management (e.g., language settings)
-
-### Dependencies
-- `react-dom` - React rendering for web browsers
-- `react-helmet` - For managing document head metadata
-- `react-lazy-load-image-component` - For efficient image loading
-- `react-lazyload` - For component lazy loading
-- `react-router-dom` - For routing implementation
-- `react-select` - For enhanced select components
-- `react-window` - For efficient rendering of large lists
-
-### Development Tools
-- **ESLint** and **typescript-eslint** - Type-aware linting and React checks
-- **Playwright** - Browser regression tests against a production build
-- **Sass** - For SCSS compilation
-- **File-loader** - For loading static assets
-
-## Project Structure
-
-```
-dron-trzebownisko/
-│
-├── public/              # Public static assets
-├── src/                 # Source code
-│   ├── assets/          # Images, videos, icons
-│   ├── components/      # Reusable components
-│   ├── pages/           # Page components
-│   ├── store/           # State management
-│   │   └── language/    # Language context
-│   ├── types/           # Shared UI types
-│   ├── utils/           # Utility functions
-│   └── main.tsx         # Application entry point
-│
-├── data/                # Typed content and data models
-├── tests/               # Playwright tests
-└── docs/                # Documentation and assets
+```sh
+git clone --branch dev https://github.com/michalkrudysz/dron-trzebownisko.git
+cd dron-trzebownisko
+npm ci
+npm run dev
 ```
 
-## Features
+Open the local address Vite prints in the terminal, usually [localhost:5173](http://localhost:5173/). When working in an existing checkout, start with `npm ci`. To restart the site with the same dependencies, run `npm run dev`.
 
-- **Dynamic References** - The homepage rotates three references every 2.5 seconds. Click one to open its document.
-- **Language Switching** - Toggle between Polish and English interfaces with localStorage persistence
-- **Custom Video Players** - Feature-rich video players with play/pause, timeline scrubbing, skip controls, and progress tracking
-- **Location-based Content Filtering** - Filter photo gallery by specific locations
-- **Interactive Quiz** - Educational quiz about Trzebownisko with timed questions, answer validation, and final score summary
-- **Loading Animation** - Animated drone with spinning propellers during content loading
-- **Responsive Design** - Optimized for various devices and screen sizes
-- **Dynamic Content Loading** - All content loaded from external data files for easy updates
+## Check a change
 
-## Screenshots
-
-### Website Mockup
-![Website mockup](docs/assets/mockup.jpg "Website mockup")
-
-### Features Demonstration
-
-#### Homepage
-![Homepage](docs/assets/1.gif "Homepage")
-
-#### Portfolio Page
-![Portfolio page](docs/assets/2.gif "Portfolio page")
-
-#### Content Filtering
-![Content filtering and municipality tour page](docs/assets/3.gif "Content filtering and municipality tour page")
-
-#### Quiz Page
-![Quiz page](docs/assets/4.gif "Quiz page")
-
-#### References Page
-![References page](docs/assets/5.gif "References page")
-
-## Installation and Setup
-
-### Prerequisites
-
-The project has been tested with Node.js 24 LTS and npm 11.
-
-### Installation Steps
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/michalkrudysz/dron-trzebownisko.git
-   cd dron-trzebownisko
-   git switch dev
-   ```
-
-2. **Install dependencies**
-   ```bash
-   npm ci
-   ```
-
-3. **Start development server**
-   ```bash
-   npm run dev
-   ```
-   The application will be available at `http://localhost:5173/`
-
-4. **Build for production**
-   ```bash
-   npm run build
-   ```
-   Production files will be generated in the `dist/` directory
-
-5. **Preview production build**
-   ```bash
-   npm run preview
-   ```
-
-## Development Guide
-
-### Available Scripts
-
-- `npm run dev` - Start development server
-- `npm run typecheck` - Check the browser and tooling projects with `tsc -b`
-- `npm run build` - Type-check both projects and bundle the app with Vite
-- `npm run lint` - Run type-aware ESLint checks with zero warnings allowed
-- `npm test` - Build the app and run browser regression tests
-- `npm run preview` - Preview production build
-
-### TypeScript conventions
-
-`tsconfig.app.json` covers `src/` and `data/`. `tsconfig.node.json` covers the tool configuration files and browser tests. Both inherit `strict`, `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes` from `tsconfig.json`.
-
-The browser project uses `skipLibCheck` because React Router 6.23.1 has conflicting declarations for optional route properties. TypeScript still checks how application code uses those types.
-
-Use `T[]` or `readonly T[]` for arrays and narrow unions before accessing variant-specific fields. For example, `UserAnswer` is `string | null`, where `null` records a skipped question. ESLint rejects type assertions, non-null assertions and explicit `any`.
-
-The [TypeScript compatibility setup](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-6-0) gives `tsc` the TypeScript 7 compiler and provides the TypeScript 6 API to [typescript-eslint](https://typescript-eslint.io/users/dependency-versions/).
-
-### Browser tests
-
-Install the Chromium headless shell once after `npm ci`, then run the suite.
-
-```bash
+```sh
+npm run typecheck
+npm run lint
 npx playwright install --only-shell chromium
 npm test
 ```
 
-Playwright starts its own preview server on `127.0.0.1:4173`. Leave that port free. The tests cover language persistence, references, mobile navigation, location filtering, photo and video controls, and timed quiz scoring.
+The browser installation is needed once per Playwright version. The suite runs the production build, starts a temporary server on `127.0.0.1:4173` and checks navigation, language switching, content, media controls, quiz scoring and responsive layouts. Keep that port free during tests.
 
-### Content Management
+To preview a production build separately, run `npm run build` followed by `npm run preview`. Deploy the contents of `dist/` at the site root. The host must serve `index.html` for client routes such as `/discover`. The Apache rewrite rules live in [public/.htaccess](public/.htaccess).
 
-Edit the TypeScript modules in `data/` to update content and media imports. Run `npm run typecheck` after changing a data structure. The first entry in each quiz answer list is the correct choice.
+## Project map
 
-### Adding Translations
+| Path | Contents |
+| --- | --- |
+| [src/App.tsx](src/App.tsx) and [src/paths.ts](src/paths.ts) | React 18 entry routes with React Router 7 and lazy page imports |
+| [src/pages](src/pages) and [src/components](src/components) | Page layouts, controls, dialogs and scoped Sass styles |
+| [src/store/language](src/store/language) | Language selection and optional persistence in local storage |
+| [src/assets](src/assets) | Original photos, client logos, document scans and videos |
+| [data](data) | Typed copy, media imports, sources and quiz questions |
+| [tests](tests) | Playwright scenarios for the production bundle |
 
-The `Language` union in `data/language.ts` defines the supported language codes. Provide both Polish and English entries in localized content. `src/store/language/LanguageProvider.tsx` persists the language. Components read it with `useLanguage()` from `src/store/language/languageContext.ts`.
+Home shows three references at a time. Rotation pauses on interaction and starts disabled for visitors who prefer reduced motion. Visitors can also pause it manually. The quiz offers ten seconds per question at [the timed route](http://localhost:5173/quiz) and no time limit at [the untimed route](http://localhost:5173/quiz?timer=off).
 
-### Component Structure
+## TypeScript conventions
 
-Components follow a modular structure with scoped SCSS modules to avoid style conflicts.
+Vite 8 bundles the site. `npm run typecheck` uses the [TypeScript 7.1 compiler](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/) through the `@typescript/native` npm alias. The `typescript` alias exposes the TypeScript 6 API to [typescript-eslint](https://typescript-eslint.io/users/dependency-versions/). This follows [Microsoft’s side-by-side setup](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-6-0).
 
-## Author
+[tsconfig.app.json](tsconfig.app.json) covers the browser code and data. [tsconfig.node.json](tsconfig.node.json) covers tooling and tests. Both inherit strict checking, `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes` from [tsconfig.json](tsconfig.json). Dependency declarations are checked too.
 
-Michał Krudysz
+- Use `type` aliases, `import type` for type-only dependencies, and `T[]` or `readonly T[]` for arrays.
+- Narrow unions with runtime checks. For example, [Selection](src/types/quiz.ts) pairs a skipped result with a null index and an answered result with a numeric index.
+- Use `satisfies` when a literal needs validation while preserving inference. ESLint rejects type assertions, non-null assertions, explicit `any` and JavaScript source files.
+
+## Edit content
+
+Keep both `PL` and `EN` in localized values. Put gallery photos in [municipalityOfTrzebownisko.ts](data/municipalityOfTrzebownisko.ts) or [portfolioPhotos.ts](data/portfolioPhotos.ts). Match each caption to the image, preserve its recorded year and link the accompanying fact to a specific publication. Keep the source link separate from the caption.
+
+In [questions.ts](data/questions.ts), list the correct answer first and provide three alternatives. The UI shuffles the options while keeping the same order and selection across language changes.
+
+## Earlier designs
+
+These archives show previous layouts. Open the [mockup](docs/assets/mockup.jpg) or the recorded walkthroughs for [home](docs/assets/1.gif), [portfolio](docs/assets/2.gif), [discovery](docs/assets/3.gif), [quiz](docs/assets/4.gif) and [references](docs/assets/5.gif).
 
 ## License
 
-Proprietary - All rights reserved
+Proprietary. All rights reserved by Michał Krudysz.
