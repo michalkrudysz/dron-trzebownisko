@@ -29,7 +29,7 @@
   list-style: none;
 
   > li {
-    animation: revealCard 300ms cubic-bezier(0.22, 0.75, 0.22, 1) backwards;
+    animation: revealCard 340ms cubic-bezier(0.25, 0.5, 0.27, 1) backwards;
     animation-delay: min(36ms * sibling-index(), 216ms);
   }
 }

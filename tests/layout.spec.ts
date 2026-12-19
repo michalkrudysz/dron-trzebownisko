@@ -601,19 +601,21 @@ test("brings references in from above once the scan is ready", async ({
     const [animation] = image.getAnimations();
     if (!animation?.effect) throw new Error("Missing scan entrance");
     const duration = Number(animation.effect.getTiming().duration);
-    return [0, 0.5, 1].map((fraction) => {
+    const topAt = (fraction: number) => {
       animation.currentTime = fraction * duration;
       return image.getBoundingClientRect().top;
-    });
+    };
+    return { start: topAt(0), middle: topAt(0.5), end: topAt(1) };
   });
-  const [start, middle, end] = frames;
-  expect(middle).toBeGreaterThan(start ?? 0);
-  expect(end).toBeGreaterThan(middle ?? 0);
+  expect(frames.middle).toBeGreaterThan(frames.start);
+  expect(frames.end).toBeGreaterThan(frames.middle);
   await page.keyboard.press("Escape");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await card.press("Enter");
   await expect(scan).toBeVisible();
-  expect(await scan.evaluate((img) => img.getAnimations().length)).toBe(0);
+  expect(
+    await dialog.evaluate((el) => el.getAnimations({ subtree: true }).length)
+  ).toBe(0);
   expect(await rows.first().evaluate((li) => li.getAnimations().length)).toBe(
     0
   );
