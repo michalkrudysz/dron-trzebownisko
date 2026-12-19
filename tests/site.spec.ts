@@ -63,10 +63,12 @@ test("filters locations, opens a photo and resets the filter on navigation", asy
   await expect(locations.locator("ul > li")).toHaveCount(6);
   await locations.locator("ul > li").first().click();
   const modal = page.locator("#photo");
-  await expect(modal.getByAltText("Port Lotniczy")).toBeVisible();
+  await expect(
+    modal.getByAltText(/Terminal pasażerski lotniska Rzeszów-Jasionka/)
+  ).toBeVisible();
   await expect(modal.getByRole("link")).toHaveAttribute(
     "href",
-    /^https:\/\/dzieje\.pl\//
+    /^https:\/\/gospodarkapodkarpacka\.pl\/news\/view\/1765\//
   );
   await modal.getByAltText("close").click();
   await page.getByRole("link", { name: "Odkryj gminę" }).click();

@@ -78,105 +78,117 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
     materials: [
       {
         src: jasionkaAirport2018,
-        alt: { PL: "Port Lotniczy", EN: "Airport" },
+        alt: {
+          PL: "Terminal pasażerski lotniska Rzeszów-Jasionka od strony parkingu",
+          EN: "The passenger terminal at Rzeszów-Jasionka Airport seen from the car park",
+        },
         year: 2018,
         info: {
-          PL: `25 marca 2022 r., prezydent USA, Joe Biden, przyleciał do Polski, lądując na lotnisku w Jasionce. Celem jego wizyty było pogłębienie relacji między Polską a Stanami Zjednoczonymi oraz omówienie kwestii bezpieczeństwa i współpracy militarnej, z naciskiem na wsparcie dla Ukrainy. Biden spotkał się z żołnierzami z 82. Dywizji Powietrznodesantowej. Prezydenta USA powitał prezydent Polski, Andrzej Duda.`,
-          EN: `On March 25, 2022, the President of the USA, Joe Biden, arrived in Poland, landing at the Jasionka airport. The purpose of his visit was to deepen the relations between Poland and the United States and to discuss security issues and military cooperation, with an emphasis on support for Ukraine. Biden met with soldiers from the 82nd Airborne Division. The President of the USA was welcomed by the President of Poland, Andrzej Duda.          `,
+          PL: "Pasy aluminiowej blachy na łukowym dachu terminalu mają do 70 metrów długości. Maszyna ustawiona na placu budowy profilowała je i podawała prosto na dach.",
+          EN: "The aluminium strips on the terminal’s curved roof are up to 70 metres long. A machine on site shaped the strips and fed them straight onto the roof.",
         },
         sources: [
           {
-            label: "Dzieje.pl",
-            url: "https://dzieje.pl/wiadomosci/prezydent-usa-joe-biden-przybyl-do-polski",
+            label: "GospodarkaPodkarpacka.pl",
+            url: "https://gospodarkapodkarpacka.pl/news/view/1765/terminal-pasazerski-w-jasionce-trwaja-ostatnie-prace",
           },
         ],
       },
       {
         src: jasionkaAirport2018_2,
-        alt: { PL: "Port Lotniczy", EN: "Airport" },
+        alt: {
+          PL: "Terminal i wieża kontroli lotów na lotnisku Rzeszów-Jasionka",
+          EN: "The terminal and control tower at Rzeszów-Jasionka Airport",
+        },
         year: 2018,
         info: {
-          PL: `Papież Jan Paweł II odwiedził lotnisko w Jasionce 2 czerwca 1991 roku podczas swojej podróży do Polski. Ta wizyta była częścią jego pielgrzymki, której głównym przesłaniem było "Bogu dziękujcie, Ducha nie gaście". Spotkanie to miało miejsce w ważnym momencie dla Polski, kiedy kraj przygotowywał się do pierwszych w pełni wolnych wyborów parlamentarnych zaplanowanych na październik tego roku. Był to czas, gdy polski krajobraz polityczny przechodził głębokie zmiany, odchodząc od podziału na obóz postkomunistyczny i solidarnościowy, w kierunku nowego podziału politycznego na lewicę, liberałów i konserwatystów.`,
-          EN: `Pope John Paul II visited the airport in Jasionka on June 2, 1991, during his trip to Poland. This visit was part of his pilgrimage, whose main message was "Give thanks to God, do not extinguish the Spirit." This meeting took place at an important moment for Poland, as the country was preparing for the first fully free parliamentary elections scheduled for October of that year. It was a time when the Polish political landscape was undergoing profound changes, moving away from the division into the post-communist and Solidarity camps, towards a new political division into the left, liberals, and conservatives.`,
+          PL: "Wieża po lewej ma 33 metry wysokości. Z jej przeszklonej kabiny kontrolerzy widzą cały pas startowy o długości 3,2 km.",
+          EN: "The tower on the left stands 33 metres tall. From its glass-walled cab, air traffic controllers can see the full length of the 3.2 km runway.",
         },
         sources: [
           {
-            label: "jp2online.pl",
-            url: "https://jp2online.pl/en/publication/czwarta-pielgrzymka-jana-pawla-ii-do-polski-1991-rok-fundamenty-dla-nowego-panstwa-;UHVibGljYXRpb246MTEw",
+            label: "GospodarkaPodkarpacka.pl",
+            url: "https://gospodarkapodkarpacka.pl/news/view/5867/jasionka-wieza-kontroli-lotow-juz-gotowa",
+          },
+          {
+            label: "Jasionka przez wieki · PDF 152–153",
+            url: "https://trzebownisko.pl/wp-content/uploads/2024/12/Monografia-Jasionka-przez-wieki-2015.pdf#page=152",
           },
         ],
       },
       {
         src: jasionkaAirport2018_3,
         alt: {
-          PL: `Centrum Wystawienniczo - Kongresowe`,
-          EN: "Exhibition and Congress Center",
+          PL: "Centrum Wystawienniczo-Kongresowe i terminal lotniska w Jasionce",
+          EN: "The Exhibition and Congress Centre and airport terminal in Jasionka",
         },
         year: 2018,
         info: {
-          PL: `Centrum zostało uroczyście otwarte dnia 23 czerwca 2016 roku. Zostało stworzone z zamysłem organizowania prestiżowych wydarzeń, targów, wystaw i konferencji, które odbywają się w regionie. Ten obiekt może się pochwalić ponad 16 tysiącami metrów kwadratowych przestrzeni wystawienniczej, imponującą salą kongresową na 872 osoby, dwoma salami konferencyjnymi oraz dziesięcioma mniejszymi salami zdolnymi pomieścić od 20 do 60 osób każda. Co więcej, dysponuje on również salą restauracyjną i bankietową, a także przestronnym parkingiem na ponad 600 miejsc.`,
-          EN: `The center was ceremonially opened on June 23, 2016. It was created with the intention of organizing prestigious events, fairs, exhibitions, and conferences that take place in the region. This facility boasts over 16,000 square meters of exhibition space, an impressive congress hall for 872 people, two conference rooms, and ten smaller rooms capable of accommodating from 20 to 60 people each. Moreover, it also has a dining and banquet hall, as well as a spacious parking lot for over 600 spaces.`,
+          PL: "We wrześniu 2016 roku pod szklaną kopułą usypano tor imitujący powierzchnię Marsa. Podczas zawodów European Rover Challenge łaziki zbudowane przez studentów miały tu wykonać odwiert i pobrać próbki gruntu.",
+          EN: "In September 2016, organisers built a course under the glass dome to recreate the surface of Mars. One task for the student-built rovers in the European Rover Challenge was to drill into the ground and collect soil samples.",
         },
         sources: [
           {
-            label: "g2aarena.pl",
-            url: "https://g2aarena.pl/g2a-arena/?_gl=1*1uuhnrs*_up*MQ..&gclid=Cj0KCQjwiMmwBhDmARIsABeQ7xT9oBCdBZPNWAh3H3xdY_yrghGrgYnvbc3B3tAil2kSgAudQKFhpdoaAjsMEALw_wcB",
+            label: "European Rover Challenge",
+            url: "https://roverchallenge.eu/pl/erc-czyli-cztery-kosmiczne-dni-w-podkarpackiem/",
+          },
+          {
+            label: "Space24",
+            url: "https://space24.pl/polacy-triumfuja-w-europejskich-zawodach-lazikow-marsjanskich-relacja",
           },
         ],
       },
       {
         src: jasionkaAirport2018_4,
         alt: {
-          PL: `Centrum Wystawienniczo - Kongresowe`,
-          EN: "Exhibition and Congress Center",
+          PL: "Centrum Wystawienniczo-Kongresowe w Jasionce od strony ronda",
+          EN: "Jasionka Exhibition and Congress Centre seen from the roundabout",
         },
         year: 2018,
         info: {
-          PL: `Podczas wybuchu konfliktu na Ukrainie w 2022 roku armia amerykańska, na początku, zakwaterowała swoich żołnierzy w Centrum Wystawienniczo-Kongresowym G2A Arena. Właśnie tam odbyło się spotkanie żołnierzy prezydenta Stanów Zjednoczonych, Joe Bidena.`,
-          EN: `During the outbreak of the conflict in Ukraine in 2022, the US military initially quartered its soldiers in the G2A Arena Exhibition and Congress Center. It was there that the meeting of the soldiers of the President of the United States, Joe Biden, took place.`,
+          PL: "W częściowo przeszklonej kopule hali po prawej zamontowano płaskie szyby w kształcie trapezów. Ich kształt zmienia się z rzędu na rząd, by oddać krzywiznę kopuły.",
+          EN: "The exhibition hall on the right has a partially glazed dome. Its flat, trapezoidal panes vary in shape from one row to the next to follow the curve of the dome.",
         },
         sources: [
           {
-            label: "rzeszow.wyborcza.pl",
-            url: "https://rzeszow.wyborcza.pl/rzeszow/7,34962,29477222,amerykanscy-zolnierze-w-jasionce-jak-dlugo-tu-zostana-deweloperzy.html",
+            label: "PRESS GLASS",
+            url: "https://www.pressglass.com/pl/g2a-arena-harmonijne-odwzorowanie-sferycznych-ksztaltow-z-plaskich-formatek-szkla/",
           },
         ],
       },
       {
         src: jasionkaChurch2017,
         alt: {
-          PL: "Parafia św. Stanisława Kostki",
-          EN: "St. Stanislaus Kostka Parish",
+          PL: "Kościół Matki Bożej Nieustającej Pomocy i szkoła w Jasionce",
+          EN: "Our Lady of Perpetual Help Church and the school in Jasionka",
         },
         year: 2017,
         info: {
-          PL: `W 2016 roku parafia św. Stanisława Kostki w Jasionce obchodziła 50. rocznicę, od kiedy została erygowana 11 czerwca 1966 roku. Historia wiary w tej okolicy ma korzenie sięgające państwa Wiślan i Rusi Kijowskiej, z przemianą z prawosławia na katolicyzm po podbojach Kazimierza Wielkiego w XIV wieku. Rozwój osadnictwa, wsparty przez przybyłych z Mazur i utworzenie parafii na Staromieściu przez Jana Paszko w 1356 roku, kształtował strukturę kościelną obszaru. Wraz z upływem czasu, w tym zmianą koryta Wisłoka, doszło do erygowania nowych parafii, w tym samodzielnej parafii w Stobiernej w 1789 roku, która pokrywała obszary oddzielone od Łąki. Podział ten utrzymywał się aż do 1966 roku.`,
-          EN: `In 2016, the parish of St. Stanislaus Kostka in Jasionka celebrated its 50th anniversary since it was established on June 11, 1966. The history of faith in this area has roots reaching back to the state of the Vistulans and Kievan Rus, with a transformation from Orthodoxy to Catholicism after the conquests of Casimir the Great in the 14th century. The development of settlements, supported by arrivals from Masuria and the establishment of a parish in Staromieście by Jan Paszko in 1356, shaped the church structure of the area. Over time, including the change of the Wisłok riverbed, new parishes were established, including a separate parish in Stobierna in 1789, which covered areas separated from Łąka. This division persisted until 1966.`,
+          PL: "W 1996 roku na dawnym boisku przy szkole w Jasionce rozpoczęła się budowa kościoła. Codziennie przy kopaniu fundamentów pomagało kilkadziesiąt osób.",
+          EN: "Work on the church began in 1996 on a former playing field next to the school in Jasionka. Dozens of people dug the foundation trenches each day.",
         },
         sources: [
           {
-            label:
-              "Bereś, R., Mierzwa, J., Ożóg, A., Sworszt, J., Zdeb, M., & Drąg, E. (2015). Jasionka przez wieki. Stowarzyszenie Przyjaciół Podkarpackiej Rodziny Szkół im. Jana Pawła II, s. 72",
-            url: "https://trzebownisko.pl/FCK/JASIONKA_monografia_PDF.pdf",
+            label: "Jasionka przez wieki · PDF 78, 87",
+            url: "https://trzebownisko.pl/wp-content/uploads/2024/12/Monografia-Jasionka-przez-wieki-2015.pdf#page=78",
           },
         ],
       },
       {
         src: jasionkaChurch2017_2,
         alt: {
-          PL: "Parafia św. Stanisława Kostki",
-          EN: "St. Stanislaus Kostka Parish",
+          PL: "Fasada kościoła w Jasionce z oknem w kształcie krzyża",
+          EN: "The façade of Jasionka’s parish church with its cross-shaped window",
         },
         year: 2017,
         info: {
-          PL: `W 1966 roku, ze względu na rosnącą liczbę parafian uczestniczących w mszach, mała kaplica prowadzona przez siostry służebniczki została przez biskupa Ignacego Tokarczuka przemianowana na kościół parafialny. Aby zapewnić miejsce dla większej liczby osób, już w 1960 roku podjęto decyzję o rozbudowie kaplicy poprzez wyburzenie północnej ściany jednego z pomieszczeń. W 1973 roku przeprowadzono dalsze prace, adaptując dawną przybudówkę, używaną niegdyś jako magazyn mąki, na dodatkową kaplicę dla wiernych.`,
-          EN: `In 1966, due to the increasing number of parishioners attending masses, a small chapel run by the Sister Servants was renamed by B ishop Ignacy Tokarczuk as a parish church. To accommodate more people, a decision was already made in 1960 to expand the chapel by demolishing the north wall of one of the rooms. In 1973, further work was carried out, adapting a former annex, once used as a flour warehouse, into an additional chapel for the faithful.`,
+          PL: "W centrum kościoła w Jasionce znajduje się obraz Matki Bożej Nieustającej Pomocy. Namalowała go siostra Maria Dorota Kot z pobliskiej Stobiernej.",
+          EN: "A painting of Our Lady of Perpetual Help hangs in the centre of the church in Jasionka. It was painted by Sister Maria Dorota Kot from nearby Stobierna.",
         },
         sources: [
           {
-            label:
-              "Bereś, R., Mierzwa, J., Ożóg, A., Sworszt, J., Zdeb, M., & Drąg, E. (2015). Jasionka przez wieki. Stowarzyszenie Przyjaciół Podkarpackiej Rodziny Szkół im. Jana Pawła II, s. 75",
-            url: "https://trzebownisko.pl/FCK/JASIONKA_monografia_PDF.pdf",
+            label: "Jasionka przez wieki · PDF 79",
+            url: "https://trzebownisko.pl/wp-content/uploads/2024/12/Monografia-Jasionka-przez-wieki-2015.pdf#page=79",
           },
         ],
       },
