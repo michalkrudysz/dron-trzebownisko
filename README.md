@@ -1,10 +1,60 @@
-# DronTrzebownisko.pl
+# Dron Trzebownisko
 
-Michał Krudysz’s aerial photography and film portfolio. Visitors can explore nine villages in the municipality of Trzebownisko, browse 94 photographs, play six films, read client references and take a quiz about Jasionka. The site supports Polish and English.
+**English** · [Polski](#polski) · [Run locally](#run-locally)
+
+[![Trzebownisko from above. The church in Stobierna in winter sunlight, 2017. Open the English tour.](docs/showcase/en/cover.jpg)](docs/showcase/en/tour.gif?raw=true)
+
+[**Tour** · 28 s GIF](docs/showcase/en/tour.gif?raw=true)  [Overview · JPG](docs/showcase/en/overview.jpg?raw=true)  [Download MP4 · 1 min · EN + PL](docs/showcase/dron-trzebownisko.mp4?raw=true)
+
+I’m Michał Krudysz. From 2017 to 2021, I flew a drone over the villages around Trzebownisko in south-eastern Poland. Seen from directly above, the [footbridge in Terliczka](src/assets/municipality-of-trzebownisko/terliczka/footbridge-2019.png) is a thin line connecting the tree-lined banks of the Wisłok.
+
+**94** photos · **6** films · **9** villages
+
+## Desktop and mobile
+
+### 01 · Home
+
+Open the portfolio or go straight to the village galleries. The cards beside my introduction show excerpts from eight letters of reference. On a phone, the menu slides in from the right.
+
+![Client quotes rotate on the laptop while the navigation menu opens on the phone.](docs/showcase/en/home.gif)
+
+[Home · Desktop](docs/showcase/en/home-desktop.gif?raw=true "Home on desktop · GIF")  [Home · Mobile](docs/showcase/en/home-phone.gif?raw=true "Home on a phone · GIF")
+
+### 02 · Portfolio
+
+Off the coast of Cyprus, waves break over the wreck of *Dimitrios II*. Move to the next photograph to look into the empty hold, then play the showreel for a night flight over Rzeszów.
+
+![Two views of the shipwreck off Paphos on the laptop and footage of a bridge at night on the phone.](docs/showcase/en/portfolio.gif)
+
+[Portfolio · Desktop](docs/showcase/en/portfolio-desktop.gif?raw=true "Portfolio on desktop · GIF")  [Portfolio · Mobile](docs/showcase/en/portfolio-phone.gif?raw=true "Portfolio on a phone · GIF")
+
+### 03 · References
+
+A viewfinder follows the pointer or keyboard focus. On a phone, it moves as you scroll. Select a quote to read the original letter in Polish.
+
+![The viewfinder frames Waran Regały on the laptop. The company’s letter opens on the phone.](docs/showcase/en/references.gif)
+
+[References · Desktop](docs/showcase/en/references-desktop.gif?raw=true "References on desktop · GIF")  [References · Mobile](docs/showcase/en/references-phone.gif?raw=true "References on a phone · GIF")
+
+### 04 · Explore the Municipality
+
+Choose Jasionka to narrow the gallery from 44 photographs to six. Swipe from the airport terminal to the glass dome next door. Each photo comes with a short story and a link to its source.
+
+![The laptop shows the six Jasionka photos. On the phone, a swipe reveals the Exhibition and Congress Centre.](docs/showcase/en/discover.gif)
+
+[Villages · Desktop](docs/showcase/en/discover-desktop.gif?raw=true "Village galleries on desktop · GIF")  [Villages · Mobile](docs/showcase/en/discover-phone.gif?raw=true "Village galleries on a phone · GIF")
+
+### 05 · Jasionka quiz
+
+Recognise that dome? It appears in the first of five questions. You have ten seconds for each one. Open **Answers and sources** after the last question to check your answers.
+
+![The correct answer turns green on the laptop. The phone shows a score of 5/5 and the start of the answer list with sources.](docs/showcase/en/quiz.gif)
+
+[Quiz · Desktop](docs/showcase/en/quiz-desktop.gif?raw=true "Jasionka quiz on desktop · GIF")  [Quiz · Mobile](docs/showcase/en/quiz-phone.gif?raw=true "Jasionka quiz on a phone · GIF")
 
 ## Run locally
 
-Use Node.js 24 and npm 11. If you have nvm, run `nvm install` in the project directory to select the version in `.nvmrc`.
+Built with TypeScript, React 18, React Router 7, Vite 8 and Sass. Use Node.js 24 and npm 11.
 
 ```sh
 git clone --branch dev https://github.com/michalkrudysz/dron-trzebownisko.git
@@ -13,68 +63,77 @@ npm ci
 npm run dev
 ```
 
-Open the local address Vite prints in the terminal, usually [localhost:5173](http://localhost:5173/). When working in an existing checkout, start with `npm ci`. To restart the site with the same dependencies, run `npm run dev`.
+Open the address printed by Vite, usually [localhost:5173](http://localhost:5173/). The [development guide](docs/development.md) covers Playwright tests, editing the galleries and deployment.
 
-## Check a change
+© Michał Krudysz. All rights reserved.
+
+---
+
+## Polski
+
+[English](#dron-trzebownisko) · [Uruchom lokalnie](#uruchom-lokalnie)
+
+[![Trzebownisko z lotu ptaka. Kościół w Stobiernej w zimowym słońcu, 2017. Otwórz polską prezentację.](docs/showcase/pl/cover.jpg)](docs/showcase/pl/tour.gif?raw=true)
+
+[**Pokaz** · GIF 28 s](docs/showcase/pl/tour.gif?raw=true)  [Plansza · JPG](docs/showcase/pl/overview.jpg?raw=true)  [Pobierz MP4 · 1 min · EN + PL](docs/showcase/dron-trzebownisko.mp4?raw=true)
+
+Nazywam się Michał Krudysz. Od 2017 do 2021 roku fotografowałem i filmowałem z drona miejscowości gminy Trzebownisko. Spójrz z góry na [kładkę w Terliczce](src/assets/municipality-of-trzebownisko/terliczka/footbridge-2019.png). Z tej perspektywy wygląda jak cienka kreska łącząca dwa zielone brzegi Wisłoka.
+
+**94** zdjęcia · **6** filmów · **9** miejscowości
+
+### Komputer i telefon
+
+#### 01 · Strona główna
+
+Zacznij od portfolio albo przejdź prosto do galerii miejscowości. Obok powitania zobaczysz fragmenty ośmiu listów referencyjnych. Na telefonie menu wysuwa się z prawej strony.
+
+![Na ekranie laptopa przesuwają się karty z opiniami, a na telefonie otwiera się boczne menu.](docs/showcase/pl/home.gif)
+
+[Start · Komputer](docs/showcase/pl/home-desktop.gif?raw=true "Strona główna na komputerze · GIF")  [Start · Telefon](docs/showcase/pl/home-phone.gif?raw=true "Strona główna na telefonie · GIF")
+
+#### 02 · Portfolio
+
+U wybrzeży Cypru fale rozbijają się o wrak frachtowca *Dimitrios II*. Na kolejnym zdjęciu zajrzysz do pustej ładowni. Włącz też showreel i zobacz nocny przelot nad Rzeszowem.
+
+![Na laptopie widać dwa ujęcia wraku u wybrzeży Pafos, a na telefonie fragment filmu z oświetlonym mostem.](docs/showcase/pl/portfolio.gif)
+
+[Portfolio · Komputer](docs/showcase/pl/portfolio-desktop.gif?raw=true "Portfolio na komputerze · GIF")  [Portfolio · Telefon](docs/showcase/pl/portfolio-phone.gif?raw=true "Portfolio na telefonie · GIF")
+
+#### 03 · Referencje
+
+Przesuwaj kursor lub użyj klawisza Tab, żeby przenieść celownik na kolejną opinię. Na telefonie ramka przesuwa się, gdy przewijasz listę. Wybierz cytat, żeby przeczytać oryginalny list.
+
+![Na laptopie celownik wskazuje Waran Regały. Na telefonie otwiera się list od tej firmy.](docs/showcase/pl/references.gif)
+
+[Referencje · Komputer](docs/showcase/pl/references-desktop.gif?raw=true "Referencje na komputerze · GIF")  [Referencje · Telefon](docs/showcase/pl/references-phone.gif?raw=true "Referencje na telefonie · GIF")
+
+#### 04 · Odkryj gminę
+
+Spośród 44 zdjęć w galerii sześć zrobiłem w Jasionce. Wybierz ją z listy i przesuń palcem po zdjęciu terminalu. W kolejnym kadrze zobaczysz szklaną kopułę. Przy każdym zdjęciu znajdziesz ciekawostkę i odnośnik do źródła.
+
+![Na laptopie widać sześć zdjęć Jasionki. Na telefonie po przesunięciu zdjęcia pojawia się Centrum Wystawienniczo-Kongresowe.](docs/showcase/pl/discover.gif)
+
+[Miejscowości · Komputer](docs/showcase/pl/discover-desktop.gif?raw=true "Galerie miejscowości na komputerze · GIF")  [Miejscowości · Telefon](docs/showcase/pl/discover-phone.gif?raw=true "Galerie miejscowości na telefonie · GIF")
+
+#### 05 · Quiz o Jasionce
+
+Poznajesz tę kopułę? Pojawia się w pierwszym z pięciu pytań. Na każde masz dziesięć sekund. Pod wynikiem rozwiń sekcję **Odpowiedzi i źródła**, żeby sprawdzić, które odpowiedzi były poprawne.
+
+![Na laptopie poprawna odpowiedź podświetla się na zielono. Na telefonie widać wynik 5/5 i początek listy odpowiedzi ze źródłami.](docs/showcase/pl/quiz.gif)
+
+[Quiz · Komputer](docs/showcase/pl/quiz-desktop.gif?raw=true "Quiz o Jasionce na komputerze · GIF")  [Quiz · Telefon](docs/showcase/pl/quiz-phone.gif?raw=true "Quiz o Jasionce na telefonie · GIF")
+
+### Uruchom lokalnie
+
+Projekt wykorzystuje TypeScript, React 18, React Router 7, Vite 8 i Sass. Do uruchomienia potrzebujesz Node.js 24 i npm 11.
 
 ```sh
-npm run typecheck
-npm run lint
-npx playwright install --only-shell chromium
-npm test
+git clone --branch dev https://github.com/michalkrudysz/dron-trzebownisko.git
+cd dron-trzebownisko
+npm ci
+npm run dev
 ```
 
-The browser installation is needed once per Playwright version. The suite runs the production build, starts a temporary server on `127.0.0.1:4173` and checks navigation, language switching, content, media controls, quiz scoring and responsive layouts. Keep that port free during tests. The gallery tests open every photograph in both languages and check its title, year, description and source links.
+Otwórz adres podany przez Vite, zwykle [localhost:5173](http://localhost:5173/). W [przewodniku dla programistów](docs/development.md#polski) znajdziesz opis testów Playwright, edycji galerii i publikacji strony.
 
-For a cross-browser check, install the other two Playwright engines with `npx playwright install firefox webkit` and run `npm test -- --browser all`. The [typography tests](tests/typography.spec.ts) measure line breaks in both languages and check enlarged text, longer place names and the quiz timer.
-
-To preview a production build separately, run `npm run build` followed by `npm run preview`. Deploy the contents of `dist/` at the site root. The host must serve `index.html` for client routes such as `/discover`. The Apache rewrite rules live in [public/.htaccess](public/.htaccess).
-
-On Apache, enable `mod_rewrite` and allow `FileInfo` overrides. With `mod_headers`, the browser revalidates the HTML and can keep fingerprinted assets for a year. Vite changes the URL when the file changes. Other hosts should apply the same policy and return 404 for missing assets. Upload the new assets before replacing `index.html`. Retaining assets from the previous release allows an already open tab to finish navigating. Check the rules on the deployment host because Vite's development and preview servers do not read `.htaccess`.
-
-## Project map
-
-| Path | Contents |
-| --- | --- |
-| [src/App.tsx](src/App.tsx) and [src/paths.ts](src/paths.ts) | React 18 entry routes with React Router 7 and lazy page imports |
-| [src/pages](src/pages) and [src/components](src/components) | Page layouts, controls, dialogs and scoped Sass styles |
-| [src/store/language](src/store/language) | Language selection and optional persistence in local storage |
-| [src/assets](src/assets) | Original photos, client logos, document scans and videos |
-| [data](data) | Typed copy, media imports, sources and quiz questions |
-| [tests](tests) | Playwright scenarios for the production bundle |
-
-Every page ends with the same [responsive footer](src/components/_footer.scss). The blue glow is half as strong away from the home page. The loading screen uses the destination’s footer style too. Vite includes the [loading screen initializer](src/prepareLoadingScreen.ts) in the initial HTML so the saved language and current year appear before the main script arrives.
-
-Each route waits for its styles, fonts and decoded images, including the last gallery thumbnail. If a font fails, the browser uses the system font. All eight home logos and the five quiz images are ready before the rotation or timer starts. A slow connection exposes a reload link. If a page module fails or an image has no working fallback, visitors can retry. Full-resolution photos, scans and films load on request.
-
-Home shows the references as a carousel in the order of the references page. Phones, tablets and low windows show three cards: every five seconds the next of the eight turns in at the top, the others move down one place and the last one turns out. A tall two-column window shows four cards that turn in a circle: three move down one place and the fourth returns to the top, where the next reference takes its place. A pointer over the cards or keyboard focus on one holds the current set. An open reference does not stop the carousel: the cards keep changing places behind it. The site respects the system preference for reduced motion. The [quiz](http://localhost:5173/quiz) gives players ten seconds per question. Opening the mobile menu pauses the countdown until the question is visible again.
-
-The [references page](src/pages/References.tsx) places the author’s note beside an open list of eight references. A window that is wide and tall enough keeps the note in view while the list scrolls. A phone shows the first three lines of the note until the visitor asks for more. A viewfinder frame marks the reference under the pointer or keyboard focus. On touch screens it moves from the first reference to the last as the page scrolls. Selecting a reference opens the scan of its letter.
-
-## TypeScript conventions
-
-Vite 8 bundles the site. `npm run typecheck` uses the [TypeScript 7.1 compiler](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/) through the `@typescript/native` npm alias. The `typescript` alias exposes the TypeScript 6 API to [typescript-eslint](https://typescript-eslint.io/users/dependency-versions/). This follows [Microsoft’s side-by-side setup](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-6-0).
-
-[tsconfig.app.json](tsconfig.app.json) covers the browser code and data. [tsconfig.node.json](tsconfig.node.json) covers tooling and tests. Both inherit strict checking, `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes` from [tsconfig.json](tsconfig.json). Dependency declarations are checked too.
-
-- Use `type` aliases, `import type` for type-only dependencies, and `T[]` or `readonly T[]` for arrays.
-- Narrow unions with runtime checks. For example, [Selection](src/types/quiz.ts) pairs a skipped result with a null index and an answered result with a numeric index.
-- Use `satisfies` when a literal needs validation while preserving inference. ESLint rejects type assertions, non-null assertions, explicit `any` and JavaScript source files.
-
-## Edit content
-
-Write Polish and English copy with ordinary spaces. Pass visible text through [typeset](src/utils/typography.ts) to keep one-letter words, initials and units with their neighbours. Preserve the original text for image alternatives, search values and links. The [home introduction](data/homePageContent.ts) groups the final phrase so that it can wrap as a unit when space permits.
-
-The [village gallery](data/municipalityOfTrzebownisko.ts) has 44 photographs and the [portfolio](data/portfolioPhotos.ts) has 50. For each [photo](data/photos.ts), describe the image and supply a distinct fact in both `PL` and `EN`. Retain the year in the original caption even when the file name differs. Include at least one [HTTPS source](data/source.ts) for the fact. Link to the exact page of a PDF where possible.
-
-Keep the original PNG in its gallery folder. [Preview generation](src/utils/previewSources.ts) uses 512-pixel WebP thumbnails for grids and an additional 1024-pixel option for larger previews. Opening a photograph requests the original. If that request fails, the preview stays visible. Update the gallery counts in [the photo tests](tests/photos.spec.ts) when adding or removing images.
-
-In [questions.ts](data/questions.ts), list the correct answer first and provide three alternatives. The UI shuffles the options while keeping the same order and selection across language changes.
-
-## Earlier designs
-
-These archives show previous layouts. Open the [mockup](docs/assets/mockup.jpg) or the recorded walkthroughs for [home](docs/assets/1.gif), [portfolio](docs/assets/2.gif), [discovery](docs/assets/3.gif), [quiz](docs/assets/4.gif) and [references](docs/assets/5.gif).
-
-## License
-
-Proprietary. All rights reserved by Michał Krudysz.
+© Michał Krudysz. Wszelkie prawa zastrzeżone.
