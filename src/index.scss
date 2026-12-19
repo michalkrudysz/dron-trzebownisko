@@ -47,6 +47,16 @@ main {
   flex: 1;
 }
 
+// View transitions animate only the elements that name themselves. The rest of
+// the page keeps running and stays clickable meanwhile.
+:root {
+  view-transition-name: none;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
 button {
   background: none;
   color: inherit;

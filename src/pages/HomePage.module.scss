@@ -189,62 +189,43 @@
 
 // The reference cards turn like a carousel, four at a time and in step: the
 // next card turns in from above, two cards change places and the last one
-// turns out below. The root stays out of the transition so the rest of the
-// page keeps running and remains clickable.
+// turns out below. The rules select only the cards' transition class.
 $turn-time: 1100ms;
 $turn-ease: cubic-bezier(0.65, 0, 0.35, 1);
 
-:root {
-  view-transition-name: none;
-}
-
-::view-transition {
-  pointer-events: none;
-}
-
-::view-transition-group(*) {
+::view-transition-group(.turning) {
   animation-duration: $turn-time;
   animation-timing-function: $turn-ease;
 }
 
-// A card looks the same before and after, so it travels as its new image
-// and nothing flickers on the way.
-::view-transition-old(*) {
+// A card that only moves looks the same before and after, so it travels as
+// its new image and nothing flickers on the way.
+::view-transition-old(.turning) {
   animation: none;
   opacity: 0;
 }
 
-::view-transition-new(*) {
+::view-transition-new(.turning) {
   animation: none;
 }
 
-// The page gives this class to the card that has just taken the first place.
-::view-transition-new(.arriving) {
-  animation: turnIn $turn-time $turn-ease both;
-}
-
-::view-transition-old(*):only-child {
-  animation: turnOut $turn-time $turn-ease both;
+::view-transition-old(.turning):only-child {
+  animation: turn $turn-time $turn-ease both;
   opacity: 1;
 }
 
-// Half a step of the zigzag between two places, measured before each turn.
-@keyframes turnIn {
-  from {
-    transform: translate(
-        calc(var(--reference-step-x, 0px) * 0.5),
-        calc(var(--reference-step-y, 100%) * -0.5)
-      )
-      scale(0.94);
-    opacity: 0;
-  }
+// The arriving card plays the same half step backwards, from above.
+::view-transition-new(.arriving) {
+  --turn-y: -1;
+  animation: turn $turn-time $turn-ease reverse both;
 }
 
-@keyframes turnOut {
+// Half a step of the zigzag between two places, measured before each turn.
+@keyframes turn {
   to {
     transform: translate(
         calc(var(--reference-step-x, 0px) * 0.5),
-        calc(var(--reference-step-y, 100%) * 0.5)
+        calc(var(--reference-step-y, 100%) * 0.5 * var(--turn-y, 1))
       )
       scale(0.94);
     opacity: 0;

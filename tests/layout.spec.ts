@@ -321,8 +321,9 @@ test("steps the home references through one queue until a card is focused", asyn
   const items = page.locator("main li");
   const queue = await items.locator("strong").allTextContents();
   expect(new Set(queue).size).toBe(8);
+  const size = queue.length;
   const inView = (steps: number) =>
-    [0, 1, 2].map((place) => queue.at((place - steps) % 8) ?? "");
+    [0, 1, 2].map((place) => queue.at((place - steps) % size) ?? "");
   await page.clock.pauseAt(
     new Date(await page.evaluate(() => Date.now() + 500))
   );
@@ -332,7 +333,7 @@ test("steps the home references through one queue until a card is focused", asyn
   // A step moves the first card to the second place, the second to the third
   // and brings the next reference to the top. Eight steps come full circle.
   let steps = 0;
-  while (steps < 8) {
+  while (steps < size) {
     await page.clock.runFor(4000);
     await expect(cards).toHaveText(inView(++steps));
     expect((await bounds(footer)).y).toBeCloseTo(initialY, 1);
