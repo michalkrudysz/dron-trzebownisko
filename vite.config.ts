@@ -1,9 +1,22 @@
 import { imagetools } from "vite-imagetools";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { prepareLoadingScreen } from "./src/prepareLoadingScreen.ts";
 
 export default defineConfig({
   plugins: [
+    {
+      name: "prepare-loading-screen",
+      transformIndexHtml() {
+        return [
+          {
+            tag: "script",
+            injectTo: "body",
+            children: `(${prepareLoadingScreen.toString()})();`,
+          },
+        ];
+      },
+    },
     react(),
     imagetools({
       defaultDirectives({ pathname }) {

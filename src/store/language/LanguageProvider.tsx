@@ -2,16 +2,10 @@ import { useLayoutEffect, useMemo, useState, type ReactNode } from "react";
 import type { Language } from "../../../data/language";
 import { LanguageContext } from "./languageContext";
 
-function initialLanguage(): Language {
-  try {
-    return localStorage.getItem("language") === "EN" ? "EN" : "PL";
-  } catch {
-    return "PL";
-  }
-}
-
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguage] = useState(initialLanguage);
+  const [language, setLanguage] = useState<Language>(() =>
+    document.documentElement.lang === "en" ? "EN" : "PL"
+  );
 
   useLayoutEffect(() => {
     document.documentElement.lang = language.toLowerCase();

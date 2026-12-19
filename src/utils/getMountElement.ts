@@ -1,5 +1,5 @@
 export type DialogMount = "photo" | "video-modal" | "modal-reference";
-type MountId = "root" | "loading" | DialogMount;
+type MountId = "root" | DialogMount;
 
 export function getMountElement(id: MountId) {
   const element = document.getElementById(id);

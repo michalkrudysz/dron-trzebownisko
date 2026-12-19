@@ -57,6 +57,29 @@ test("shows the loader before startup and waits for fonts and offscreen photos",
   expect(originals).toEqual([]);
 });
 
+test("respects saved English before the application script arrives", async ({
+  page,
+}) => {
+  await page.addInitScript(() => localStorage.setItem("language", "EN"));
+  const script = await holdRequests(page, /\/index-[^/]+\.js$/);
+  await page.goto("/", { waitUntil: "commit" });
+  await script.requested;
+  const loader = page.locator("#loading");
+  await expect(loader.getByText("Loading…")).toBeVisible();
+  await expect(loader.getByText("Ładowanie…")).toBeHidden();
+  const credit = loader.locator("footer");
+  await expect(credit).toHaveText(/2017–\d{4}/);
+  const label = await credit.innerText();
+  await loader.locator("a").evaluate((link) => {
+    for (const animation of link.getAnimations()) animation.finish();
+  });
+  await expect(loader.getByRole("link", { name: "Reload page" })).toBeVisible();
+  script.release();
+  await expectReady(page);
+  await expect(page.getByRole("contentinfo")).toHaveText(label);
+  await expect(page.getByRole("heading", { name: /Hello!/ })).toBeVisible();
+});
+
 test("waits for the original if a thumbnail fails", async ({ page }) => {
   const fallback = await holdRequests(page, /zakrzowek-2019-2-.*\.png$/);
   await page.route(/zakrzowek-2019-2-.*\.webp$/, (route) => route.abort());
