@@ -737,17 +737,39 @@ export const portfolioPhotos: readonly Photo[] = [
   },
   {
     src: spain2019,
-    alt: { PL: "Wyspa Yeronissos Cypr", EN: "Yeronissos Island Cyprus" },
+    alt: {
+      PL: "Mury i dachy Vila Vella w Tossa de Mar od strony plaży Platja Gran",
+      EN: "The walls and rooftops of Vila Vella in Tossa de Mar seen from Platja Gran",
+    },
     year: 2019,
-    info: { PL: "Andrzej był tutaj", EN: "Andrzej was here" },
-    sources: cyprusSources,
+    info: {
+      PL: "W XV wieku w Vila Vella stało około 80 domów. W wielu z nich za tylną ścianę służył miejski mur obronny.",
+      EN: "In the 15th century, Vila Vella had about 80 houses. The town’s defensive wall doubled as the back wall of many of them.",
+    },
+    sources: [
+      {
+        label: "Oficina de Turisme de Tossa de Mar · PDF 4",
+        url: "https://visittossa.com/wp-content/uploads/2022/08/Guia_monumentsESP.pdf#page=4",
+      },
+    ],
   },
   {
     src: spain20192,
-    alt: { PL: "Wyspa Yeronissos Cypr", EN: "Yeronissos Island Cyprus" },
+    alt: {
+      PL: "Skalisty cypel i baszty Tossa de Mar od strony morza",
+      EN: "The rocky headland and towers of Tossa de Mar seen from the sea",
+    },
     year: 2019,
-    info: { PL: "Andrzej był tutaj", EN: "Andrzej was here" },
-    sources: cyprusSources,
+    info: {
+      PL: "Po lewej nad drzewami widać czubek latarni morskiej na Cap de Tossa. Co 20 sekund latarnia wysyła trzy błyski, a po przerwie jeszcze jeden.",
+      EN: "The top of the Cap de Tossa lighthouse peeks above the trees on the left. Every 20 seconds it flashes three times, pauses, then flashes once more.",
+    },
+    sources: [
+      {
+        label: "Port de Barcelona",
+        url: "https://www.portdebarcelona.cat/en/port-vell/cultural-heritage/properties/tossa-de-mar-lighthouse",
+      },
+    ],
   },
   {
     src: svetiStefan2018,
