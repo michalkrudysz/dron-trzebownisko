@@ -607,52 +607,133 @@ export const portfolioPhotos: readonly Photo[] = [
   },
   {
     src: colorfulBridge2017,
-    alt: { PL: "Wyspa Yeronissos Cypr", EN: "Yeronissos Island Cyprus" },
+    alt: {
+      PL: "Most Narutowicza w Rzeszowie i odbicie tęczowych świateł w Wisłoku",
+      EN: "Narutowicz Bridge in Rzeszów and its rainbow lights reflected in the Wisłok",
+    },
     year: 2019,
-    info: { PL: "Andrzej był tutaj", EN: "Andrzej was here" },
-    sources: cyprusSources,
+    info: {
+      PL: "Betonowy pomost wisi na sieci ukośnych prętów przymocowanych do stalowych łuków. Most Narutowicza był pierwszym na Podkarpaciu mostem łukowym z takim układem wieszaków.",
+      EN: "The concrete deck hangs from the steel arches on a network of crisscrossing rods. Narutowicz Bridge was the first arch bridge in the Podkarpackie region to use this arrangement of hangers.",
+    },
+    sources: [
+      {
+        label: "Podkarpacka Okręgowa Izba Inżynierów Budownictwa · PDF 17",
+        url: "https://inzynier.rzeszow.pl/wp-content/uploads/2026/03/novum_budowlane_czerw2016.pdf#page=17",
+      },
+    ],
   },
   {
     src: gdynia2017,
-    alt: { PL: "Wyspa Yeronissos Cypr", EN: "Yeronissos Island Cyprus" },
+    alt: {
+      PL: "Plaża Śródmieście w Gdyni z widokiem na Kępę Redłowską",
+      EN: "Śródmieście Beach in Gdynia looking towards Kępa Redłowska",
+    },
     year: 2019,
-    info: { PL: "Andrzej był tutaj", EN: "Andrzej was here" },
-    sources: cyprusSources,
+    info: {
+      PL: "14 lutego 1949 roku sztorm zniszczył 80% bulwaru u stóp Kamiennej Góry. Nową promenadę otwarto dwadzieścia lat później podczas Dni Morza.",
+      EN: "On 14 February 1949, a storm destroyed 80% of the promenade at the foot of Kamienna Góra. The new promenade opened twenty years later during Gdynia’s Days of the Sea festival.",
+    },
+    sources: [
+      {
+        label: "Gdynia w sieci",
+        url: "https://www.gdyniawsieci.pl/Bulwar_Nadmorski",
+      },
+      {
+        label: "Muzeum Miasta Gdyni",
+        url: "https://muzeumgdynia.pl/wydarzenie/juz-widziane-bulwar-nadmorski-wyklad/",
+      },
+    ],
   },
   {
     src: roundFootbridge2017,
-    alt: { PL: "Wyspa Yeronissos Cypr", EN: "Yeronissos Island Cyprus" },
+    alt: {
+      PL: "Okrągła kładka w Rzeszowie nocą i dwa szyby wind po przeciwnych stronach pierścienia",
+      EN: "Rzeszów’s circular footbridge at night with two lift shafts on opposite sides of the ring",
+    },
     year: 2019,
-    info: { PL: "Andrzej był tutaj", EN: "Andrzej was here" },
-    sources: cyprusSources,
+    info: {
+      PL: "Jedno okrążenie skrzyżowania środkiem kładki to około 110 m. Pierścień ma 39 m średnicy zewnętrznej, a pomost 4 m szerokości.",
+      EN: "One lap around the junction along the centre of the walkway is about 110 metres. The ring has an outer diameter of 39 metres and the walkway is 4 metres wide.",
+    },
+    sources: [
+      {
+        label: "Skanska",
+        url: "https://www.skanska.com/pl/pl/komunikaty-prasowe/2012/pierwsza-w-polsce-okrga-kadka-dla-pieszych-otwarta",
+      },
+    ],
   },
   {
     src: roundFootbridge20182,
-    alt: { PL: "Wyspa Yeronissos Cypr", EN: "Yeronissos Island Cyprus" },
+    alt: {
+      PL: "Oświetlona kładka nad skrzyżowaniem Alei Piłsudskiego i ulicy Grunwaldzkiej w Rzeszowie",
+      EN: "The illuminated footbridge over the junction of Piłsudski Avenue and Grunwaldzka Street in Rzeszów",
+    },
     year: 2019,
-    info: { PL: "Andrzej był tutaj", EN: "Andrzej was here" },
-    sources: cyprusSources,
+    info: {
+      PL: "Kształt kładki podpowiedzieli sami piesi. Zespół MWM Architekci zauważył, że gdy ludzie nadchodzą z różnych stron i wymijają się na skrzyżowaniu, ich trasy układają się niemal w okrąg.",
+      EN: "Pedestrians themselves inspired the shape of the bridge. The team at MWM Architekci found that as people approach the intersection from different directions and weave past one another, their paths trace a rough circle.",
+    },
+    sources: [
+      {
+        label: "MWM Architekci",
+        url: "https://www.mwmarchitekci.pl/projekty/okragla-kladka/",
+      },
+    ],
   },
   {
     src: roundFootbridge20183,
-    alt: { PL: "Wyspa Yeronissos Cypr", EN: "Yeronissos Island Cyprus" },
+    alt: {
+      PL: "Okrągła kładka w Rzeszowie i cztery plamy światła na jezdni pod nią",
+      EN: "Rzeszów’s circular footbridge and four pools of light on the road below",
+    },
     year: 2019,
-    info: { PL: "Andrzej był tutaj", EN: "Andrzej was here" },
-    sources: cyprusSources,
+    info: {
+      PL: "Stalowy pierścień kładki waży 163 tony. Ekipie budowlanej wystarczyła jedna noc, żeby zamontować go nad Aleją Piłsudskiego.",
+      EN: "The footbridge’s steel ring weighs 163 tonnes. It took the crew just one night to install it over Piłsudski Avenue.",
+    },
+    sources: [
+      {
+        label: "Skanska",
+        url: "https://www.skanska.com/pl/pl/komunikaty-prasowe/2012/pierwsza-w-polsce-okrga-kadka-dla-pieszych-otwarta",
+      },
+    ],
   },
   {
     src: roundFootbridge20184,
-    alt: { PL: "Wyspa Yeronissos Cypr", EN: "Yeronissos Island Cyprus" },
+    alt: {
+      PL: "Okrągła kładka w Rzeszowie nocą z długą pochylnią po lewej",
+      EN: "Rzeszów’s circular footbridge at night with the long ramp on the left",
+    },
     year: 2019,
-    info: { PL: "Andrzej był tutaj", EN: "Andrzej was here" },
-    sources: cyprusSources,
+    info: {
+      PL: "Z trzech planowanych pochylni powstała tylko jedna, widoczna po lewej stronie zdjęcia. W ostatecznym projekcie znalazły się też dwie windy po przeciwnych stronach skrzyżowania.",
+      EN: "Of the three ramps originally planned, only the one on the left was built. The final design also included two lifts on opposite corners of the junction.",
+    },
+    sources: [
+      {
+        label: "Nowoczesne Budownictwo Inżynieryjne · PDF 2",
+        url: "https://bibliotekanauki.pl/articles/363995.pdf#page=2",
+      },
+    ],
   },
   {
     src: roundFootbridge2018,
-    alt: { PL: "Wyspa Yeronissos Cypr", EN: "Yeronissos Island Cyprus" },
+    alt: {
+      PL: "Świetlny pierścień kładki nad pasami ruchu na Alei Piłsudskiego w Rzeszowie",
+      EN: "The footbridge forms a ring of light above the lanes of Piłsudski Avenue in Rzeszów",
+    },
     year: 2019,
-    info: { PL: "Andrzej był tutaj", EN: "Andrzej was here" },
-    sources: cyprusSources,
+    info: {
+      PL: "Z góry światła kładki zlewają się w jasny pierścień. W poręcze pomostu, schodów i pochylni wbudowano łącznie 1030 opraw LED.",
+      EN: "From above, the lights of the footbridge blend into a bright ring. A total of 1,030 LED fixtures were built into the handrails along the deck, stairs and ramp.",
+    },
+    sources: [
+      {
+        label: "Inżynier Budownictwa",
+        url: "https://inzynierbudownictwa.pl/pierwsza-w-polsce-okragla-kladka-dla-pieszych-otwarta/",
+      },
+    ],
   },
   {
     src: spain2019,
