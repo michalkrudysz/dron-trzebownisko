@@ -364,36 +364,61 @@ export const portfolioPhotos: readonly Photo[] = [
   },
   {
     src: corinthCanal2017,
-    alt: { PL: "Kanał Koryncki, Grecja", EN: "Corinth Canal, Greece" },
+    alt: {
+      PL: "Widok wzdłuż Kanału Korynckiego na mosty i Zatokę Koryncką",
+      EN: "View along the Corinth Canal towards the bridges and the Gulf of Corinth",
+    },
     year: 2017,
     info: {
-      PL: "Imponujący Kanał Koryncki o długości 6,4 km i szerokości zaledwie 21 metrów",
-      EN: "The impressive Corinth Canal, 6.4 km long and only 21 meters wide",
+      PL: "Mosty drogowe i kolejowe nad kanałem ograniczają wysokość statków do 52 m, licząc od linii wody do najwyższego punktu jednostki.",
+      EN: "The road and rail bridges over the canal limit a ship’s height to 52 metres, measured from the waterline to its highest point.",
     },
+    sources: [
+      {
+        label: "Corinth Canal S.A.",
+        url: "https://corinthcanal.com/the-canal/specifications/?lang=en",
+      },
+    ],
   },
   {
     src: greece2017,
     alt: {
-      PL: "Zatoka w rejonie Peloponezu, Grecja",
-      EN: "Bay in the Peloponnese region, Greece",
+      PL: "Biała kaplica na wysepce Koronisi z wyspą Romvi w tle",
+      EN: "The white chapel on the islet of Koronisi with Romvi in the background",
     },
     year: 2017,
     info: {
-      PL: "Malownicza grecka zatoka z krystalicznie czystą wodą w odcieniach turkusu",
-      EN: "Picturesque Greek bay with crystal clear water in shades of turquoise",
+      PL: "Co roku 29 czerwca, w przeddzień święta Dwunastu Apostołów, wierni płyną łodziami z portu w Tolo na nieszpory w kaplicy na Koronisi.",
+      EN: "Every year on 29 June, the eve of the Feast of the Twelve Apostles, worshippers take boats from Tolo harbour to the chapel on Koronisi for vespers.",
     },
+    sources: [
+      {
+        label: "ArgolidaPortal.gr",
+        url: "https://www.argolidaportal.gr/news/93627/eortazei-kai-panigyrizei-o-ieros-naos-ton-agion-dodeka-apostolon-stin-nisida-koronisi",
+      },
+      {
+        label: "Anagnostis",
+        url: "https://www.anagnostis.org/2025/06/29/tolo-to-koronisi-giortazei-tous-agious-dodeka-apostolous/",
+      },
+    ],
   },
   {
     src: greece20172,
     alt: {
-      PL: "Wybrzeże Zatoki Korynckiej, Grecja",
-      EN: "Coast of the Corinthian Gulf, Greece",
+      PL: "Trójkątna wysepka Koronisi z kaplicą widziana z góry",
+      EN: "The triangular islet of Koronisi and its chapel seen from above",
     },
     year: 2017,
     info: {
-      PL: "Malownicze wybrzeże Grecji z zielonymi wzgórzami schodzącymi do lazurowego morza",
-      EN: "Picturesque Greek coastline with green hills descending to the azure sea",
+      PL: "Koronisi leży około 560 metrów od brzegu w Tolo. Jest mniejsza od obu sąsiednich wysp, Romvi i Daskalio.",
+      EN: "Koronisi lies about 560 metres off the coast of Tolo. It is smaller than both its neighbours, Romvi and Daskalio.",
     },
+    sources: [
+      {
+        label: "Argolikos Archival Library of History and Culture",
+        url: "https://argolikivivliothiki.gr/2017/08/10/koronisi/",
+      },
+    ],
   },
   {
     src: greece2018,
