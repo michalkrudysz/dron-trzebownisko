@@ -65,8 +65,27 @@
   }
 }
 
+.document,
+.feedback {
+  grid-area: 2 / 1;
+}
+
+.feedback {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 0.75rem;
+  max-height: var(--available);
+  overflow: auto;
+  padding: clamp(0.625rem, 3vmin, 1.5rem);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--panel);
+}
+
 .document {
   display: block;
+  color: var(--accent);
   max-width: 100%;
   cursor: zoom-in;
 
@@ -78,13 +97,17 @@
     display: flex;
     align-items: center;
     min-height: var(--control-size);
-    color: var(--accent);
     text-decoration: underline;
     text-underline-offset: 0.2em;
     font-size: max(14px, 0.9rem);
   }
 
-  img {
+  &:focus-visible span {
+    outline: inherit;
+    outline-offset: 3px;
+  }
+
+  img:not([hidden]) {
     display: block;
     max-width: 100%;
     max-height: var(--available);

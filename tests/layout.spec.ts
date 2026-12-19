@@ -416,3 +416,31 @@ test("loads small previews and opens the original only on request", async ({
     await page.keyboard.press("Escape");
   }
 });
+
+test("allows a failed reference scan to be retried without leaving the dialog", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/references");
+  const dialog = page.getByRole("dialog");
+  await page.route(
+    /-reference[^/]*\.jpg$/,
+    async (route) => {
+      await expect(dialog.getByRole("status")).toHaveText("Ładowanie skanu…");
+      await route.abort();
+    },
+    { times: 1 }
+  );
+  const card = page.getByRole("button", { name: /Waran Regały/ });
+  await card.click();
+  await expect(dialog.getByRole("alert")).toBeVisible();
+  await page.setViewportSize({ width: 568, height: 320 });
+  await dialog.getByRole("button", { name: "Spróbuj ponownie" }).press("Enter");
+  await expect(
+    dialog.getByRole("img", { name: /Waran Regały/ })
+  ).toBeInViewport();
+  await expect(dialog.getByRole("link")).toBeFocused();
+  await expect(dialog.getByRole("alert")).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(card).toBeFocused();
+});
