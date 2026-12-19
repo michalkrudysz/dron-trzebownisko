@@ -25,6 +25,7 @@ test("binds short words, initials and units without joining unrelated words", ()
     ["XVIII-wieczna brama", "XVIII-wieczna brama"],
     ["30 × 20 m court", "30\u00a0×\u00a020\u00a0m court"],
     ["14 lutego i 2 June", "14\u00a0lutego i\u00a02\u00a0June"],
+    ["61,5 metra", "61,5\u00a0metra"],
     ["1,2 hektara", "1,2\u00a0hektara"],
     ["163 tonnes", "163\u00a0tonnes"],
     ["20 m above", "20\u00a0m above"],

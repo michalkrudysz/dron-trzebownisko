@@ -5,7 +5,7 @@ const shortWord =
 const historicalPeriod = /\b([IVX]+)\s+(?=wieku\b|wojn\p{L}+)/gu;
 const nameWithNumeral = /(\p{Lu}\p{Ll}+)\s+(?=[IVX]{2,}(?:[.,]|\s|$))/gu;
 const measure =
-  /(\d)\s+(?=(?:km|cm|m|ha|kg|MB|s|metres|metrów|metry|sekund|seconds|roku|lat|hektara|hectares|tony|tonnes|milionów|million)(?!\p{L}))/gu;
+  /(\d)\s+(?=(?:km|cm|m|ha|kg|MB|s|metres|metra|metrów|metry|sekund|seconds|roku|lat|hektara|hectares|tony|tonnes|milionów|million)(?!\p{L}))/gu;
 const dayAndMonth =
   /(\d)\s+(?=(?:stycznia|lutego|marca|kwietnia|maja|czerwca|lipca|sierpnia|września|października|listopada|grudnia|January|February|March|April|May|June|July|August|September|October|November|December)(?!\p{L}))/gu;
 

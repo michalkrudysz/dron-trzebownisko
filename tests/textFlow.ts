@@ -21,21 +21,26 @@ export async function expectJoinedWords(scope: Locator) {
       if (/\S\s+\S/u.test(text)) texts.add(text);
       // Measure the actual lines as well as the non-breaking spaces. An
       // emergency wrap can separate two characters even across a hard space.
-      const breaksLine = (start: number, end: number) => {
-        range.setStart(node, start);
-        range.setEnd(node, end);
-        const boxes = Array.from(range.getClientRects());
-        return boxes.some((rect) => rect.top !== boxes[0]?.top);
+      const breaksLine = () => {
+        // WebKit rounds adjacent text nodes to slightly different subpixels.
+        const [first, ...rest] = Array.from(range.getClientRects());
+        return first && rest.some((box) => Math.abs(box.top - first.top) > 1);
       };
-      for (const match of text.matchAll(/(?<=\S)\u00a0(?=\S)/gu)) {
-        const space = match.index;
-        if (breaksLine(space - 1, space + 2))
-          problems.push(text.slice(Math.max(0, space - 15), space + 25));
+      // JSX can put a year or countdown in a separate text node.
+      for (const { index } of text.matchAll(/\u00a0/gu)) {
+        const left = index === 0 ? node.previousSibling : node;
+        const right = index + 1 === text.length ? node.nextSibling : node;
+        if (!(left instanceof Text && right instanceof Text)) continue;
+        if (!left.length || !right.length) continue;
+        range.setStart(left, (left === node ? index : left.length) - 1);
+        range.setEnd(right, right === node ? index + 2 : 1);
+        if (breaksLine()) problems.push(node.wholeText);
       }
       // A hyphen and an explicit <wbr> are valid breaks inside a compound.
       for (const match of text.matchAll(/drontrzebownisko\.pl|\p{L}{6,}/gu)) {
-        if (breaksLine(match.index, match.index + match[0].length))
-          problems.push(match[0]);
+        range.setStart(node, match.index);
+        range.setEnd(node, match.index + match[0].length);
+        if (breaksLine()) problems.push(match[0]);
       }
     }
     return { phrases: [...texts], broken: problems };
