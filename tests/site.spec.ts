@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { expectJoinedWords } from "./textFlow.ts";
 
 test.afterEach(async ({ page }) => {
   expect(await page.pageErrors()).toEqual([]);
@@ -254,6 +255,7 @@ test("keeps the quiz clock, order and score across both languages", async ({
   await expect(score).toHaveText("5 (100.00%)");
   await page.getByText("Answers and sources").click();
   await expect(page.locator("details a")).toHaveCount(5);
+  await expectJoinedWords(page.getByRole("main"));
   await expect(page.locator("details strong")).toHaveText([
     "Exhibition and Congress Centre",
     "Pope John Paul II",
@@ -294,10 +296,12 @@ test("offers an untimed quiz before the first question", async ({
   await page.setViewportSize({ width: 480, height: 320 });
   await page.evaluate(() => document.fonts.ready);
   for (let question = 2; question < 5; question++) {
+    await expectJoinedWords(page.getByRole("main"));
     await page.getByRole("main").getByRole("button").first().click();
     await page.clock.runFor(3000);
   }
   await expect(page.getByRole("status")).toHaveText("Pytanie 5 / 5");
+  await expectJoinedWords(page.getByRole("main"));
   await expect(page.getByRole("heading", { level: 1 })).toBeInViewport({
     ratio: 1,
   });

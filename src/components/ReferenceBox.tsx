@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import type { Reference } from "../../data/references";
 import { useLanguage } from "../store/language/languageContext";
+import { typeset } from "../utils/typography";
 import Dialog from "./Dialog";
 import MediaError from "./MediaError";
 import dialogStyles from "./Dialog.module.scss";
@@ -31,9 +32,9 @@ export default function ReferenceBox({ reference }: { reference: Reference }) {
           <img src={logo} alt="" />
         </span>
         <span className={classes.content}>
-          <strong className={classes.company}>{companyName}</strong>
+          <strong className={classes.company}>{typeset(companyName)}</strong>
           <span className={classes.quote}>
-            {polish ? descriptionPL : descriptionEN}
+            {typeset(polish ? descriptionPL : descriptionEN)}
           </span>
         </span>
       </button>

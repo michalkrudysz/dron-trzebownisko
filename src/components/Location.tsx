@@ -1,6 +1,7 @@
 import type { Photo } from "../../data/photos";
 import type { MunicipalityLocation } from "../../data/municipalityOfTrzebownisko";
 import { useLanguage } from "../store/language/languageContext";
+import { typeset } from "../utils/typography";
 import SourceLink from "./SourceLink";
 import PhotoGrid from "./PhotoGrid";
 import classes from "./Location.module.scss";
@@ -17,9 +18,9 @@ export default function Location({
   return (
     <section>
       <div className={classes.summary}>
-        <h2>{location.name}</h2>
+        <h2>{typeset(location.name)}</h2>
         <div className={classes.description}>
-          <p>{location.description[language]}</p>
+          <p>{typeset(location.description[language])}</p>
           <SourceLink source={location.source} />
         </div>
       </div>

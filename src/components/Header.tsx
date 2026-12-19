@@ -3,6 +3,7 @@ import { Link, NavLink } from "react-router-dom";
 import NAVIGATION_CONTENT from "../../data/navigationContent";
 import { paths } from "../paths";
 import { useLanguage } from "../store/language/languageContext";
+import { typeset } from "../utils/typography";
 import logo from "../assets/logo-small.png";
 import menu from "../assets/hamburger-menu.png";
 import closeMenuIcon from "../assets/close-menu.png";
@@ -91,7 +92,7 @@ export default function Header({ isOpen, setIsOpen }: HeaderProps) {
               (page === "discover" ? linkStyles.primary : linkStyles.link) ?? ""
             }
           >
-            {content[page]}
+            {typeset(content[page])}
           </NavLink>
         ))}
       </nav>

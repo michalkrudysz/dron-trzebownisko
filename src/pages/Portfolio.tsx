@@ -5,6 +5,7 @@ import FilmEditing from "../components/FilmEditing";
 import FilmProductions from "../components/FilmProductions";
 import PhotoGrid from "../components/PhotoGrid";
 import { useLanguage } from "../store/language/languageContext";
+import { typeset } from "../utils/typography";
 import classes from "./Portfolio.module.scss";
 
 const skills = [
@@ -23,7 +24,7 @@ export default function Portfolio() {
         <PhotoCarousel photos={portfolioPhotos} />
         <div className={classes.profile}>
           <h1>Portfolio</h1>
-          <p>{introduction[language]}</p>
+          <p>{typeset(introduction[language])}</p>
           <ul className={classes.skills}>
             {skills.map(({ name, percentage, color }) => (
               <li key={name}>

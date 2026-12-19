@@ -3,6 +3,7 @@ import QUESTIONS from "../../data/questions";
 import QUIZ_CONTENT from "../../data/quizContent";
 import { paths } from "../paths";
 import { useLanguage } from "../store/language/languageContext";
+import { typeset } from "../utils/typography";
 import type { Result } from "../types/quiz";
 import { useQuizHeading } from "../utils/useQuizHeading";
 import SourceLink from "./SourceLink";
@@ -49,12 +50,12 @@ export default function QuizEnd({ results, onRetry }: QuizEndProps) {
         </button>
       </div>
       <details>
-        <summary>{content.sources}</summary>
+        <summary>{typeset(content.sources)}</summary>
         <ol>
           {QUESTIONS.map((question) => (
             <li key={question.id}>
-              <p>{question.prompt[language]}</p>
-              <strong>{question.answers[0][language]}</strong>
+              <p>{typeset(question.prompt[language])}</p>
+              <strong>{typeset(question.answers[0][language])}</strong>
               <SourceLink source={question.source} />
             </li>
           ))}

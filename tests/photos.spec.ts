@@ -1,4 +1,5 @@
 import { expect, test, type Locator } from "@playwright/test";
+import { expectJoinedWords } from "./textFlow.ts";
 import { holdRequests } from "./holdRequests.ts";
 
 const galleries = [
@@ -35,6 +36,7 @@ for (const { path, count } of galleries) {
         await expect(modal.getByRole("heading", { level: 2 })).toHaveText(
           caption
         );
+        await expectJoinedWords(modal.locator("figcaption"));
         const fullPhoto = modal.locator("figure img");
         await expect(fullPhoto).toHaveAttribute("src", src);
         const width = await fullPhoto.evaluate(async (element) => {
@@ -48,7 +50,7 @@ for (const { path, count } of galleries) {
         const fact = await modal.locator("figcaption p").last().innerText();
         expect(date).toContain(
           language === "pl"
-            ? "Rok z archiwalnego podpisu"
+            ? "Rok z\u00a0archiwalnego podpisu"
             : "Year in the original caption"
         );
         const year = /\b20\d{2}\b/.exec(date)?.[0];

@@ -5,6 +5,7 @@ import PhotoControls from "./PhotoControls";
 import SourceLink from "./SourceLink";
 import type { Photo } from "../../data/photos";
 import { useLanguage } from "../store/language/languageContext";
+import { typeset } from "../utils/typography";
 import Dialog from "./Dialog";
 import classes from "./PhotoModal.module.scss";
 
@@ -148,15 +149,17 @@ export default function PhotoModal({
             initial={index === startIndex}
           />
           <figcaption className={classes.caption}>
-            <h2>{title}</h2>
+            <h2>{typeset(title)}</h2>
             <p className={classes.date}>
-              {polish
-                ? "Rok z archiwalnego podpisu"
-                : "Year in the original caption"}{" "}
+              {typeset(
+                polish
+                  ? "Rok z archiwalnego podpisu"
+                  : "Year in the original caption"
+              )}{" "}
               ·&nbsp;{photo.year}
             </p>
             <h3>{polish ? "Ciekawostka" : "Fun fact"}</h3>
-            <p>{photo.info[language]}</p>
+            <p>{typeset(photo.info[language])}</p>
             {photo.sources.map((source) => (
               <SourceLink key={source.url} source={source} />
             ))}

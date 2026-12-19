@@ -2,6 +2,7 @@ import REFERENCES from "../../data/references";
 import REFERENCES_CONTENT from "../../data/referencesContent";
 import ReferenceBox from "../components/ReferenceBox";
 import { useLanguage } from "../store/language/languageContext";
+import { typeset } from "../utils/typography";
 import classes from "./References.module.scss";
 
 export default function References() {
@@ -11,8 +12,8 @@ export default function References() {
   return (
     <section className={classes.page}>
       <div className={classes.heading}>
-        <h1>{content.title}</h1>
-        <p>{content.instructions}</p>
+        <h1>{typeset(content.title)}</h1>
+        <p>{typeset(content.instructions)}</p>
       </div>
       <ul className={classes.references}>
         {REFERENCES.map((reference) => (
@@ -21,7 +22,7 @@ export default function References() {
           </li>
         ))}
       </ul>
-      <p className={classes.story}>{content.story}</p>
+      <p className={classes.story}>{typeset(content.story)}</p>
     </section>
   );
 }

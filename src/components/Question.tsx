@@ -3,6 +3,7 @@ import { usePageStatus } from "../utils/usePageStatus";
 import type { QuizQuestion } from "../../data/questions";
 import QUIZ_CONTENT from "../../data/quizContent";
 import { useLanguage } from "../store/language/languageContext";
+import { typeset } from "../utils/typography";
 import type { Result, Selection } from "../types/quiz";
 import { previewImage, quizPhotoSizes } from "../utils/previewSources";
 import { useQuizHeading } from "../utils/useQuizHeading";
@@ -106,7 +107,7 @@ export default function Question({
       />
       <div>
         <h1 className={classes.title} ref={heading} tabIndex={-1}>
-          {question.prompt[language]}
+          {typeset(question.prompt[language])}
         </h1>
         <Answers
           answers={question.answers}

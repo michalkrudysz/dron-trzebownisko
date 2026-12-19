@@ -1,0 +1,64 @@
+import { expect, test } from "@playwright/test";
+import { typeset } from "../src/utils/typography.ts";
+import { expectJoinedWords } from "./textFlow.ts";
+
+test("binds short words, initials and units without joining unrelated words", () => {
+  const examples = [
+    ["by z innej perspektywy", "by z\u00a0innej perspektywy"],
+    ["i z\n   którymi", "i\u00a0z\u00a0którymi"],
+    ["„W mieście” (o św. Janie)", "„W\u00a0mieście” (o\u00a0św.\u00a0Janie)"],
+    ["I took a photo", "I\u00a0took a\u00a0photo"],
+    ["A village’s history", "A\u00a0village’s history"],
+    ["'I saw a church'", "'I\u00a0saw a\u00a0church'"],
+    ["Sp. z o.o.", "Sp. z\u00a0o.o."],
+    ["30 × 20 m court", "30\u00a0×\u00a020\u00a0m court"],
+    ["20 m above", "20\u00a0m above"],
+    ["J. Motyka · PDF 17", "J.\u00a0Motyka · PDF\u00a017"],
+    ["2019 roku i 10 sekund", "2019\u00a0roku i\u00a010\u00a0sekund"],
+  ] satisfies [string, string][];
+  for (const [raw, expected] of examples) {
+    expect(typeset(raw)).toBe(expected);
+    expect(typeset(expected)).toBe(expected);
+  }
+});
+
+for (const language of ["PL", "EN"]) {
+  test(
+    "keeps short words on the same line as their neighbours in " + language,
+    async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.addInitScript(
+        (lang) => localStorage.setItem("language", lang),
+        language
+      );
+      for (const path of [
+        "/",
+        "/portfolio",
+        "/references",
+        "/discover",
+        "/quiz?timer=off",
+      ]) {
+        await page.goto(path);
+        await expect(page.getByRole("main")).toBeVisible();
+        for (const [width, height, size] of [
+          [1518, 700, 100],
+          [1148, 992, 100],
+          [844, 390, 100],
+          [390, 844, 100],
+          [320, 568, 200],
+        ] satisfies [number, number, number][]) {
+          await page.setViewportSize({ width, height });
+          await page.evaluate(async (percent) => {
+            document.documentElement.style.fontSize = `${percent}%`;
+            await document.fonts.ready;
+          }, size);
+          await expectJoinedWords(page.locator("#root"));
+          const overflow = await page.evaluate(
+            () => document.documentElement.scrollWidth - innerWidth
+          );
+          expect(overflow).toBeLessThanOrEqual(1);
+        }
+      }
+    }
+  );
+}

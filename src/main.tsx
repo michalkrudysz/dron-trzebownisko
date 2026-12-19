@@ -6,7 +6,7 @@ import "./index.scss";
 
 getMountElement("loading")
   .querySelector("time")
-  ?.append(` – ${new Date().getFullYear()}`);
+  ?.append(`–${new Date().getFullYear()}`);
 createRoot(getMountElement("root")).render(
   <StrictMode>
     <App />

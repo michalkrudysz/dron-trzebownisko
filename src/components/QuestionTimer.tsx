@@ -51,7 +51,7 @@ export default function QuestionTimer({
         aria-label={QUIZ_CONTENT[language].timer}
         aria-valuetext={`${seconds} s`}
       />
-      <span aria-hidden="true">{seconds} s</span>
+      <span aria-hidden="true">{seconds}&nbsp;s</span>
     </div>
   );
 }

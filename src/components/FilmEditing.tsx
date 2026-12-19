@@ -1,5 +1,6 @@
 import { editingClips, editingCopy } from "../../data/portfolioContent";
 import { useLanguage } from "../store/language/languageContext";
+import { typeset } from "../utils/typography";
 import { previewImage } from "../utils/previewSources";
 import timeline from "../assets/portfolio/screenshot-from-the-premiere-pro-project.png";
 import VideoPreview from "./VideoPreview";
@@ -11,7 +12,7 @@ export default function FilmEditing() {
 
   return (
     <section>
-      <h2>{content.title}</h2>
+      <h2>{typeset(content.title)}</h2>
       <div className={classes.editing}>
         <img
           className={classes.timeline}
@@ -25,16 +26,16 @@ export default function FilmEditing() {
           {...previewImage(timeline, "(min-width: 58rem) 44vw, 94vw")}
         />
         <div>
-          <p>{content.description}</p>
-          <h3>{content.heading}</h3>
+          <p>{typeset(content.description)}</p>
+          <h3>{typeset(content.heading)}</h3>
           <ul>
             {content.steps.map((step) => (
-              <li key={step}>{step}</li>
+              <li key={step}>{typeset(step)}</li>
             ))}
           </ul>
         </div>
       </div>
-      <p className={classes.note}>{content.info}</p>
+      <p className={classes.note}>{typeset(content.info)}</p>
       <div className={classes.clips}>
         {editingClips.map((video) => (
           <VideoPreview key={video.src} video={video} />

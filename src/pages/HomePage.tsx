@@ -5,6 +5,7 @@ import HOME_PAGE_CONTENT from "../../data/homePageContent";
 import REFERENCES from "../../data/references";
 import { paths } from "../paths";
 import { useLanguage } from "../store/language/languageContext";
+import { typeset } from "../utils/typography";
 import { usePageStatus } from "../utils/usePageStatus";
 import { shuffle } from "../utils/shuffle";
 import ReferenceBox from "../components/ReferenceBox";
@@ -48,22 +49,26 @@ export default function HomePage() {
         <section className={classes.section}>
           <div>
             <h1 className={classes.title}>
-              <span className={classes.greeting}>{content.greeting}</span>{" "}
-              {content.introduction}
+              <span className={classes.greeting}>
+                {typeset(content.greeting)}
+              </span>{" "}
+              {typeset(content.introduction)}
             </h1>
-            <p className={classes.description}>{content.description}</p>
+            <p className={classes.description}>
+              {typeset(content.description)}
+            </p>
             <div className={classes.buttons}>
               <Link to={paths.portfolio} className={linkStyles.link}>
-                {content.buttons.portfolio}
+                {typeset(content.buttons.portfolio)}
               </Link>
               <Link to={paths.discover} className={linkStyles.primary}>
-                {content.buttons.discover}
+                {typeset(content.buttons.discover)}
               </Link>
             </div>
           </div>
           <div>
             <h2 className={classes.referencesTitle}>
-              {NAVIGATION_CONTENT[language].references}
+              {typeset(NAVIGATION_CONTENT[language].references)}
             </h2>
             <ul
               ref={cards}
@@ -81,7 +86,7 @@ export default function HomePage() {
         </section>
       </div>
       <footer className={classes.footer}>
-        © 2017 - {currentYear} Michał Krudysz
+        ©&nbsp;2017–{currentYear} Michał&nbsp;Krudysz
       </footer>
       <div hidden>
         {REFERENCES.filter((item) => !references.includes(item)).map((item) => (

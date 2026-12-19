@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { QuizQuestion } from "../../data/questions";
 import { useLanguage } from "../store/language/languageContext";
+import { typeset } from "../utils/typography";
 import type { Selection } from "../types/quiz";
 import { shuffle } from "../utils/shuffle";
 import classes from "./Question.module.scss";
@@ -42,7 +43,7 @@ export default function Answers({
               <span aria-hidden="true">
                 {showCorrect ? "✓" : showError ? "×" : selected ? "●" : ""}
               </span>
-              {answer[language]}
+              {typeset(answer[language])}
             </button>
           </li>
         );
