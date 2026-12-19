@@ -334,7 +334,7 @@ test("steps the home references through one queue until a card is focused", asyn
   // and brings the next reference to the top. Eight steps come full circle.
   let steps = 0;
   while (steps < size) {
-    await page.clock.runFor(4000);
+    await page.clock.runFor(5000);
     await expect(cards).toHaveText(inView(++steps));
     expect((await bounds(footer)).y).toBeCloseTo(initialY, 1);
   }
@@ -355,7 +355,7 @@ test("steps the home references through one queue until a card is focused", asyn
       content:
         "::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-play-state: paused !important; }",
     });
-    await page.clock.runFor(4000);
+    await page.clock.runFor(5000);
     await expect(cards).toHaveText(inView(++steps));
     await expect
       .poll(() =>
@@ -387,7 +387,7 @@ test("steps the home references through one queue until a card is focused", asyn
 
   await page.locator("main button").first().focus();
   await page.keyboard.press("Shift+Tab");
-  await page.clock.runFor(12000);
+  await page.clock.runFor(15000);
   // Another step would start within a frame.
   await page.waitForTimeout(250);
   await expect(cards).toHaveText(inView(steps));

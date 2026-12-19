@@ -190,7 +190,7 @@
 // The reference cards turn like a carousel, four at a time and in step: the
 // next card turns in from above, two cards change places and the last one
 // turns out below. The rules select only the cards' transition class.
-$turn-time: 1100ms;
+$turn-time: 1800ms;
 $turn-ease: cubic-bezier(0.65, 0, 0.35, 1);
 
 ::view-transition-group(.turning) {

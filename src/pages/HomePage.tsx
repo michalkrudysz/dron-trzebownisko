@@ -67,7 +67,7 @@ export default function HomePage() {
       document
         .startViewTransition(() => flushSync(step))
         .ready.catch(() => undefined);
-    }, 4000);
+    }, 5000);
     return () => {
       clearInterval(interval);
       const { style } = document.documentElement;
