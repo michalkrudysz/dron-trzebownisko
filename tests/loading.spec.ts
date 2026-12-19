@@ -266,6 +266,35 @@ test("waits for the currently selected responsive image after rotation", async (
   expect(originals).toEqual([]);
 });
 
+test("adapts the carousel image when text zoom changes the column width", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1024, height: 768 });
+  const originals = watchOriginals(page);
+  await page.goto("/portfolio");
+  await expectReady(page);
+  const featured = page.locator("main img[sizes]").first();
+  const first = await featured.evaluate((img) => {
+    if (!(img instanceof HTMLImageElement)) throw new Error("Missing photo");
+    return img.currentSrc;
+  });
+  await page.addStyleTag({ content: "html { font-size: 200% }" });
+  await expect
+    .poll(() =>
+      featured.evaluate(
+        (img, small) =>
+          img instanceof HTMLImageElement &&
+          img.clientWidth > 512 &&
+          img.complete &&
+          img.naturalWidth > 0 &&
+          img.currentSrc !== small,
+        first
+      )
+    )
+    .toBe(true);
+  expect(originals).toEqual([]);
+});
+
 test("reserves each film's frame while the poster is visible", async ({
   page,
 }) => {

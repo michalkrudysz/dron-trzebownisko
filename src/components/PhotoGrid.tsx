@@ -5,26 +5,18 @@ import { previewImage, thumbnail } from "../utils/previewSources";
 import PhotoModal from "./PhotoModal";
 import classes from "./PhotoGrid.module.scss";
 
-// Match the two-column layouts in Portfolio. Below 21rem in height,
-// the landscape carousel also caps the image at 16rem to fit its controls.
-const carouselSizes =
-  "(min-width: 58rem) min(42.5vw, 36rem), " +
-  "(max-height: 21rem) 16rem, " +
-  "(min-width: 36rem) and (max-height: 30rem) min(43vw, 21.25rem), " +
-  "min(90vw, 44rem)";
-
 type PhotoButtonProps = {
   photo: Photo;
   gallery: readonly Photo[];
   onClose?: (index: number) => void;
-  featured?: boolean;
+  previewWidth?: number;
 };
 
 export function PhotoButton({
   photo,
   gallery,
   onClose,
-  featured = false,
+  previewWidth,
 }: PhotoButtonProps) {
   const { language } = useLanguage();
   const image = useRef<HTMLImageElement>(null);
@@ -51,13 +43,16 @@ export function PhotoButton({
           key={photo.src}
           ref={image}
           style={
-            featured
+            previewWidth
               ? { backgroundImage: `url("${thumbnail(photo.src) ?? ""}")` }
               : undefined
           }
           alt={photo.alt[language]}
           decoding="async"
-          {...previewImage(photo.src, featured ? carouselSizes : undefined)}
+          {...previewImage(
+            photo.src,
+            previewWidth ? `${previewWidth}px` : undefined
+          )}
         />
       </button>
       {opened && (
