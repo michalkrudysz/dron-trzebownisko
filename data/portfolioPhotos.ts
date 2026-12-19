@@ -879,24 +879,58 @@ export const portfolioPhotos: readonly Photo[] = [
   },
   {
     src: mountains2018,
-    alt: { PL: "Wyspa Yeronissos Cypr", EN: "Yeronissos Island Cyprus" },
+    alt: {
+      PL: "Tatry Bielskie nad ośnieżonymi polami i lasami",
+      EN: "The Belianske Tatras above snow-covered fields and forests",
+    },
     year: 2019,
-    info: { PL: "Andrzej był tutaj", EN: "Andrzej was here" },
-    sources: cyprusSources,
+    info: {
+      PL: "Hawrań i Płaczliwa Skała to dwa najwyższe szczyty Tatr Bielskich. Różnią się wysokością o mniej niż 10 metrów.",
+      EN: "Havran and Ždiarska vidla are the two highest peaks in the Belianske Tatras. They differ in height by less than 10 metres.",
+    },
+    sources: [
+      {
+        label: "Obec Ždiar",
+        url: "https://zdiar.sk/zastavenie-5c-povest-o-vidle-a-havranovi/",
+      },
+      {
+        label: "Piotr Mielus · Prace Geograficzne · PDF 25",
+        url: "https://bibliotekanauki.pl/articles/59882261.pdf#page=25",
+      },
+    ],
   },
   {
     src: przemyska2017,
-    alt: { PL: "Wyspa Yeronissos Cypr", EN: "Yeronissos Island Cyprus" },
+    alt: {
+      PL: "Serpentyny drogi krajowej nr 28 nad Wujskim w Górach Słonnych",
+      EN: "Hairpin bends on Route 28 above Wujskie in the Słonne Mountains",
+    },
     year: 2019,
-    info: { PL: "Andrzej był tutaj", EN: "Andrzej was here" },
-    sources: cyprusSources,
+    info: {
+      PL: "Na zdjęciu widać sześć z 18 serpentyn na drodze przez Góry Słonne. Do lat 70. XX wieku kierowcy jadący tędy w stronę Przemyśla pokonywali aż 42 takie zakręty.",
+      EN: "This view shows six of the 18 hairpin bends on the road through the Słonne Mountains. Until the 1970s, drivers heading this way towards Przemyśl had to negotiate 42 such bends.",
+    },
+    sources: [
+      { label: "Gmina Sanok", url: "https://gminasanok.pl/wujskie.html" },
+    ],
   },
   {
     src: przemyska20172,
-    alt: { PL: "Wyspa Yeronissos Cypr", EN: "Yeronissos Island Cyprus" },
+    alt: {
+      PL: "Droga krajowa nr 28 na zalesionym stoku Gór Słonnych powyżej Wujskiego",
+      EN: "National Road 28 on a wooded slope of the Słonne Mountains above Wujskie",
+    },
     year: 2019,
-    info: { PL: "Andrzej był tutaj", EN: "Andrzej was here" },
-    sources: cyprusSources,
+    info: {
+      PL: "Tędy prowadziła trasa Bieszczadzkiego Wyścigu Górskiego. W 1988 roku niektórym zakrętom zaczęto nadawać nazwiska kierowców, którzy rozbili na nich swoje samochody.",
+      EN: "The Bieszczady Hill Climb followed this road. In 1988, a tradition began of naming bends after drivers who had crashed there.",
+    },
+    sources: [
+      {
+        label: "Automobilklub Małopolski Krosno",
+        url: "https://bieszczadzkiwyscig.pl/2019/05/07/krotka-historia-bieszczadzkiego-wyscigu-gorskiego/",
+      },
+    ],
   },
   {
     src: sanIntoTheWisla2019,
