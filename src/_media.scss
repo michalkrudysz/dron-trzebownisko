@@ -1,0 +1,11 @@
+@mixin phone {
+  @media (width <= 38rem), (height <= 30rem) and (width <= 60rem) {
+    @content;
+  }
+}
+
+@mixin gallerySides {
+  @media (width >= 62rem) and (height > 30rem) {
+    @content;
+  }
+}

@@ -1,0 +1,51 @@
+@use "../media";
+
+.site-footer {
+  --glow-opacity: 0.5;
+  flex: none;
+  align-self: stretch;
+  font-weight: 400;
+  position: relative;
+  text-align: center;
+  padding: 1rem var(--gutter, clamp(16px, 5vw, 4rem))
+    max(1.25rem, env(safe-area-inset-bottom));
+  color: #e5f1ff;
+  font-size: 0.9375rem;
+  letter-spacing: 0.03em;
+
+  :root[data-home] & {
+    --glow-opacity: 1;
+  }
+
+  &::before {
+    content: "";
+    opacity: var(--glow-opacity);
+    position: absolute;
+    inset: auto 0 0;
+    height: clamp(7rem, 18svh, 12rem);
+    background: radial-gradient(
+      ellipse 70% 100% at 50% 105%,
+      #10549e,
+      #083970 32%,
+      #041b37 60%,
+      transparent 100%
+    );
+    pointer-events: none;
+    z-index: -1;
+  }
+}
+
+@container (width > 61rem) {
+  @media (height <= 44rem) {
+    .site-footer {
+      padding-block: 0.5rem max(0.75rem, env(safe-area-inset-bottom));
+    }
+  }
+}
+
+@include media.phone {
+  .site-footer::before {
+    height: clamp(4.5rem, 11svh, 6.5rem);
+    opacity: calc(0.45 * var(--glow-opacity));
+  }
+}

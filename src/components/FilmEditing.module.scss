@@ -1,289 +1,74 @@
-.top {
-  display: flex;
-  justify-content: center;
-  margin-top: 1.5em;
+@use "../media";
 
-  .title {
-    text-align: center;
-    font-size: 1.4em;
-    padding: 0.4em 0.8em;
-    border-radius: 3px;
+.editing,
+.clips {
+  display: grid;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  align-items: center;
+}
+
+.editing {
+  color: #dce5ef;
+  line-height: 1.65;
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
+
+  h3 {
+    margin: 1.25rem 0 0.875rem;
+    color: #fff;
+    font-size: 1.1em;
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+
+  ul {
+    padding-inline-start: 1.25em;
+  }
+
+  li + li {
+    margin-top: 0.5rem;
+  }
+  li::marker {
+    color: var(--accent);
   }
 }
 
-.film-editing {
-  display: flex;
+.timeline {
+  display: block;
   width: 100%;
-  font-size: 1em;
-  color: white;
+  height: auto;
+  border: 1px solid #406a9f;
+  border-radius: 0.5rem;
+  padding: clamp(0.375rem, 1.25vw, 1rem);
+}
 
-  .left {
-    width: 60%;
+.note {
+  max-width: 65ch;
+  margin: clamp(1.75rem, 4vw, 3rem) auto 1.5rem;
+  text-align: center;
+  font-size: clamp(1rem, 1.55vw, 1.125rem);
+}
 
-    .photo-box {
-      position: relative;
-      top: 0.8em;
-      left: 50%;
-      transform: translateX(-38%);
-
-      .photo {
-        width: 70%;
-        padding: 1.5em;
-        border: 2px solid #7eb0f2;
-
-        img {
-          width: 100%;
-          height: 100%;
-        }
-      }
-    }
-  }
-
-  .right {
-    position: relative;
-    width: 40%;
-    right: 10em;
-    padding: 0 2em 0 3em;
-    border-left: 2px solid #7eb0f2;
-
-    .text {
-      font-size: 1.2em;
-      font-weight: 400;
-      letter-spacing: 0.05em;
-    }
-
-    h2 {
-      margin: 0.3em 0;
-      font-size: 1.2em;
-      font-weight: 600;
-    }
-
-    .list {
-      font-size: 0.95em;
-      padding-left: 0.3em;
-
-      li {
-        margin-top: 0.1em;
-      }
-    }
+@container (width < 12rem) {
+  .editing ul {
+    padding-inline-start: 0;
+    list-style-position: inside;
   }
 }
 
-.materials {
-  margin-top: 2em;
-  padding: 0 2em;
-
-  .info {
-    text-align: center;
-    font-size: 0.9em;
-    font-weight: 400;
-    letter-spacing: 0.02em;
-  }
-
-  .video-box {
-    display: flex;
-    width: 100%;
-    margin-top: 1em;
-    justify-content: center;
-    gap: 1em;
-
-    .video {
-      width: 40%;
-      cursor: pointer;
-
-      img {
-        width: 100%;
-        height: 100%;
-        border-radius: 5px;
-      }
-    }
+@container (width >= 42rem) {
+  .clips {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 1515px) {
-  .top {
-    .title {
-      font-size: 1.3em;
-    }
-  }
-
-  .film-editing {
-    font-size: 0.85em;
-
-    .left {
-      .photo-box {
-        top: 3.6em;
-        left: 50%;
-        transform: translateX(-38%);
-
-        .photo {
-          width: 70%;
-          padding: 1.5em;
-          border: 2px solid #7eb0f2;
-
-          img {
-            width: 100%;
-            height: 100%;
-          }
-        }
-      }
-    }
-
-    .right {
-      right: 7em;
-      width: 40%;
-      padding: 0 1em 0 3.5em;
-      border-left: 2px solid #7eb0f2;
-
-      .text {
-        font-size: 1.25em;
-        font-weight: 400;
-        letter-spacing: 0.04em;
-      }
-
-      h2 {
-        font-size: 1.15em;
-      }
-
-      .list {
-        font-size: 1em;
-      }
-    }
-  }
-
-  .materials {
-    margin-top: 1.5em;
-    padding: 0 4em;
-
-    .info {
-      font-size: 0.85em;
-      letter-spacing: 0.01em;
-    }
-
-    .video-box {
-      display: flex;
-      width: 100%;
-      margin-top: 1em;
-      justify-content: center;
-      gap: 1em;
-
-      .video {
-        margin-top: 0.2em;
-        width: 45%;
-      }
-    }
+@container (width >= 58rem) {
+  .editing {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
   }
 }
 
-@media (max-width: 430px) {
-  .top {
-    margin-top: 0.8em;
-
-    .title {
-      font-size: 1.1em;
-      padding: 0.4em;
-    }
-  }
-
-  .film-editing {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    font-size: 0.85em;
-    margin-top: 0.5em;
-
-    .left {
-      .photo-box {
-        position: relative;
-        width: 100%;
-        top: 0em;
-        left: 14.7%;
-        transform: translateX(0%);
-
-        .photo {
-          width: 26em;
-          padding: 0;
-          border: 2px solid #7eb0f2;
-
-          img {
-            width: 100%;
-            height: 100%;
-          }
-        }
-      }
-    }
-
-    .right {
-      position: relative;
-      width: 100%;
-      margin-top: 0.9em;
-      padding: 0 1em 0 2em;
-      right: 0em;
-      border-left: 0;
-
-      .text {
-        font-size: 1.25em;
-        font-weight: 400;
-        letter-spacing: 0.04em;
-      }
-
-      h2 {
-        font-size: 1.15em;
-      }
-
-      .list {
-        font-size: 1.15em;
-      }
-    }
-  }
-
-  .materials {
-    margin-top: 0.7em;
-    padding: 0 0.7em;
-
-    .info {
-      text-align: center;
-      font-size: 0.85em;
-      font-weight: 300;
-      letter-spacing: 0;
-    }
-
-    .video-box {
-      display: flex;
-      flex-direction: column;
-      width: 100%;
-      margin-top: 1em;
-      justify-content: center;
-      gap: 0.5em;
-
-      .video {
-        width: 100%;
-        cursor: pointer;
-
-        img {
-          width: 100%;
-          height: 100%;
-          border-radius: 5px;
-        }
-      }
-    }
-  }
-}
-@media (max-width: 390px) {
-  .film-editing {
-    .left {
-      .photo-box {
-        left: 11%;
-
-        .photo {
-          width: 25em;
-        }
-      }
-    }
-
-    .right {
-      margin-top: 1em;
-      padding: 0 1em 0 1.7em;
-    }
+@include media.phone {
+  .timeline {
+    border-color: var(--border);
   }
 }

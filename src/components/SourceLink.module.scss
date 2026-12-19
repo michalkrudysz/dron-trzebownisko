@@ -1,0 +1,16 @@
+.source {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-block: 0.4rem;
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+
+  &:hover {
+    color: #fff;
+  }
+}

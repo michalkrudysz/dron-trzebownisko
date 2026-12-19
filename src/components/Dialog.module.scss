@@ -1,0 +1,77 @@
+.dialog {
+  --inset: clamp(8px, 2vmin, 1.5rem);
+  --top: max(var(--inset), env(safe-area-inset-top));
+  --bottom: max(var(--inset), env(safe-area-inset-bottom));
+  --control-size: clamp(44px, 2.75rem, 52px);
+  --gap: min(0.5rem, 10px);
+  --available: calc(
+    100dvh - var(--top) - var(--bottom) - var(--control-size) - var(--gap)
+  );
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  border: none;
+  padding: var(--top) max(var(--inset), env(safe-area-inset-right))
+    var(--bottom) max(var(--inset), env(safe-area-inset-left));
+  background: transparent;
+  color: #fff;
+  overscroll-behavior: contain;
+
+  &[open] {
+    display: grid;
+    grid-template-rows: var(--control-size) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+    gap: var(--gap);
+  }
+
+  &::backdrop {
+    background: rgb(0 3 10 / 92%);
+  }
+}
+
+:global(#modal-reference) .dialog::backdrop {
+  animation: dimPage 220ms ease-out;
+}
+
+@keyframes dimPage {
+  from {
+    opacity: 0.55;
+  }
+}
+
+.close {
+  grid-area: 1 / 1;
+  justify-self: end;
+  width: var(--control-size);
+  height: var(--control-size);
+  border-radius: 50%;
+  background: var(--blue);
+  display: grid;
+  place-items: center;
+
+  img {
+    width: 100%;
+    filter: brightness(0) invert(1);
+  }
+}
+
+:global(html):has(.dialog[open]) {
+  overflow: hidden;
+}
+
+.feedback {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 0.75rem;
+  max-height: var(--available);
+  overflow: auto;
+  padding: clamp(0.625rem, 3vmin, 1.5rem);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--panel);
+}

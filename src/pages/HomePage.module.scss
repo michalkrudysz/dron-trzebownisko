@@ -1,343 +1,268 @@
-.home-page {
+.home {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  flex: 1;
+  width: var(--page-width);
+  margin-inline: auto;
+  padding-block: clamp(1.5rem, 5svh, 4rem);
+}
+
+.section {
+  display: grid;
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: center;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+}
+
+.title {
+  font-size: clamp(2rem, 4.1vw, 3.25rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.greeting {
+  display: block;
+  width: fit-content;
+  margin-bottom: 0.18em;
+  padding: 0.04em 0.25em 0.09em;
+  background: var(--blue);
+  font-weight: 800;
+  animation: wave 1s ease-in-out 2;
+}
+
+.description {
+  margin-top: 1.25rem;
+  color: #e0e7f1;
+  font-size: clamp(1.0625rem, 1.55vw, 1.25rem);
+  line-height: 1.6;
+  font-weight: 400;
+  text-wrap: balance;
+
+  // Keep the closing phrase together while it fits at the reader’s text size.
+  span {
+    display: inline-block;
+    max-inline-size: 100%;
+    vertical-align: bottom;
+  }
+}
+
+@container (width < 12rem) {
+  .description {
+    font-size: 1rem;
+    letter-spacing: -0.01em;
+  }
+}
+
+.buttons {
   display: flex;
-  margin-top: 5em;
-  height: auto;
-  position: relative;
-  padding-top: 0.8em;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
 
-  .section {
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    height: 100%;
-    .left-container {
-      padding-top: 2em;
-      width: 50%;
-      padding-left: 15em;
-      padding-right: 4em;
-      letter-spacing: 0.05em;
-      margin-left: 2em;
-      .h1 {
-        font-size: 3.5em;
-        padding-right: 1em;
-        font-weight: normal;
+.referencesTitle {
+  display: none;
+}
 
-        .highlighted-text {
-          font-weight: 800;
-          background-color: #5c9df2;
-          padding: 0.1em 0.3em;
-          display: inline-block;
-          animation: wave 2s 3 ease-in-out;
-        }
-      }
+.cards {
+  // The page reads how many cards are in view before each turn.
+  --in-view: 3;
+  list-style: none;
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: clamp(0.75rem, 1.75svh, 1.25rem);
 
-      .h2 {
-        margin-top: 0.3em;
-        font-size: 1.35em;
-        padding-right: 1.5em;
-        font-weight: 400;
-      }
+  > li {
+    width: min(100%, clamp(24rem, 68%, 28rem));
+    min-height: 10rem;
+    min-width: 0;
 
-      .button-container {
-        display: flex;
-        justify-content: flex-end;
-        align-items: center;
-        margin-top: 2em;
-        margin-right: 4em;
-        gap: 1em;
-      }
+    // Size all three rows for the tallest quote at the current text size.
+    // The remaining quotes share the first cell without adding more rows.
+    &:first-child,
+    &:nth-child(n + 4) {
+      grid-area: 1 / 1;
     }
 
-    .right-container {
-      width: 50%;
+    &:nth-child(n + 4) {
+      visibility: hidden;
+    }
+
+    &:nth-child(2) {
+      justify-self: end;
+    }
+
+    // The first two cards paint above the third and above the waiting one,
+    // and a transition keeps that order: the arriving card turns in under
+    // the first and the leaving card turns out under the second.
+    &:nth-child(-n + 2) {
       position: relative;
-      margin-left: 2em;
+      z-index: 1;
+    }
+  }
+}
 
-      .first {
-        position: relative;
-        z-index: 1;
-      }
-      .second {
-        position: absolute;
-        top: 10em;
-        left: 18em;
-        z-index: 5;
-      }
-      .third {
-        position: absolute;
-        top: 20em;
-        z-index: 2;
+@container (width <= 61rem) {
+  .section {
+    grid-template-columns: minmax(0, 1fr);
+    margin-inline: auto;
+    max-width: 38rem;
+  }
+
+  .title {
+    font-size: clamp(1.75rem, 8.6vw, 3rem);
+  }
+}
+
+@container (width <= 38rem) {
+  .referencesTitle {
+    display: block;
+    font-size: 1.375rem;
+    margin-bottom: 1rem;
+  }
+
+  .cards > li {
+    width: 100%;
+  }
+}
+
+@media (width <= 30rem) {
+  .cards > li {
+    min-height: 11.375rem;
+  }
+
+  .buttons a {
+    flex-grow: 1;
+    min-width: 0;
+  }
+}
+
+@media (width <= 22rem) {
+  .cards > li {
+    min-height: 12.75rem;
+  }
+}
+
+@media (height <= 48rem) {
+  .home {
+    padding-block: 1rem;
+  }
+}
+
+@container (width > 61rem) {
+  @media (height <= 44rem) {
+    .home {
+      padding-block: clamp(0.25rem, 20svh - 6.5rem, 0.75rem);
+    }
+    .cards {
+      --card-padding: clamp(7px, 10svh - 3.5rem, 0.875rem) 0.875rem;
+      --quote-leading: 1.35;
+      gap: clamp(0.5rem, 8svh - 2.25rem, 0.75rem);
+
+      > li {
+        min-height: clamp(8rem, 30svh - 3.25rem, 10rem);
+        width: min(100%, clamp(25rem, 70%, 29rem));
       }
     }
   }
 }
-.shadow {
-  position: absolute;
-  bottom: 0;
-  width: 100%;
-  -webkit-box-shadow: 0px -100px 100px 12px rgba(30, 111, 217, 1);
-  -moz-box-shadow: 0px -100px 100px 12px rgba(30, 111, 217, 1);
-  box-shadow: 0px -100px 100px 12px rgba(30, 111, 217, 1);
+
+@media (height <= 30rem) and (width <= 61rem) {
+  .title {
+    font-size: 2rem;
+  }
+  .description {
+    margin-top: 0.75rem;
+  }
+  .buttons {
+    margin-top: 1rem;
+  }
 }
 
-@media (max-width: 1684px) {
-  .home-page .section .left-container {
-    padding-left: 10em;
-    padding-right: 2em;
-  }
-  .home-page .section .left-container .h1 {
-    font-size: 3em;
-  }
-  .home-page .section .left-container .h2 {
-    font-size: 1.2em;
-  }
-  .home-page .section .right-container {
-    margin-left: 2.5em;
-  }
-  .home-page .section .right-container .second {
-    top: 8em;
-  }
-  .home-page .section .right-container .third {
-    top: 16em;
-  }
-}
-@media (max-width: 1515px) {
-  .home-page {
-    margin-top: 6.5em;
-  }
-  .home-page .section .left-container {
-    padding-top: 2.8em;
-    padding-left: 8em;
-    padding-right: 1.8em;
-    margin-left: 0.7em;
-  }
-  .home-page .section .left-container .h1 {
-    font-size: 2.8em;
-  }
-  .home-page .section .right-container {
-    margin-left: 2em;
-  }
-  .home-page .section .right-container .second {
-    top: 7em;
-    left: 16em;
-  }
-}
-@media (max-width: 1440px) {
-  .home-page .section .left-container {
-    padding-top: 3.5em;
-    padding-right: 2em;
-    margin-left: 0.3em;
-  }
-  .home-page .section .left-container .h1 {
-    font-size: 2.5em;
-  }
-  .home-page .section .left-container .h2 {
-    font-size: 1.1em;
-  }
-  .home-page .section .right-container {
-    margin-left: 1em;
-  }
-}
-@media (max-width: 1388px) {
-  .home-page .section .left-container {
-    padding-left: 6em;
-    margin-left: 0.2em;
-  }
-  .home-page .section .right-container {
-    margin-left: 0em;
-  }
-  .home-page .section .right-container .second {
-    left: 16em;
-  }
-}
-@media (max-width: 1280px) {
-  .home-page .section .left-container {
-    padding-left: 5em;
-    margin-left: 0.1em;
-  }
-  .home-page .section .left-container .h1 {
-    font-size: 2em;
-  }
-  .home-page .section .right-container {
-    margin-left: 0em;
-  }
-  .home-page .section .right-container .second {
-    top: 7em;
-    left: 14em;
-  }
-}
-@media (max-width: 1160px) {
-  .home-page .section .right-container .second {
-    left: 11em;
-  }
-}
-@media (max-width: 1025px) {
-  .home-page {
-    margin-top: 2em;
-    .section {
-      flex-direction: column;
-      .left-container {
-        padding: 0.2em 12em 0 10em;
-        margin-left: 1em;
-        width: 100%;
-        .h1 {
-          margin-top: 0.5em;
-          font-size: 3.5em;
+// A tall two-column window shows four cards, and the carousel turns them in
+// a circle.
+@container (width > 61rem) {
+  @media (height >= 48rem) {
+    .cards {
+      --in-view: 4;
+      --card-padding: clamp(0.5rem, 2.6svh - 0.75rem, 1rem) 1rem;
+      --quote-leading: 1.35;
+      gap: clamp(0.5rem, 1.5svh, 1.25rem);
+
+      > li {
+        min-height: clamp(7.25rem, 17svh - 0.75rem, 10rem);
+
+        &:nth-child(4) {
+          grid-area: auto;
+          justify-self: end;
+          visibility: visible;
         }
-        .h2 {
-          margin-top: 1.5em;
-          font-size: 1.6em;
-          letter-spacing: 0.1em;
-        }
-        .button-container {
-          margin: 2em 0 0;
-          flex-direction: column;
-        }
-      }
-      .right-container {
-        margin: 1em 0 6em;
-        width: 100%;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        .first,
-        .second,
-        .third {
+
+        // The third card is lifted as well, so the card in the last place
+        // returns to the top under the other three.
+        &:nth-child(3) {
           position: relative;
-          left: 0;
-        }
-        .first {
-          margin-top: 2em;
-        }
-        .second {
-          top: 1em;
-        }
-        .third {
-          top: 2em;
+          z-index: 1;
         }
       }
-    }
-  }
-  .shadow {
-    position: absolute;
-    bottom: -16em;
-  }
-  .footer {
-    display: none;
-  }
-}
-@media (max-width: 820px) {
-  .home-page .section .left-container {
-    padding: 0 4em;
-    margin-left: 0;
-    .h1 {
-      font-size: 3.2em;
-    }
-    .button-container {
-      justify-content: center;
-      align-items: center;
-    }
-  }
-  .home-page .section .right-container .second {
-    top: 1.5em;
-  }
-  .home-page .section .right-container .third {
-    top: 3em;
-  }
-}
-@media (max-width: 768px) {
-  .home-page .section .left-container {
-    .h1 {
-      font-size: 3em;
-    }
-    .h2 {
-      font-size: 1.4em;
-    }
-    .button-container {
-      font-size: 0.9em;
-    }
-  }
-}
-@media (max-width: 430px) {
-  .home-page .section .left-container {
-    padding: 0 2em;
-    .h1 {
-      font-size: 2.4em;
-    }
-    .h2 {
-      font-size: 1.3em;
-    }
-    .button-container {
-      font-size: 0.65em;
-      margin-top: 2.3em;
-      gap: 1.5em;
-    }
-  }
-  .home-page .section .right-container {
-    margin-top: 0.5em;
-  }
-}
-@media (max-width: 412px) {
-  .home-page .section .left-container {
-    .h1 {
-      font-size: 2.25em;
-    }
-    .h2 {
-      font-size: 1.2em;
-    }
-    .button-container {
-      font-size: 0.6em;
-    }
-  }
-}
-@media (max-width: 390px) {
-  .home-page .section .left-container {
-    padding: 0 1.15em;
-    .h1 {
-      font-size: 2.2em;
-    }
-    .h2 {
-      font-size: 1.1em;
-    }
-  }
-}
-@media (max-width: 375px) {
-  .home-page .section .left-container {
-    padding: 0 1.2em;
-    .h1 {
-      font-size: 2.1em;
-    }
-    .h2 {
-      margin-top: 1.3em;
-    }
-  }
-}
-@media (max-width: 360px) {
-  .home-page {
-    margin-top: 1em;
-    .section .left-container {
-      padding: 0 1.3em;
     }
   }
 }
 
 @keyframes wave {
-  0%,
-  100% {
-    transform: scale(1) rotate(0deg);
+  25% {
+    transform: rotate(-4deg);
   }
-  10%,
-  30%,
-  50%,
-  70%,
-  90% {
-    transform: scale(1.1) rotate(-10deg);
+  75% {
+    transform: rotate(4deg);
   }
-  20%,
-  40%,
-  60%,
-  80% {
-    transform: scale(1.1) rotate(10deg);
+}
+
+// The reference cards turn like a carousel, four at a time and in step. With
+// three in view the next card turns in from above, two change places and the
+// last one turns out below. With four in view three change places and the
+// fourth returns to the top as reference-wrap, fading into the next card.
+// The other rules select only the cards' transition class.
+$turn-time: 1800ms;
+$turn-ease: cubic-bezier(0.65, 0, 0.35, 1);
+
+::view-transition-group(.turning),
+::view-transition-group(reference-wrap) {
+  animation-duration: $turn-time;
+  animation-timing-function: $turn-ease;
+}
+
+// A card that only moves looks the same before and after, so it travels as
+// its new image and nothing flickers on the way.
+::view-transition-old(.turning) {
+  animation: none;
+  opacity: 0;
+}
+
+::view-transition-new(.turning) {
+  animation: none;
+}
+
+::view-transition-old(.turning):only-child {
+  animation: turn $turn-time $turn-ease both;
+  opacity: 1;
+}
+
+// The arriving card plays the same half step backwards, from above.
+::view-transition-new(.arriving) {
+  --turn-y: -1;
+  animation: turn $turn-time $turn-ease reverse both;
+}
+
+// Half a step of the zigzag between two places, measured before each turn.
+@keyframes turn {
+  to {
+    transform: translate(
+        calc(var(--reference-step-x, 0px) * 0.5),
+        calc(var(--reference-step-y, 100%) * 0.5 * var(--turn-y, 1))
+      )
+      scale(0.94);
+    opacity: 0;
   }
 }

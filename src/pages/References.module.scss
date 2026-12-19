@@ -1,88 +1,167 @@
-.headline {
-  margin-top: 2.5em;
+@use "../media";
+@use "../reticle";
 
-  .container {
-    display: flex;
-    justify-content: center;
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: var(--page-width);
+  margin: clamp(1rem, 3vw, 2.5rem) auto var(--section-gap);
+}
 
-    .left {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
+.intro {
+  margin-bottom: clamp(0.5rem, 3vw, 2rem);
 
-      h1 {
-        font-size: 2.4em;
-        font-weight: 800;
-        letter-spacing: 0.02em;
-        background-color: #5c9df2;
-        padding: 1em 2em;
-      }
+  h1 {
+    font-size: clamp(1.75rem, 10.5vw, 2.75rem);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+}
 
-      p {
-        font-size: 1.05em;
-        font-weight: 400;
-        padding: 1.5em 3em 0;
-      }
-    }
+.story {
+  max-width: 38rem;
+  margin-top: clamp(0.875rem, 3vw, 1.5rem);
+  color: var(--muted);
+  line-height: 1.6;
 
-    .right {
-      width: 40%;
-      padding: 2em 3em;
-      margin-left: 2em;
-      margin-right: 1em;
-      background-color: #1e22298a;
-      border-top: 1px solid #5c9df2;
-      border-right: 1px solid #5c9df2;
+  p + p {
+    margin-top: 0.75em;
+  }
 
-      h2 {
-        font-size: 1.05em;
-        font-weight: 300;
-        letter-spacing: 0.02em;
-      }
-    }
+  p:first-child::first-line {
+    color: #fff;
+  }
+}
+
+.more {
+  display: none;
+}
+
+.hint {
+  margin-top: 1.25rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+// Every row shows its own action on touch screens.
+@media (hover: none) {
+  .hint {
+    display: none;
+  }
+}
+
+// A phone shows the opening lines and keeps the first reference in view.
+@include media.phone {
+  .story[data-expanded="false"] {
+    max-height: 4.8em;
+    overflow: hidden;
+    mask-image: linear-gradient(#000 50%, transparent);
+  }
+
+  .more {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--accent);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
   }
 }
 
 .references {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1.5em;
-  margin: 3em 0 1.5em;
-  padding: 0 8em;
+  display: grid;
+  list-style: none;
 
-  li {
-    all: unset;
+  > li {
+    animation: revealCard 340ms cubic-bezier(0.25, 0.5, 0.27, 1) backwards;
+    animation-delay: min(36ms * sibling-index(), 216ms);
   }
 }
 
-@media (max-width: 1515px) {
-  .headline {
-    margin-top: 2em;
-    .container {
-      .left {
-        h1 {
-          font-size: 1.8em;
-        }
-        p {
-          font-size: 0.9em;
-          padding: 0.7em 3em 0;
-        }
-      }
-      .right {
-        padding: 1.3em 2.5em;
-        h2 {
-          font-size: 1em;
-        }
+@keyframes revealCard {
+  from {
+    transform: translateY(-0.875rem);
+    opacity: 0.35;
+  }
+}
+
+// A single frame glides to the chosen row and takes on its height.
+@supports (anchor-name: --reference) {
+  .references {
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      position-anchor: --reference;
+      inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
+      pointer-events: none;
+      transition: inset 260ms cubic-bezier(0.22, 0.8, 0.26, 1);
+      @include reticle.corners;
+    }
+
+    [data-locked] {
+      anchor-name: --reference;
+    }
+  }
+}
+
+@container (width > 38rem) {
+  .intro h1 {
+    font-size: clamp(2.75rem, 6vw, 3.5rem);
+  }
+
+  .story {
+    font-size: 1.0625rem;
+  }
+
+  .references {
+    --quote-size: clamp(1.125rem, 2.3vw, 1.25rem);
+  }
+}
+
+@container (width >= 62rem) {
+  .page {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(2.5rem, 6vw, 6rem);
+  }
+
+  .intro {
+    align-self: start;
+    margin: 0;
+    padding-top: 1.25rem;
+
+    h1 {
+      max-inline-size: 5em;
+      font-size: clamp(2.75rem, min(4.6vw, 8.5svh), 4.25rem);
+
+      &:lang(en) {
+        max-inline-size: 6.75em;
       }
     }
   }
+
+  .story {
+    max-width: 26rem;
+    margin-top: 2.25rem;
+  }
+
+  .hint {
+    margin-top: 1.75rem;
+  }
+
   .references {
-    width: 100%;
-    gap: 1em;
-    margin: 2em 0 1em;
-    padding: 0 3em;
+    --row-bleed: 0px;
+    --quote-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  }
+
+  // The whole introduction stays beside the list when the window can hold it.
+  @media (height >= 48rem) {
+    .intro {
+      position: sticky;
+      top: clamp(1.5rem, 6svh, 4rem);
+    }
   }
 }

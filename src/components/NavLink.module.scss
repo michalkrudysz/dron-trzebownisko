@@ -1,74 +1,44 @@
+@use "../media";
+
 .link {
-  width: auto;
-  height: 3em;
-  margin: 0;
-  padding: 0.8em 1em;
-  overflow: visible;
-  border: 1px solid #1e6fd9;
-  border-radius: 3px;
-  letter-spacing: 0.05em;
-  text-align: inherit;
-  color: inherit;
-  font: inherit;
-  line-height: normal;
-  background: none;
-  -webkit-box-shadow: -1px 0px 89px -16px rgba(30, 111, 217, 1);
-  -moz-box-shadow: -1px 0px 89px -16px rgba(30, 111, 217, 1);
-  box-shadow: -1px 0px 89px -16px rgba(30, 111, 217, 1);
-  transition: background-color 0.3s ease, color 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.875rem;
+  padding: 0.65rem 1.1rem;
+  border: 1px solid var(--blue);
+  border-radius: 0.35rem;
+  color: var(--accent);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
   text-decoration: none;
-  cursor: pointer;
-  -webkit-appearance: none;
-  -webkit-font-smoothing: inherit;
-  -moz-osx-font-smoothing: inherit;
+  box-shadow: 0 0 2.5rem -0.75rem #1e6fd959;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
 
-  &:hover {
-    background-color: #1e6fd9;
-    color: #f2f2f2;
+  &:is(:hover, :focus-visible) {
+    background-color: var(--blue);
+    color: #fff;
   }
 }
 
-.linkExplore {
-  background-color: #1e6fd9;
-  color: #f2f2f2;
-  transition: background-color 0.3s ease, color 0.3s ease;
+.primary {
+  composes: link;
+  background-color: var(--blue);
+  color: #fff;
 
-  &:hover {
-    background-color: #0d65d9;
+  &:is(:hover, :focus-visible) {
+    background-color: #145ab5;
   }
 }
 
-@media (max-width: 1684px) {
+@include media.phone {
   .link {
-    font-size: 0.98em;
-  }
-}
-@media (max-width: 1515px) {
-  .link {
-    font-size: 0.95em;
-  }
-}
-
-@media (max-width: 1280px) {
-  .link {
-    font-size: 0.85em;
-  }
-}
-@media (max-width: 1025px) {
-  .link {
-    width: 85%;
-    padding: 0.7em;
-    font-size: 2em;
-    font-weight: 500;
-    text-align: center;
-    border: none;
-    -webkit-box-shadow: none;
-    -moz-box-shadow: none;
     box-shadow: none;
-  }
-  .linkExplore {
-    width: 85%;
-    font-weight: 400;
-    border-radius: 5px;
   }
 }

@@ -1,233 +1,275 @@
-.reference-box {
-  width: 30em;
-  height: 15em;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: flex-start;
-  padding: 0;
-  margin: 0;
-  border: 0.5px solid #5c9df2;
-  border-radius: 5px;
-  background-color: #12151ae5;
-  cursor: pointer;
-  transition: box-shadow 0.5s ease;
+@use "../media";
+@use "../reticle";
 
-  &:hover {
-    -webkit-box-shadow: -1px 0px 40px 10px rgba(148, 189, 242, 1);
-    -moz-box-shadow: -1px 0px 40px 10px rgba(148, 189, 242, 1);
-    box-shadow: -1px 0px 40px 10px rgba(148, 189, 242, 0.61);
+// 0 is a quiet row and 1 is the row inside the viewfinder frame.
+@property --reference-lock {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: clamp(3rem, 4vw, 3.75rem) minmax(0, 1fr);
+  align-items: center;
+  gap: 0.875rem;
+  width: 100%;
+  height: 100%;
+  padding: var(--card-padding, 1rem);
+  border: 1px solid #406a9f;
+  border-radius: 0.65rem;
+  background: linear-gradient(115deg, #102238, var(--panel) 46%);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+
+  &:is(:hover, :focus-visible) {
+    border-color: var(--accent);
+    box-shadow: 0 0 1.25rem #1768ce42;
+  }
+}
+
+.avatar img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 1px solid #d5e7ff;
+  box-shadow: 0 0 1rem #1768ce99;
+}
+
+.company {
+  display: block;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+  margin-bottom: 0.35rem;
+}
+
+.quote {
+  display: block;
+  font-size: 0.96875rem;
+  line-height: var(--quote-leading, 1.45);
+  color: #d3dae4;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+@media (width <= 30rem) {
+  .card {
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+  .content {
+    display: contents;
+  }
+  .company {
+    margin: 0;
+  }
+  .quote {
+    grid-column: 1 / -1;
+  }
+}
+
+@container (width < 18rem) {
+  .card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.45rem;
+    padding-inline: 2.5vw;
   }
 
   .avatar {
-    width: 5.2em;
-    height: 5.2em;
-    position: relative;
-    left: 1.2em;
-    border-radius: 50%;
-    img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      border: 1px solid whitesmoke;
-      filter: drop-shadow(-1px 1px 10px #0d65d9);
-    }
+    width: 2.25rem;
+    justify-self: center;
   }
 
-  .reference-content {
-    width: 80%;
-    margin-left: 1.5em;
-    padding: 2em 2em 2em 1em;
-    display: flex;
-    flex-direction: column;
-
-    .reference-header {
-      font-weight: 800;
-      margin-bottom: 0.2em;
-      letter-spacing: 0.05em;
-    }
+  .company {
+    text-align: center;
   }
 }
 
-@media (max-width: 1684px) {
-  .reference-box {
-    width: 25em;
-    height: 12em;
+.document {
+  max-width: 100%;
+  cursor: zoom-in;
+  clip-path: inset(0 round 0.375rem);
+
+  &:focus-visible {
+    outline-color: var(--blue);
+    outline-offset: -3px;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+    max-height: var(--available);
+    animation: revealScan 520ms cubic-bezier(0.25, 0.46, 0.27, 1);
+  }
+}
+
+@keyframes revealScan {
+  from {
+    transform: translateY(clamp(-4.5rem, -8svh, -1.5rem));
+    opacity: 0;
+  }
+  55% {
+    opacity: 1;
+  }
+}
+
+@include media.phone {
+  .card {
+    border-color: var(--border);
+    background: linear-gradient(115deg, #101d2e, var(--panel) 46%);
+
+    &:is(:hover, :focus-visible) {
+      box-shadow: none;
+    }
+  }
+
+  .avatar img {
+    box-shadow: 0 0 0.625rem #1768ce4d;
+  }
+}
+
+.row {
+  // The frame reaches into the gutter so the text stays on the logo's axis.
+  // A page can set --row-bleed to keep the frame inside its own column.
+  --pad: min(0.625rem, var(--gutter) - 6px);
+  --bleed: var(--row-bleed, var(--pad));
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.625rem 0.75rem;
+  width: calc(100% + 2 * var(--bleed));
+  margin-inline: calc(-1 * var(--bleed));
+  padding: 1.125rem var(--pad) 2.125rem;
+  text-align: left;
+  transition: --reference-lock 200ms ease;
+
+  &[data-locked] {
+    --reference-lock: 1;
+  }
+
+  // The focus ring closes the frame along the same edge.
+  &:focus-visible {
+    outline-offset: -1px;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: var(--reference-lock);
+    pointer-events: none;
+    @include reticle.corners;
+  }
+
+  // One shared frame travels between the rows where the browser can anchor it.
+  @supports (anchor-name: --reference) {
+    &::after {
+      content: none;
+    }
+  }
+
+  // A tile shows every logo whole and in colour. A circle would crop the
+  // coat of arms and the wide wordmarks, and so would rounder corners.
+  .avatar img {
+    border: 0;
+    border-radius: 8%;
+    background: #fff;
+    box-shadow: 0 0 0 1px #fff3;
+    object-fit: contain;
+  }
+
+  .content {
+    display: contents;
+  }
+
+  .company {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  .quote {
+    grid-column: 1 / -1;
+    // Long Polish words stay whole on a 320-pixel screen at double text size.
+    font-size: var(--quote-size, min(1.0625rem, 9vw));
+    font-weight: 300;
+    line-height: 1.5;
+    color: color-mix(
+      in oklab,
+      #fff calc(var(--reference-lock) * 100%),
+      var(--muted)
+    );
+  }
+}
+
+.action {
+  position: absolute;
+  right: var(--pad);
+  bottom: 0.75rem;
+  color: var(--accent);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: var(--reference-lock);
+}
+
+// Without hover the action stays visible so every row reads as tappable.
+@media (hover: none) {
+  .action {
+    color: color-mix(
+      in oklab,
+      var(--accent) calc(var(--reference-lock) * 100%),
+      var(--muted)
+    );
+    opacity: 1;
+  }
+}
+
+@container (width < 18rem) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.5rem;
+
     .avatar {
-      width: 4em;
-      height: 4em;
-      left: 1em;
+      justify-self: start;
     }
-    .reference-content {
-      font-size: 0.9em;
-      padding: 1.5em 1.5em 1.5em 0.5em;
+
+    .company {
+      text-align: left;
     }
   }
 }
-@media (max-width: 1515px) {
-  .reference-box {
-    width: 26em;
-    height: 13em;
-    .reference-content {
-      font-size: 0.95em;
-      padding: 1em 1em 1em 0.5em;
-    }
-  }
-}
-@media (max-width: 1440px) {
-  .reference-box {
-    width: 24.5em;
+
+@container (width > 38rem) {
+  .row {
+    --pad: min(1.25rem, var(--gutter) - 6px);
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    align-items: start;
+    gap: 0.25rem 1rem;
+    padding-block: 1.25rem 2.25rem;
+
     .avatar {
-      width: 3.8em;
-      height: 3.8em;
-      left: 0.8em;
+      grid-row: 1 / span 2;
     }
-    .reference-content {
-      padding: 0.7em 0.7em 0.7em 0.5em;
+
+    .company {
+      font-size: 0.9375rem;
     }
-  }
-}
-@media (max-width: 1280px) {
-  .reference-box {
-    width: 24em;
-    .avatar {
-      width: 3.5em;
-      height: 3.5em;
-      left: 0.7em;
-    }
-    .reference-content {
-      font-size: 0.88em;
-    }
-  }
-}
-@media (max-width: 1160px) {
-  .reference-box {
-    width: 23em;
-    height: 11em;
-    .avatar {
-      width: 3.1em;
-      height: 3.1em;
-      left: 0.3em;
-    }
-    .reference-content {
-      margin-left: 1em;
-      font-size: 0.8em;
-      padding: 0.2em 0.2em 0.2em 0.5em;
-    }
-  }
-}
-@media (max-width: 1025px) {
-  .reference-box {
-    width: 40em;
-    height: 18em;
-    .avatar {
-      width: 7.3em;
-      height: 6.5em;
-      left: 3em;
-    }
-    .reference-content {
-      margin-left: 5em;
-      font-size: 1.3em;
-      padding: 1.1em 1.1em 1.1em 0.5em;
-    }
-  }
-}
-@media (max-width: 820px) {
-  .reference-box {
-    width: 46em;
-    height: 20em;
-    .reference-content {
-      font-size: 1.5em;
-      padding: 1.2em;
-    }
-  }
-}
-@media (max-width: 768px) {
-  .reference-box {
-    width: 44em;
-    height: 19em;
-    .reference-content {
-      margin-left: 4em;
-    }
-  }
-}
-@media (max-width: 665px) {
-  .reference-box {
-    width: 37em;
-  }
-}
-@media (max-width: 600px) {
-  .reference-box {
-    width: 35em;
-  }
-}
-@media (max-width: 555px) {
-  .reference-box {
-    width: 32em;
-  }
-  .reference-content {
-    font-size: 1.2em;
-  }
-}
-@media (max-width: 533px) {
-  .reference-box {
-    width: 31em;
-    .reference-content {
-      font-size: 1.2em;
-    }
-  }
-}
-@media (max-width: 430px) {
-  .reference-box {
-    width: 25em;
-    height: 15em;
-    .avatar {
-      width: 6.5em;
-      height: 5.3em;
-      left: 1em;
-    }
-    .reference-content {
-      margin-left: 2em;
-      font-size: 1.05em;
-      padding: 0.5em;
-    }
-  }
-}
-@media (max-width: 412px) {
-  .reference-box {
-    width: 24em;
-    height: 12.5em;
-    .avatar {
-      width: 5.5em;
-      height: 4.7em;
-      left: 1.2em;
-    }
-    .reference-content {
-      margin-left: 2.7em;
-      font-size: 0.95em;
-      padding: 0.8em;
-    }
-  }
-}
-@media (max-width: 390px) {
-  .reference-box {
-    width: 23em;
-  }
-  .reference-content {
-    font-size: 1em;
-  }
-}
-@media (max-width: 375px) {
-  .reference-box {
-    width: 21em;
-    height: 11.5em;
-    .avatar {
-      width: 5em;
-      height: 4.2em;
-    }
-    .reference-content {
-      font-size: 0.9em;
-      padding: 1em;
+
+    .quote {
+      grid-column: 2;
+      max-width: 36rem;
     }
   }
 }
