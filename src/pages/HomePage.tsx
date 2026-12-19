@@ -1,22 +1,29 @@
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { Link } from "react-router-dom";
 import NAVIGATION_CONTENT from "../../data/navigationContent";
 import HOME_PAGE_CONTENT from "../../data/homePageContent";
-import REFERENCES from "../../data/references";
+import REFERENCES, { type Reference } from "../../data/references";
 import { paths } from "../paths";
 import { useLanguage } from "../store/language/languageContext";
 import { typeset } from "../utils/typography";
 import { usePageStatus } from "../utils/usePageStatus";
-import { shuffle } from "../utils/shuffle";
 import ReferenceBox from "../components/ReferenceBox";
 import linkStyles from "../components/NavLink.module.scss";
 import classes from "./HomePage.module.scss";
+
+// The last reference in the queue takes the first place, so every card steps
+// down one place and all of them come round in turn.
+function advance(queue: readonly Reference[]) {
+  const last = queue.at(-1);
+  return last ? [last, ...queue.slice(0, -1)] : queue;
+}
 
 export default function HomePage() {
   const { language } = useLanguage();
   const content = HOME_PAGE_CONTENT[language];
   const [description, closing] = content.description;
-  const [references, setReferences] = useState(() => shuffle(REFERENCES));
+  const [references, setReferences] = useState(REFERENCES);
   const [stopped, setStopped] = useState(false);
   const active = usePageStatus() === "ready";
   const cards = useRef<HTMLUListElement>(null);
@@ -33,8 +40,31 @@ export default function HomePage() {
         list.matches(":hover")
       )
         return;
-      setReferences(shuffle(REFERENCES));
-    }, 2500);
+      const step = () => setReferences(advance);
+      if (!("startViewTransition" in document)) {
+        step();
+        return;
+      }
+      // The arriving and the leaving card travel half a step along the same
+      // zigzag as the two cards that change places.
+      const [first, second] = list.children;
+      if (first instanceof HTMLElement && second instanceof HTMLElement) {
+        const { style } = document.documentElement;
+        style.setProperty(
+          "--reference-step-x",
+          `${second.offsetLeft - first.offsetLeft}px`
+        );
+        style.setProperty(
+          "--reference-step-y",
+          `${second.offsetTop - first.offsetTop}px`
+        );
+      }
+      // The browser moves the named cards to their new places. A transition
+      // can be skipped, for example when the window is resized.
+      document
+        .startViewTransition(() => flushSync(step))
+        .ready.catch(() => undefined);
+    }, 4000);
     return () => clearInterval(interval);
   }, [active, stopped]);
 
@@ -70,8 +100,21 @@ export default function HomePage() {
             onFocus={() => setStopped(true)}
             onPointerDown={() => setStopped(true)}
           >
-            {references.map((reference) => (
-              <li key={reference.id}>
+            {references.map((reference, place) => (
+              <li
+                key={reference.id}
+                // The carousel turns four cards at a time: the three in view
+                // and the next one, which waits under the first.
+                style={
+                  place < 3 || place === references.length - 1
+                    ? {
+                        viewTransitionName: `reference-${reference.id}`,
+                        viewTransitionClass:
+                          place === 0 ? (classes.arriving ?? "none") : "none",
+                      }
+                    : undefined
+                }
+              >
                 <ReferenceBox reference={reference} />
               </li>
             ))}

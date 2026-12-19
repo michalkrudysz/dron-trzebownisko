@@ -208,6 +208,8 @@ test("keeps the blue glow visible after the home entrance animation", async ({
   await page.goto("/");
   const footer = page.locator("#root footer");
   await expect(footer).toBeInViewport({ ratio: 1 });
+  // The entrance starts once the loader hands over to the page.
+  await expect(page.getByRole("main")).toBeVisible();
   await page.locator("#root").evaluate(async (root) => {
     await Promise.all(
       root.getAnimations().map((animation) => animation.finished)
@@ -300,41 +302,94 @@ test("loads reference scans on demand and respects reduced motion", async ({
   await expect(cards).toHaveText(original);
 });
 
-test("rotates the home references automatically until a card is focused", async ({
+test("steps the home references through one queue until a card is focused", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.clock.install();
-  await page.addInitScript(() => {
-    let seed = 147;
-    Math.random = () => {
-      seed = (seed * 1664525 + 1013904223) >>> 0;
-      return seed / 4294967296;
-    };
-  });
   await page.setViewportSize({ width: 320, height: 568 });
   await page.goto("/");
   await page.addStyleTag({ content: "html { font-size: 200% }" });
   const cards = page.getByRole("listitem").locator("strong");
-  await expect(cards).toHaveCount(3);
+  await expect(cards).toHaveText([
+    "Urząd Gminy Trzebownisko",
+    "Waran Regały",
+    "Innoreg Sp. z o.o.",
+  ]);
   await expect(page.getByRole("main").getByRole("button")).toHaveCount(3);
+  // The queue holds every reference in the order of the references page.
+  const items = page.locator("main li");
+  const queue = await items.locator("strong").allTextContents();
+  expect(new Set(queue).size).toBe(8);
+  const inView = (steps: number) =>
+    [0, 1, 2].map((place) => queue.at((place - steps) % 8) ?? "");
   await page.clock.pauseAt(
     new Date(await page.evaluate(() => Date.now() + 500))
   );
-  const original = await cards.allTextContents();
   const footer = page.locator("#root footer");
   const initialY = (await bounds(footer)).y;
-  await page.clock.runFor(2500);
-  await expect(cards).not.toHaveText(original);
-  for (let i = 0; i < 10; i++) {
-    await page.clock.runFor(2500);
+
+  // A step moves the first card to the second place, the second to the third
+  // and brings the next reference to the top. Eight steps come full circle.
+  let steps = 0;
+  while (steps < 8) {
+    await page.clock.runFor(4000);
+    await expect(cards).toHaveText(inView(++steps));
     expect((await bounds(footer)).y).toBeCloseTo(initialY, 1);
   }
-  const updated = await cards.allTextContents();
+  await expect(cards).toHaveText(queue.slice(0, 3));
+
+  // Where the browser can animate the step, four cards turn together: the
+  // next one turns in, two change places and the last one turns out.
+  if (await page.evaluate(() => "startViewTransition" in document)) {
+    const names = await items.evaluateAll((cardItems) =>
+      cardItems.map((item) =>
+        item instanceof HTMLElement ? item.style.viewTransitionName : ""
+      )
+    );
+    // Only the three cards in view and the last in the queue take part.
+    const named = names.filter(Boolean);
+    expect(named).toEqual([...names.slice(0, 3), names.at(-1)]);
+    const hold = await page.addStyleTag({
+      content:
+        "::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-play-state: paused !important; }",
+    });
+    await page.clock.runFor(4000);
+    await expect(cards).toHaveText(inView(++steps));
+    await expect
+      .poll(() =>
+        page.evaluate(() =>
+          document
+            .getAnimations()
+            .flatMap(({ effect }) =>
+              effect instanceof KeyframeEffect && effect.pseudoElement
+                ? [effect.pseudoElement]
+                : []
+            )
+            .sort()
+        )
+      )
+      .toEqual(
+        [
+          ...named.map((name, place) =>
+            place === 2
+              ? `::view-transition-old(${name})`
+              : `::view-transition-group(${name})`
+          ),
+          `::view-transition-new(${named.at(-1) ?? ""})`,
+        ].sort()
+      );
+    await hold.evaluate((style) => {
+      if (style instanceof Element) style.remove();
+    });
+  }
+
   await page.locator("main button").first().focus();
   await page.keyboard.press("Shift+Tab");
-  await page.clock.runFor(10000);
-  await expect(cards).toHaveText(updated);
+  await page.clock.runFor(12000);
+  // Another step would start within a frame.
+  await page.waitForTimeout(250);
+  await expect(cards).toHaveText(inView(steps));
 });
 
 test("keeps a village filter through the menu and clears it without a reload", async ({
