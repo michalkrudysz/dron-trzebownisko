@@ -6,8 +6,8 @@ import Loading from "./pages/Loading";
 
 const HomePageWrapper = lazy(() => import("./pages/HomePageWrapper"));
 const Portfolio = lazy(() => import("./pages/Portfolio"));
-const ExploreTheMunicipality = lazy(() =>
-  import("./pages/ExploreTheMunicipality")
+const ExploreTheMunicipality = lazy(
+  () => import("./pages/ExploreTheMunicipality")
 );
 const Main = lazy(() => import("./pages/Main"));
 const References = lazy(() => import("./pages/References"));

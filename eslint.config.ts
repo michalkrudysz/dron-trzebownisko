@@ -6,17 +6,42 @@ import tseslint from "typescript-eslint";
 
 export default defineConfig(
   globalIgnores(["dist", "dist-ssr"]),
+  { linterOptions: { noInlineConfig: true } },
   {
-    files: ["**/*.{ts,tsx}"],
+    files: ["**/*.{js,jsx,cjs,mjs}"],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector: "Program",
+          message: "Use TypeScript (.ts or .tsx) for source files.",
+        },
+      ],
+    },
+  },
+  {
+    files: ["**/*.{ts,tsx,cts,mts}"],
     extends: [js.configs.recommended, tseslint.configs.recommendedTypeChecked],
     languageOptions: {
-      parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname },
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname,
+      },
     },
     rules: {
       "@typescript-eslint/array-type": "error",
+      "@typescript-eslint/ban-ts-comment": [
+        "error",
+        { "ts-expect-error": true },
+      ],
       "@typescript-eslint/consistent-type-imports": "error",
       "@typescript-eslint/no-non-null-assertion": "error",
-      "no-restricted-syntax": ["error", "TSAsExpression", "TSTypeAssertion"],
+      "no-restricted-syntax": [
+        "error",
+        "TSAsExpression",
+        "TSTypeAssertion",
+        "[definite=true]",
+      ],
     },
   },
   {
