@@ -219,7 +219,9 @@ test("scores correct, incorrect and timed-out answers and restarts the quiz", as
     await expect(timer).toHaveAttribute("value", "10000");
     await page.clock.runFor(10000);
     await expect(timer).toHaveAttribute("value", "0");
-    await page.clock.runFor(3000);
+    await page.clock.runFor(1000);
+    await expectJoinedWords(page.getByRole("main"));
+    await page.clock.runFor(2000);
   }
 
   await expect(page.getByRole("definition")).toHaveText([

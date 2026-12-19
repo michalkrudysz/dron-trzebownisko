@@ -1,7 +1,7 @@
 // Join a short word to its neighbour without changing the source copy, URLs
 // or accessible names. The lookbehind also handles consecutive words like "i z".
 const shortWord =
-  /(?<=^|[\s([„“‘«"'…])([aAiIoOuUwWzZ]|(?:św|Św|ul|im|poz|No|Mr|St|\p{Lu})\.|nr|PDF)\s+(?=\S)/gu;
+  /(?<=^|[\s([„“‘«"'…])([aAiIoOuUwWzZ]|(?:św|Św|ul|im|art|poz|No|Mr|\p{Lu})\.|St\.?|nr|PDF)\s+(?=\S)/gu;
 const measure =
   /(\d)\s+(?=(?:km|cm|m|ha|kg|MB|s|metres|metrów|metry|sekund|seconds|roku|lat|hektara|hectares|tony|tonnes|milionów|million)(?!\p{L}))/gu;
 const dayAndMonth =

@@ -10,7 +10,9 @@ test("binds short words, initials and units without joining unrelated words", ()
     ["I took a photo", "I\u00a0took a\u00a0photo"],
     ["A village’s history", "A\u00a0village’s history"],
     ["'I saw a church'", "'I\u00a0saw a\u00a0church'"],
+    ["St Jadwiga and St. Jerome", "St\u00a0Jadwiga and St.\u00a0Jerome"],
     ["Sp. z o.o.", "Sp. z\u00a0o.o."],
+    ["art. 10", "art.\u00a010"],
     ["30 × 20 m court", "30\u00a0×\u00a020\u00a0m court"],
     ["14 lutego i 2 June", "14\u00a0lutego i\u00a02\u00a0June"],
     ["1,2 hektara", "1,2\u00a0hektara"],
@@ -42,11 +44,31 @@ test("keeps the full village name visible at double text size", async ({
   await expectJoinedWords(value);
 });
 
+test("keeps long source names intact in narrow landscape captions", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 544, height: 320 });
+  await page.goto("/portfolio");
+  const photo = page.locator('main ul img[src*="san-into-the-wisla-2019"]');
+  await expect(photo).toBeAttached();
+  await page.addStyleTag({ content: "html { font-size: 200% }" });
+  for (const language of ["pl", "en"]) {
+    if (language === "en")
+      await page.getByRole("button", { name: "English" }).click();
+    await expect(page.locator("html")).toHaveAttribute("lang", language);
+    await photo.click();
+    const caption = page.getByRole("dialog").locator("figcaption");
+    await expect(caption).toContainText("Zagospodarowania");
+    await expectJoinedWords(caption);
+    await page.keyboard.press("Escape");
+  }
+});
+
 test("keeps the countdown and unit together with extra text spacing", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 568, height: 320 });
-  await page.clock.install();
+  await page.clock.setFixedTime(new Date());
   await page.goto("/quiz");
   await expect(page.getByRole("progressbar")).toBeVisible();
   await page.addStyleTag({
