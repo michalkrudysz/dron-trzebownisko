@@ -4,27 +4,23 @@ import linkStyles from "./NavLink.module.scss";
 import { useLanguage } from "../store/language/languageContext";
 import NAVIGATION_CONTENT from "../../data/navigationContent";
 
-interface MobileMenuProps {
-  closeMenu: () => void;
-}
-
-export default function MobileMenu({ closeMenu }: MobileMenuProps) {
+export default function MobileMenu() {
   const { language } = useLanguage();
   const content = NAVIGATION_CONTENT[language];
   const linkClass = linkStyles.link ?? "";
 
   return (
     <div className={classes["mobile-menu"]}>
-      <NavLink to="/portfolio" className={linkClass} onClick={closeMenu}>
+      <NavLink to="/portfolio" className={linkClass} reloadDocument>
         {content.portfolio}
       </NavLink>
-      <NavLink to="/references" className={linkClass} onClick={closeMenu}>
+      <NavLink to="/references" className={linkClass} reloadDocument>
         {content.references}
       </NavLink>
       <NavLink
         to="/explore"
         className={`${linkClass} ${linkStyles.linkExplore}`}
-        onClick={closeMenu}
+        reloadDocument
       >
         {content.exploreTheMunicipality}
       </NavLink>

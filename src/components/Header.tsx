@@ -10,10 +10,9 @@ import NAVIGATION_CONTENT from "../../data/navigationContent";
 interface HeaderProps {
   toggleMenu: () => void;
   isOpen: boolean;
-  closeMenu: () => void;
 }
 
-export default function Header({ toggleMenu, isOpen, closeMenu }: HeaderProps) {
+export default function Header({ toggleMenu, isOpen }: HeaderProps) {
   const { language, toggleLanguage } = useLanguage();
   const content = NAVIGATION_CONTENT[language];
   const navigate = useNavigate();
@@ -30,19 +29,19 @@ export default function Header({ toggleMenu, isOpen, closeMenu }: HeaderProps) {
         />
       </div>
       <nav className={classes.menu}>
-        <NavLink to="/" className={linkClass} onClick={closeMenu}>
+        <NavLink to="/" className={linkClass} reloadDocument>
           {content.home}
         </NavLink>
-        <NavLink to="/portfolio" className={linkClass} onClick={closeMenu}>
+        <NavLink to="/portfolio" className={linkClass} reloadDocument>
           {content.portfolio}
         </NavLink>
-        <NavLink to="/references" className={linkClass} onClick={closeMenu}>
+        <NavLink to="/references" className={linkClass} reloadDocument>
           {content.references}
         </NavLink>
         <NavLink
           to="/discover"
           className={`${linkClass} ${linkStyles.linkExplore}`}
-          onClick={closeMenu}
+          reloadDocument
         >
           {content.exploreTheMunicipality}
         </NavLink>
