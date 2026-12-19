@@ -34,10 +34,10 @@ main {
   display: flex;
   flex-direction: column;
   min-width: 0;
+  container-type: inline-size;
 }
 
 #root {
-  container-type: inline-size;
   min-height: 100vh;
   min-height: 100svh;
 }

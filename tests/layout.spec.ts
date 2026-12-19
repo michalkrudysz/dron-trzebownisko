@@ -644,3 +644,37 @@ test("brings references in from above once the scan is ready", async ({
     0
   );
 });
+
+test("separates the quiz timer from the question at double text size", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 480, height: 320 });
+  await page.clock.install();
+  await page.goto("/quiz");
+  await page.addStyleTag({ content: "html { font-size: 200% }" });
+  await expect(page.getByRole("progressbar")).toBeVisible();
+  await page.clock.pauseAt(
+    new Date(await page.evaluate(() => Date.now() + 500))
+  );
+  for (let question = 1; question <= 5; question++) {
+    for (const width of [480, 568, 640, 844]) {
+      await page.setViewportSize({ width, height: 320 });
+      await expectNoOverflow(page);
+      const status = await bounds(page.getByRole("status"));
+      const time = await bounds(page.getByRole("progressbar"));
+      expect(time.width).toBeGreaterThan(40);
+      expect(
+        time.x >= status.x + status.width || time.y >= status.y + status.height
+      ).toBe(true);
+      const title = await bounds(page.getByRole("heading", { level: 1 }));
+      const first = await bounds(
+        page.getByRole("main").getByRole("button").first()
+      );
+      expect(first.y).toBeGreaterThanOrEqual(title.y + title.height);
+    }
+    await page.clock.runFor(13000);
+  }
+  await page.setViewportSize({ width: 480, height: 320 });
+  await expect(page.getByRole("definition")).toHaveCount(3);
+  await expectNoOverflow(page);
+});
