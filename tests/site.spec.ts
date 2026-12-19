@@ -76,7 +76,8 @@ test("wraps around the portfolio carousel and opens the selected photo", async (
   page,
 }) => {
   await page.goto("/portfolio");
-  const first = page.getByAltText("Wybrzeże zatoki Coral Bay, Cypr").first();
+  const firstTitle = "Skalista wyspa Yeronisos u zachodnich wybrzeży Cypru";
+  const first = page.getByAltText(firstTitle).first();
   await expect(first).toBeVisible();
   await page.getByRole("button", { name: "Poprzednie zdjęcie" }).click();
   await expect(
@@ -85,7 +86,7 @@ test("wraps around the portfolio carousel and opens the selected photo", async (
   await page.getByRole("button", { name: "Następne zdjęcie" }).click();
   await first.click();
   const modal = page.locator("#photo");
-  await expect(modal).toContainText("Wybrzeże zatoki Coral Bay, Cypr");
+  await expect(modal).toContainText(firstTitle);
   await expect(modal).toContainText("2019");
   await modal.getByRole("button", { name: "Zamknij" }).click();
   await expect(modal).toBeEmpty();

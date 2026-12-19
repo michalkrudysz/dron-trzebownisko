@@ -63,41 +63,56 @@ export const portfolioPhotos: readonly Photo[] = [
   {
     src: cyprus2019_2,
     alt: {
-      PL: "Wybrzeże zatoki Coral Bay, Cypr",
-      EN: "Coral Bay coastline, Cyprus",
+      PL: "Skalista wyspa Yeronisos u zachodnich wybrzeży Cypru",
+      EN: "The rocky island of Yeronisos off the west coast of Cyprus",
     },
     year: 2019,
     info: {
-      PL: "Spektakularne ujęcie klifów i turkusowej wody w jednej z najpopularniejszych zatoczek Cypru",
-      EN: "Spectacular view of cliffs and turquoise water in one of Cyprus's most popular bays",
+      PL: "Na wyspie Yeronisos archeolodzy znaleźli skorupy naczyń, na których dzieci ćwiczyły pisanie greckich liter.",
+      EN: "On Yeronisos, archaeologists found pottery fragments on which children had practised writing Greek letters.",
     },
-    sources: cyprusSources,
+    sources: [
+      {
+        label: "Department of Antiquities, Cyprus · PDF 1",
+        url: "https://www.culture.gov.cy/dmculture/DA/DA.nsf/All/2EC1767270AED8F9422577AE0048AAD5/%24file/PRESS%20RELEASE%202011%20english.pdf",
+      },
+    ],
   },
   {
     src: cyprus2019_3,
     alt: {
-      PL: "Wrak statku MV Demetrios II przy Paphos, Cypr",
-      EN: "MV Demetrios II Shipwreck near Paphos, Cyprus",
+      PL: "Wrak frachtowca Dimitrios II wśród fal u wybrzeży Pafos na Cyprze",
+      EN: "The wreck of the freighter Dimitrios II in the surf off Paphos, Cyprus",
     },
     year: 2019,
     info: {
-      PL: "Ten statek towarowy osiadł na cypryjskim wybrzeżu w 1998 roku podczas silnego sztormu",
-      EN: "This cargo ship ran aground on the Cypriot coast in 1998 during a severe storm",
+      PL: "23 marca 1998 roku sztorm zepchnął frachtowiec na rafę kilkaset metrów od brzegu. Kadłub utknął między skałami. Całą załogę uratował śmigłowiec z brytyjskiej bazy.",
+      EN: "On 23 March 1998, a storm drove the freighter onto a reef a few hundred metres offshore. The hull became wedged between the rocks. A helicopter from a British base rescued the entire crew.",
     },
-    sources: cyprusSources,
+    sources: [
+      {
+        label: "Communal Board of Chlorakas",
+        url: "https://www.chloraka.org.cy/en-gb/dimitrios-ii-shipwreck/",
+      },
+    ],
   },
   {
     src: cyprus2019_4,
     alt: {
-      PL: "Panorama MV Demetrios II z lotu ptaka",
-      EN: "Aerial panorama of MV Demetrios II",
+      PL: "Wrak Dimitrios II i fale rozbijające się o rafę u wybrzeży Pafos",
+      EN: "The wreck of Dimitrios II and waves breaking over the reef off Paphos",
     },
     year: 2019,
     info: {
-      PL: "Widok z drona pokazujący wrak na tle krystalicznie czystej, błękitnej wody Morza Śródziemnego",
-      EN: "Drone view showing the wreck against the crystal clear, blue waters of the Mediterranean Sea",
+      PL: "Przez otwarte luki widać pustą ładownię. Po wypadku wyładowano z niej drewno, które statek wiózł z greckiej Chalkidy do Limassol.",
+      EN: "The open hatches reveal an empty cargo hold. After the accident, crews unloaded the timber the ship was carrying from Chalkida in Greece to Limassol.",
     },
-    sources: cyprusSources,
+    sources: [
+      {
+        label: "Communal Board of Chlorakas",
+        url: "https://www.chloraka.org.cy/en-gb/dimitrios-ii-shipwreck/",
+      },
+    ],
   },
   {
     src: balticSea2018,
