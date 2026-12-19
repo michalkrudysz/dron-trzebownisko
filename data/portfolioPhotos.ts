@@ -52,13 +52,6 @@ import wislokIntoTheSan20193 from "../src/assets/portfolio/wislok-into-the-san-2
 import zakrowek2019 from "../src/assets/portfolio/zakrzowek-2019.png";
 import zakrowek20192 from "../src/assets/portfolio/zakrzowek-2019-2.png";
 
-const cyprusSources = [
-  {
-    label: "Cyprus Island",
-    url: "https://www.cyprusisland.net/cyprus-shipwrecks/demetrios-ii-shipwreck",
-  },
-] satisfies Photo["sources"];
-
 export const portfolioPhotos: readonly Photo[] = [
   {
     src: cyprus2019_2,
@@ -1027,16 +1020,46 @@ export const portfolioPhotos: readonly Photo[] = [
   },
   {
     src: zakrowek2019,
-    alt: { PL: "Wyspa Yeronissos Cypr", EN: "Yeronissos Island Cyprus" },
+    alt: {
+      PL: "Wapienne urwiska po obu stronach przewężenia na Zakrzówku w Krakowie",
+      EN: "Limestone cliffs flanking the narrows of Lake Zakrzówek in Kraków",
+    },
     year: 2019,
-    info: { PL: "Andrzej był tutaj", EN: "Andrzej was here" },
-    sources: cyprusSources,
+    info: {
+      PL: "Na Zakrzówku wydobywano wapień około 30 metrów poniżej średniego poziomu Wisły. Gdy wyłączono pompy, wyrobisko wypełniła głównie woda przesączająca się z rzeki.",
+      EN: "Limestone quarrying at Zakrzówek reached about 30 metres below the Vistula’s average water level. Once the pumps stopped, most of the water that filled the quarry seeped in from the river.",
+    },
+    sources: [
+      {
+        label: "Instytut Ochrony Przyrody PAN · PDF 32–33",
+        url: "https://www.iop.krakow.pl/files/66/chpo_3_2007_calosc_spis_polski.pdf#page=32",
+      },
+      {
+        label: "J. Motyka, M. Czop · IMWA · PDF 1",
+        url: "https://www.imwa.info/docs/imwa_2008/IMWA2008_142_Motyka.pdf#page=1",
+      },
+    ],
   },
   {
     src: zakrowek20192,
-    alt: { PL: "Wyspa Yeronissos Cypr", EN: "Yeronissos Island Cyprus" },
+    alt: {
+      PL: "Skalisty półwysep na Zakrzówku i panorama Krakowa",
+      EN: "A rocky peninsula on Lake Zakrzówek with Kraków’s skyline beyond",
+    },
     year: 2019,
-    info: { PL: "Andrzej był tutaj", EN: "Andrzej was here" },
-    sources: cyprusSources,
+    info: {
+      PL: "Wąski pas wody po lewej stronie kadru łączy dwa zbiorniki na Zakrzówku. Od jednego wapiennego cypla do drugiego jest tu około 25 metrów.",
+      EN: "The narrow channel on the left connects the two basins of Lake Zakrzówek. The two limestone headlands are about 25 metres apart.",
+    },
+    sources: [
+      {
+        label: "Urząd Miasta Krakowa · PDF 48",
+        url: "https://www.bip.krakow.pl/zalaczniki/dokumenty/n/243606#page=48",
+      },
+      {
+        label: "Otwarty Przewodnik Krajoznawczy",
+        url: "https://www.krajoznawcy.info.pl/krakowski-fiord-czyli-zakrzowek-36002",
+      },
+    ],
   },
 ];
