@@ -632,39 +632,79 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
     materials: [
       {
         src: stobiernaChurch2017,
-        alt: { PL: "zdjęcie portu lotniczego", EN: "photo of the airport" },
+        alt: {
+          PL: "Kościół Niepokalanego Serca NMP w Stobiernej w zimowym słońcu",
+          EN: "Church of the Immaculate Heart of Mary in Stobierna in winter sunlight",
+        },
         year: 2017,
         info: {
-          PL: "Port lotniczy Rzeszów-Jasionka był pierwszym w Polsce, który wprowadził bezkontaktowe bramki bezpieczeństwa.",
-          EN: "Rzeszów-Jasionka Airport was the first in Poland to introduce contactless security gates.",
+          PL: "Pod modlitwą na fasadzie widnieje rok 1891. Zaledwie rok wcześniej, w Poniedziałek Wielkanocny, spłonął drewniany kościół, który stał w tym samym miejscu.",
+          EN: "The prayer on the façade is dated 1891. Just a year earlier, on Easter Monday, the wooden church that stood on this site burned down.",
         },
+        sources: [
+          {
+            label: "Gmina Trzebownisko · PDF 31–32",
+            url: "https://trzebownisko.pl/wp-content/uploads/2024/12/Gminny-Program-Opieki-nad-Zabytkami-Gminy-Trzebownisko.pdf#page=32",
+          },
+          {
+            label: "Diecezja Rzeszowska",
+            url: "https://diecezja.rzeszow.pl/parafie/stobierna/",
+          },
+        ],
       },
       {
         src: stobiernasSchool2017,
-        alt: { PL: "zdjęcie portu lotniczego", EN: "photo of the airport" },
+        alt: {
+          PL: "Szkoła Podstawowa nr 2 w Stobiernej i boiska za budynkiem",
+          EN: "Stobierna Primary School No. 2 and the sports grounds behind it",
+        },
         year: 2017,
         info: {
-          PL: "Port lotniczy Rzeszów-Jasionka był pierwszym w Polsce, który wprowadził bezkontaktowe bramki bezpieczeństwa.",
-          EN: "Rzeszów-Jasionka Airport was the first in Poland to introduce contactless security gates.",
+          PL: "W 1913 roku w przysiółku Krzywe powstała jednoklasowa szkoła ludowa, z której wyrosła dzisiejsza „Dwójka”. Pierwsze lekcje odbywały się w prywatnym domu.",
+          EN: "Stobierna’s Primary School No. 2 began in 1913 as a school with a single class in the hamlet of Krzywe. The first lessons took place in a private home.",
         },
+        sources: [
+          {
+            label: "Zespół Szkolno-Przedszkolny w Stobiernej",
+            url: "https://sp2stobierna.edupage.org/about/",
+          },
+        ],
       },
       {
         src: stobiernaSchool2017_2,
-        alt: { PL: "zdjęcie portu lotniczego", EN: "photo of the airport" },
+        alt: {
+          PL: "Czerwone dachy i boiska Szkoły Podstawowej nr 2 w Stobiernej",
+          EN: "Red roofs and sports grounds at Primary School No. 2 in Stobierna",
+        },
         year: 2017,
         info: {
-          PL: "Port lotniczy Rzeszów-Jasionka był pierwszym w Polsce, który wprowadził bezkontaktowe bramki bezpieczeństwa.",
-          EN: "Rzeszów-Jasionka Airport was the first in Poland to introduce contactless security gates.",
+          PL: "Pod szerokim dachem po prawej mieści się pełnowymiarowa sala gimnastyczna. W 2000 roku po rozbudowie szkoły w przysiółku Krzywe uczniowie zyskali też dziewięć sal lekcyjnych i dwie pracownie.",
+          EN: "The wide roof on the right covers a full-size gym. In 2000, the expansion of the school in the hamlet of Krzywe also gave pupils nine new classrooms and two specialist teaching rooms.",
         },
+        sources: [
+          {
+            label: "Gmina Trzebownisko · PDF 133",
+            url: "https://trzebownisko.pl/wp-content/uploads/2026/09/Trzebownisko-Odkrywamy-Dziedzictwo-Wydanie-rozszerzone.pdf#page=133",
+          },
+        ],
       },
       {
         src: stobiernaSchool2017_3,
-        alt: { PL: "zdjęcie portu lotniczego", EN: "photo of the airport" },
+        alt: {
+          PL: "Szkoła Podstawowa nr 2 w Stobiernej od strony boiska",
+          EN: "Stobierna Primary School No. 2 seen from the sports court",
+        },
         year: 2017,
         info: {
-          PL: "Port lotniczy Rzeszów-Jasionka był pierwszym w Polsce, który wprowadził bezkontaktowe bramki bezpieczeństwa.",
-          EN: "Rzeszów-Jasionka Airport was the first in Poland to introduce contactless security gates.",
+          PL: "Na asfalcie między koszami widać namalowane przejście dla pieszych. W 2025 roku na tym samym boisku uczniowie ćwiczyli jazdę na rowerach i hulajnogach wśród przenośnych znaków drogowych.",
+          EN: "A zebra crossing is painted on the asphalt between the basketball hoops. In 2025, pupils practised riding bikes and scooters on the same court, following portable road signs.",
         },
+        sources: [
+          {
+            label: "Policja Podkarpacka",
+            url: "https://podkarpacka.policja.gov.pl/rze/aktualnosci/144216,Otwarcie-mobilnego-placu-manewrowego-w-Stobiernej-z-udzialem-rzeszowskich-policj.html",
+          },
+        ],
       },
     ],
   },
