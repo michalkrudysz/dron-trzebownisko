@@ -133,11 +133,17 @@ test("keeps the document and its close button inside the viewport", async ({
   await expect(dialog).toHaveCount(0);
   await expect(reference).toBeFocused();
   await reference.click();
-  const fullScan = dialog.getByRole("link", { name: /Otwórz pełny skan/ });
+  const fullScan = dialog.getByRole("link", { name: /Pełny skan/ });
   await expect(fullScan).toHaveAttribute("href", /waran-reference/);
-  await expect(fullScan.getByText(/Otwórz pełny skan/)).toBeInViewport({
+  await expect(fullScan.getByText(/Pełny skan/)).toBeInViewport({
     ratio: 1,
   });
+  await page.setViewportSize({ width: 320, height: 480 });
+  await page.addStyleTag({ content: "html { font-size: 200% }" });
+  const label = await bounds(fullScan.locator("span"));
+  const scan = await bounds(fullScan.locator("img"));
+  expect(label.y + label.height).toBeLessThanOrEqual(scan.y);
+  expect(label.x + label.width).toBeLessThan((await bounds(close)).x);
   await dialog.click({ position: { x: 4, y: 150 } });
   await expect(dialog).toHaveCount(0);
 });
@@ -203,6 +209,10 @@ test("keeps the photo visible while scrolling the caption in landscape", async (
   const modal = page.getByRole("dialog");
   const image = modal.locator("figure img");
   await expect(image).toBeInViewport({ ratio: 0.99 });
+  await modal.getByRole("link").first().scrollIntoViewIfNeeded();
+  await expect(image).toBeInViewport({ ratio: 0.99 });
+  await page.addStyleTag({ content: "html { font-size: 200% }" });
+  expect((await bounds(image)).width).toBeGreaterThan(200);
   await modal.getByRole("link").first().scrollIntoViewIfNeeded();
   await expect(image).toBeInViewport({ ratio: 0.99 });
   await expect(modal.getByRole("button", { name: "Zamknij" })).toBeInViewport({
@@ -285,6 +295,38 @@ test("plays every English clip with separate touch controls on a narrow phone", 
   for (const control of await dialog.getByRole("button").all()) {
     await expect(control).toBeInViewport({ ratio: 1 });
     await control.click({ trial: true });
+  }
+});
+
+test("fits the player into narrow and short windows with double-size text", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto("/portfolio");
+  await page.addStyleTag({ content: "html { font-size: 200% }" });
+  await page
+    .getByRole("button", { name: /^Odtwórz / })
+    .first()
+    .click();
+  const dialog = page.getByRole("dialog");
+  const video = dialog.locator("video");
+
+  for (const [width, height] of [
+    [320, 568],
+    [480, 320],
+    [844, 390],
+  ] satisfies [number, number][]) {
+    await page.setViewportSize({ width, height });
+    await expect(video).toBeInViewport({ ratio: 0.99 });
+    expect((await bounds(video)).height).toBeGreaterThan(80);
+    const slider = dialog.getByRole("slider");
+    await expect(slider).toBeInViewport({ ratio: 1 });
+    expect((await bounds(slider)).width).toBeGreaterThan(64);
+    for (const button of await dialog.getByRole("button").all()) {
+      await expect(button).toBeInViewport({ ratio: 1 });
+      await button.click({ trial: true });
+    }
+    await expectNoOverflow(page);
   }
 });
 

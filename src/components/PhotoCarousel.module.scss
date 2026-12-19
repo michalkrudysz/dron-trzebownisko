@@ -22,7 +22,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(0.5rem, 2vw, 1.5rem);
+  gap: clamp(8px, 2vw, 24px);
+  white-space: nowrap;
   margin-top: 0.625rem;
   font-variant-numeric: tabular-nums;
   color: var(--muted);
@@ -30,8 +31,8 @@
   button {
     display: grid;
     place-items: center;
-    width: 2.875rem;
-    height: 2.875rem;
+    width: clamp(44px, 2.875rem, 56px);
+    height: clamp(44px, 2.875rem, 56px);
     border-radius: 50%;
 
     &:hover {
@@ -40,7 +41,7 @@
   }
 
   img {
-    width: 1.65rem;
+    width: 57%;
   }
 }
 

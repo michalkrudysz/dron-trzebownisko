@@ -74,10 +74,10 @@
     position: absolute;
     top: var(--top);
     left: max(var(--inset), env(safe-area-inset-left));
-    max-width: calc(100% - 4.5rem);
+    max-width: calc(100% - 2 * var(--inset) - var(--control-size) - var(--gap));
     display: flex;
     align-items: center;
-    min-height: 2.75rem;
+    min-height: var(--control-size);
     color: var(--accent);
     text-decoration: underline;
     text-underline-offset: 0.2em;

@@ -2,7 +2,11 @@
   --inset: clamp(0.5rem, 2vmin, 1.5rem);
   --top: max(var(--inset), env(safe-area-inset-top));
   --bottom: max(var(--inset), env(safe-area-inset-bottom));
-  --available: calc(100dvh - var(--top) - var(--bottom) - 3.25rem);
+  --control-size: clamp(44px, 2.75rem, 52px);
+  --gap: min(0.5rem, 10px);
+  --available: calc(
+    100dvh - var(--top) - var(--bottom) - var(--control-size) - var(--gap)
+  );
   position: fixed;
   inset: 0;
   width: 100%;
@@ -18,10 +22,10 @@
 
   &[open] {
     display: grid;
-    grid-template-rows: 2.75rem minmax(0, 1fr);
+    grid-template-rows: var(--control-size) minmax(0, 1fr);
     grid-template-columns: minmax(0, 1fr);
     place-items: center;
-    gap: 0.5rem;
+    gap: var(--gap);
   }
 
   &::backdrop {
@@ -31,8 +35,8 @@
 
 .close {
   justify-self: end;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: var(--control-size);
+  height: var(--control-size);
   border-radius: 50%;
   background: var(--blue);
   display: grid;

@@ -1,4 +1,7 @@
 .player {
+  display: flex;
+  flex-direction: column;
+  container-type: inline-size;
   width: min(100%, 74rem);
   max-height: var(--available);
   background: #000;
@@ -9,14 +12,15 @@
     display: block;
     cursor: pointer;
     width: 100%;
-    max-height: calc(var(--available) - 6.5rem);
+    min-height: min(96px, 25dvh);
     object-fit: contain;
   }
 }
 
 .controls {
   display: grid;
-  padding: 0.5rem clamp(0.75rem, 2vw, 1.5rem);
+  flex: none;
+  padding: min(0.5rem, 8px) clamp(12px, 2vw, 24px);
   background: var(--panel);
 }
 
@@ -25,19 +29,19 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 0.75rem;
+  gap: clamp(8px, 2vw, 12px);
 }
 
 .buttons button {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: var(--control-size);
+  height: var(--control-size);
   background: var(--blue);
 
   img {
-    width: 1.25rem;
+    width: 45%;
     filter: brightness(0) invert(1);
   }
 
@@ -55,16 +59,13 @@
   input {
     flex: 1;
     min-width: 0;
-    height: 2.75rem;
+    height: var(--control-size);
     cursor: pointer;
     accent-color: var(--accent);
   }
 }
 
-@media (width >= 33rem) {
-  .player video {
-    max-height: calc(var(--available) - 3.75rem);
-  }
+@container (width >= 30rem) {
   .controls {
     grid-template-columns: auto minmax(0, 1fr);
     gap: 1.5rem;

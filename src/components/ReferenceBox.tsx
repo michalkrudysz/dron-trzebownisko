@@ -41,13 +41,11 @@ export default function ReferenceBox({ reference }: { reference: Reference }) {
             rel="noopener noreferrer"
             aria-label={
               language === "PL"
-                ? "Otwórz pełny skan w nowej karcie"
-                : "Open full scan in a new tab"
+                ? "Pełny skan w nowej karcie"
+                : "Full scan in a new tab"
             }
           >
-            <span>
-              {language === "PL" ? "Otwórz pełny skan" : "Open full scan"} ↗
-            </span>
+            <span>{language === "PL" ? "Pełny skan" : "Full scan"} ↗</span>
             <img src={referenceImage} alt="reference" />
           </a>
         </Dialog>
