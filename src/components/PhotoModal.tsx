@@ -55,48 +55,50 @@ export default function PhotoModal({
         onKeyDown(event);
       }}
     >
-      <PhotoControls
-        placement="dialog"
-        count={photos.length}
-        index={index}
-        onMove={move}
-      />
-      <figure
-        ref={figure}
-        className={classes.photo}
-        tabIndex={0}
-        aria-label={title}
-        {...swipe}
-      >
-        <img
-          key={photo.src}
-          width="1920"
-          height="1080"
-          style={{
-            backgroundImage: fallback ? `url("${fallback}")` : undefined,
-          }}
-          src={photo.src}
-          alt={title}
-          onError={({ currentTarget }) => {
-            if (fallback && currentTarget.getAttribute("src") === photo.src)
-              currentTarget.src = fallback;
-          }}
+      <div className={classes.viewer}>
+        <figure
+          ref={figure}
+          className={classes.photo}
+          tabIndex={0}
+          aria-label={title}
+          {...swipe}
+        >
+          <img
+            key={photo.src}
+            width="1920"
+            height="1080"
+            style={{
+              backgroundImage: fallback ? `url("${fallback}")` : undefined,
+            }}
+            src={photo.src}
+            alt={title}
+            onError={({ currentTarget }) => {
+              if (fallback && currentTarget.getAttribute("src") === photo.src)
+                currentTarget.src = fallback;
+            }}
+          />
+          <figcaption className={classes.caption}>
+            <h2>{title}</h2>
+            <p className={classes.date}>
+              {polish
+                ? "Rok z archiwalnego podpisu"
+                : "Year in the original caption"}{" "}
+              ·&nbsp;{photo.year}
+            </p>
+            <h3>{polish ? "Ciekawostka" : "Fun fact"}</h3>
+            <p>{photo.info[language]}</p>
+            {photo.sources.map((source) => (
+              <SourceLink key={source.url} source={source} />
+            ))}
+          </figcaption>
+        </figure>
+        <PhotoControls
+          placement="dialog"
+          count={photos.length}
+          index={index}
+          onMove={move}
         />
-        <figcaption className={classes.caption}>
-          <h2>{title}</h2>
-          <p className={classes.date}>
-            {polish
-              ? "Rok z archiwalnego podpisu"
-              : "Year in the original caption"}{" "}
-            ·&nbsp;{photo.year}
-          </p>
-          <h3>{polish ? "Ciekawostka" : "Fun fact"}</h3>
-          <p>{photo.info[language]}</p>
-          {photo.sources.map((source) => (
-            <SourceLink key={source.url} source={source} />
-          ))}
-        </figcaption>
-      </figure>
+      </div>
     </Dialog>
   );
 }

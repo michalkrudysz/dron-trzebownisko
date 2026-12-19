@@ -39,10 +39,10 @@
   }
 
   &[data-placement="dialog"] {
-    grid-area: 1 / 1;
+    margin-top: var(--gap);
     color: #e5f1ff;
     font-weight: 600;
-    gap: clamp(8px, 3vw, 20px);
+    gap: clamp(16px, 6vw, 32px);
 
     button {
       background: var(--panel);
@@ -57,24 +57,27 @@
       }
     }
 
-    @media (width < 24rem) {
-      justify-self: start;
-      gap: 8px;
-    }
-
     @include media.gallerySides {
       display: contents;
 
       span {
-        grid-area: 1 / 1;
+        position: absolute;
+        bottom: calc(100% + var(--gap));
+        left: 50%;
+        translate: -50% 0;
       }
 
       button {
-        grid-area: 2 / 1;
-        justify-self: start;
+        position: absolute;
+        top: 50%;
+        translate: 0 -50%;
+
+        &:first-child {
+          right: calc(100% + var(--side-gap));
+        }
 
         &:last-child {
-          justify-self: end;
+          left: calc(100% + var(--side-gap));
         }
       }
     }

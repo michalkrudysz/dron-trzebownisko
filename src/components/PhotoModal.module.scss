@@ -1,10 +1,14 @@
 @use "../media";
 
-.photo {
-  grid-area: 2 / 1;
-  touch-action: pan-y pinch-zoom;
+.viewer {
+  --frame-height: calc(var(--available) - var(--control-size) - var(--gap));
+  position: relative;
   width: min(100%, 40rem);
-  max-height: var(--available);
+}
+
+.photo {
+  touch-action: pan-y pinch-zoom;
+  max-height: var(--frame-height);
   overflow-y: auto;
   overscroll-behavior: contain;
   border: 1px solid var(--border);
@@ -15,7 +19,7 @@
     display: block;
     width: 100%;
     height: auto;
-    max-height: max(80px, var(--available) - 2.75rem);
+    max-height: max(72px, var(--frame-height) - 2.75rem);
     object-fit: contain;
     background: #070b10 center / contain no-repeat;
   }
@@ -50,8 +54,11 @@
 }
 
 @media (width >= 55rem), (width >= 34rem) and (height <= 30rem) {
-  .photo {
+  .viewer {
     width: min(100%, 84rem);
+  }
+
+  .photo {
     display: grid;
     grid-template-columns: minmax(0, 1.8fr) minmax(min(17rem, 55%), 1fr);
     align-items: center;
@@ -61,7 +68,7 @@
       top: 0;
       align-self: start;
       height: 100%;
-      max-height: calc(var(--available) - 2px);
+      max-height: calc(var(--frame-height) - 2px);
     }
   }
 
@@ -71,7 +78,9 @@
 }
 
 @include media.gallerySides {
-  .photo {
-    max-width: calc(100% - 2 * var(--control-size) - 4 * var(--gap));
+  .viewer {
+    --frame-height: var(--available);
+    --side-gap: 12px;
+    max-width: calc(100% - 2 * var(--control-size) - 2 * var(--side-gap));
   }
 }
