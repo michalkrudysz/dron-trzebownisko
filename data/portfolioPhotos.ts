@@ -305,7 +305,7 @@ export const portfolioPhotos: readonly Photo[] = [
     },
     year: 2017,
     info: {
-      PL: "Na klifie przylądka Kaliakra stoi latarnia z wieżą wysoką na niespełna 10 m. Jej białe światło rozbłyska co pięć sekund na wysokości 68 m nad morzem.",
+      PL: "Na klifie przylądka Kaliakra stoi latarnia z wieżą wysoką na niespełna 10 m. Jej białe światło rozbłyska co pięć sekund na wysokości 68 m nad morzem.",
       EN: "The lighthouse tower on the cliffs of Cape Kaliakra stands just under 10 metres tall. Its white light flashes every five seconds, 68 metres above the sea.",
     },
     sources: [
@@ -327,7 +327,7 @@ export const portfolioPhotos: readonly Photo[] = [
     },
     year: 2019,
     info: {
-      PL: "Wieża zegarowa wraz z krzyżem ma 40,5 m wysokości. Dokładnie tyle samo wynosi długość całego kościoła.",
+      PL: "Wieża zegarowa wraz z krzyżem ma 40,5 m wysokości. Dokładnie tyle samo wynosi długość całego kościoła.",
       EN: "The clock tower measures 40.5 metres to the tip of the cross, exactly the same as the length of the church.",
     },
     sources: [
@@ -363,7 +363,7 @@ export const portfolioPhotos: readonly Photo[] = [
     },
     year: 2017,
     info: {
-      PL: "Mosty drogowe i kolejowe nad kanałem ograniczają wysokość statków do 52 m, licząc od linii wody do najwyższego punktu jednostki.",
+      PL: "Mosty drogowe i kolejowe nad kanałem ograniczają wysokość statków do 52 m, licząc od linii wody do najwyższego punktu jednostki.",
       EN: "The road and rail bridges over the canal limit a ship’s height to 52 metres, measured from the waterline to its highest point.",
     },
     sources: [
@@ -646,7 +646,7 @@ export const portfolioPhotos: readonly Photo[] = [
     },
     year: 2019,
     info: {
-      PL: "Jedno okrążenie skrzyżowania środkiem kładki to około 110 m. Pierścień ma 39 m średnicy zewnętrznej, a pomost 4 m szerokości.",
+      PL: "Jedno okrążenie skrzyżowania środkiem kładki to około 110 m. Pierścień ma 39 m średnicy zewnętrznej, a pomost 4 m szerokości.",
       EN: "One lap around the junction along the centre of the walkway is about 110 metres. The ring has an outer diameter of 39 metres and the walkway is 4 metres wide.",
     },
     sources: [
@@ -834,8 +834,8 @@ export const portfolioPhotos: readonly Photo[] = [
     },
     year: 2019,
     info: {
-      PL: "Z jednego pylonu rozchodzą się wachlarzowo 64 wanty podtrzymujące pomost. Razem mają 9,4 km długości.",
-      EN: "A total of 64 stay cables fan out from a single pylon to support the bridge deck. Together they measure 9.4 km.",
+      PL: "Z jednego pylonu rozchodzą się wachlarzowo 64 wanty podtrzymujące pomost. Razem mają 9,4 km długości.",
+      EN: "A total of 64 stay cables fan out from a single pylon to support the bridge deck. Together they measure 9.4 km.",
     },
     sources: [
       {
@@ -933,8 +933,8 @@ export const portfolioPhotos: readonly Photo[] = [
     },
     year: 2019,
     info: {
-      PL: "Przez stulecia ujście Sanu wędrowało w górę i w dół Wisły na odcinku około 10 km. W połowie XVII wieku obie rzeki łączyły się około 4 km poniżej Sandomierza.",
-      EN: "Over the centuries, the mouth of the San shifted up and down a roughly 10 km stretch of the Vistula. In the mid-17th century, the two rivers met about 4 km downstream from Sandomierz.",
+      PL: "Przez stulecia ujście Sanu wędrowało w górę i w dół Wisły na odcinku około 10 km. W połowie XVII wieku obie rzeki łączyły się około 4 km poniżej Sandomierza.",
+      EN: "Over the centuries, the mouth of the San shifted up and down a roughly 10 km stretch of the Vistula. In the mid-17th century, the two rivers met about 4 km downstream from Sandomierz.",
     },
     sources: [
       {
@@ -978,8 +978,8 @@ export const portfolioPhotos: readonly Photo[] = [
     },
     year: 2019,
     info: {
-      PL: "Wisłok i Jasiołka biorą początek w rezerwacie „Źródliska Jasiołki” w Beskidzie Niskim. Po ponad 200 km Wisłok wpada tu do Sanu.",
-      EN: "The Wisłok and the Jasiołka both rise in the Źródliska Jasiołki nature reserve in the Low Beskids. More than 200 km downstream, the Wisłok joins the San here.",
+      PL: "Wisłok i Jasiołka biorą początek w rezerwacie „Źródliska Jasiołki” w Beskidzie Niskim. Po ponad 200 km Wisłok wpada tu do Sanu.",
+      EN: "The Wisłok and the Jasiołka both rise in the Źródliska Jasiołki nature reserve in the Low Beskids. More than 200 km downstream, the Wisłok joins the San here.",
     },
     sources: [
       {

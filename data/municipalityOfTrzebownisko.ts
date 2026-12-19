@@ -102,8 +102,8 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
         },
         year: 2018,
         info: {
-          PL: "Wieża po lewej ma 33 metry wysokości. Z jej przeszklonej kabiny kontrolerzy widzą cały pas startowy o długości 3,2 km.",
-          EN: "The tower on the left stands 33 metres tall. From its glass-walled cab, air traffic controllers can see the full length of the 3.2 km runway.",
+          PL: "Wieża po lewej ma 33 metry wysokości. Z jej przeszklonej kabiny kontrolerzy widzą cały pas startowy o długości 3,2 km.",
+          EN: "The tower on the left stands 33 metres tall. From its glass-walled cab, air traffic controllers can see the full length of the 3.2 km runway.",
         },
         sources: [
           {
@@ -533,7 +533,7 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
         },
         year: 2018,
         info: {
-          PL: "Na obu brzegach Wisłoka widać, gdzie powstają filary mostu łączącego Łukawiec z Wólką Podleśną. Między nimi zaprojektowano przęsło o rozpiętości 63 m, a po bokach dwa krótsze, po 42 m każde.",
+          PL: "Na obu brzegach Wisłoka widać, gdzie powstają filary mostu łączącego Łukawiec z Wólką Podleśną. Między nimi zaprojektowano przęsło o rozpiętości 63 m, a po bokach dwa krótsze, po 42 m każde.",
           EN: "The piers of the bridge linking Łukawiec and Wólka Podleśna are taking shape on either bank of the Wisłok. The design calls for a 63-metre span between them, flanked by two 42-metre spans.",
         },
         sources: [
@@ -605,8 +605,8 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
         },
         year: 2017,
         info: {
-          PL: "Za bandami lodowiska widać dwa kosze. Ślizgawkę urządzono na boisku Orlika w Nowej Wsi, które mierzy 30 × 20 m i służy do gry w koszykówkę i siatkówkę.",
-          EN: "Two basketball hoops stand just beyond the boards. The rink was set up on the 30 × 20 m court used for basketball and volleyball at the Orlik sports complex in Nowa Wieś.",
+          PL: "Za bandami lodowiska widać dwa kosze. Ślizgawkę urządzono na boisku Orlika w Nowej Wsi, które mierzy 30 × 20 m i służy do gry w koszykówkę i siatkówkę.",
+          EN: "Two basketball hoops stand just beyond the boards. The rink was set up on the 30 × 20 m court used for basketball and volleyball at the Orlik sports complex in Nowa Wieś.",
         },
         sources: [
           {
