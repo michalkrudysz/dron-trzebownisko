@@ -13,13 +13,18 @@
     border-radius: 0.5rem;
     box-shadow: 0 0 2rem -0.5rem #1768ce66;
   }
+}
 
-  p {
-    max-width: 46rem;
-    font-size: clamp(1rem, 1.35vw, 1.125rem);
-    line-height: 1.7;
-    color: #dce5ef;
-    margin-inline: auto;
+.description {
+  max-width: 46rem;
+  font-size: clamp(1rem, 1.35vw, 1.125rem);
+  line-height: 1.7;
+  color: #dce5ef;
+  margin-inline: auto;
+
+  a {
+    margin-top: 0.5rem;
+    font-size: 0.9375rem;
   }
 }
 
@@ -35,8 +40,9 @@
     grid-template-columns: 1fr 2fr;
     gap: 2rem;
 
-    p {
-      padding: 1.5rem;
+    .description {
+      width: 100%;
+      padding: 1.5rem 1.5rem 1rem;
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 0.625rem;

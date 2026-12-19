@@ -269,3 +269,39 @@ test("offers an untimed quiz before the first question", async ({ page }) => {
   await page.clock.runFor(3000);
   await expect(page.getByRole("status")).toHaveText("Pytanie 2 / 5");
 });
+
+test("gives every village its own bilingual introduction and source", async ({
+  page,
+}) => {
+  await page.goto("/discover");
+  const villages = page.locator("ol > li");
+  await expect(villages).toHaveCount(9);
+  const landmarks = {
+    Jasionka: /7[,.]8\s+km/,
+    Łąka: /Kostk/,
+    Łukawiec: /Wisłok/,
+    "Nowa Wieś": /61[,.]5/,
+    Stobierna: /Nabielak/,
+    Terliczka: /Pio/,
+    Trzebownisko: /1934/,
+    "Wólka Podleśna": /Wólka pod Lasem/,
+    Zaczernie: /1910/,
+  };
+  for (const language of ["pl", "en"]) {
+    if (language === "en")
+      await page.getByRole("button", { name: "English" }).click();
+    await expect(page.locator("html")).toHaveAttribute("lang", language);
+    const descriptions = await villages.locator("p").allTextContents();
+    expect(new Set(descriptions).size).toBe(9);
+    for (const [name, detail] of Object.entries(landmarks)) {
+      const row = villages.filter({
+        has: page.getByRole("heading", { level: 2, name, exact: true }),
+      });
+      await expect(row.locator("p")).toContainText(detail);
+      await expect(row.getByRole("link")).toHaveAttribute(
+        "href",
+        /^https:\/\//
+      );
+    }
+  }
+});

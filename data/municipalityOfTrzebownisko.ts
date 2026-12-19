@@ -1,5 +1,6 @@
 import type { Localized } from "./language";
 import type { Photo } from "./photos";
+import type { Source } from "./source";
 import jasionkaChurch2017 from "../src/assets/municipality-of-trzebownisko/jasionka/jasionka-church-2017.png";
 import jasionkaChurch2017_2 from "../src/assets/municipality-of-trzebownisko/jasionka/jasionka-church-2017-2.png";
 import jasionkaAirport2018 from "../src/assets/municipality-of-trzebownisko/jasionka/airport-2018.png";
@@ -58,6 +59,7 @@ export type MunicipalityLocation = {
     | "Zaczernie";
   menuOrder: number;
   description: Localized<string>;
+  source: Source;
   materials: readonly Photo[];
 };
 
@@ -66,8 +68,12 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
     name: "Jasionka",
     menuOrder: 4,
     description: {
-      PL: `Jasionka to wieś położona ok. 10 km na północ od Rzeszowa, przy drodze wojewódzkiej nr 878, blisko drogi ekspresowej S19. Według danych z 2021, zamieszkuje ją 2 831 osób, z lekką przewagą kobiet (50,4%) nad mężczyznami (49,6%). Wieś jest dobrze rozwinięta pod względem infrastruktury i aktywności lokalnej. Znajduje się tu parafia św. Stanisława Kostki, szkoła podstawowa, koło gospodyń wiejskich, jednostka Ochotniczej Straży Pożarnej, a także bank, poczta, apteka i ośrodek zdrowia. Znajdziemy tu również stadion sportowy, a także port lotniczy Rzeszów-Jasionka oraz szkolne lotnisko Ośrodka Kształcenia Lotniczego Politechniki Rzeszowskiej.`,
-      EN: `Jasionka is a village located about 10 km north of Rzeszów, by the provincial road no. 878, close to the S19 expressway. According to data from 2021, it is inhabited by 2,831 people, with a slight majority of women (50.4%) over men (49.6%). The village is well-developed in terms of infrastructure and local activity. There is the parish of St. Stanislaus Kostka, a primary school, a rural housewives' circle, a Volunteer Fire Brigade unit, as well as a bank, post office, pharmacy, and health center. There is also a sports stadium, the Rzeszów-Jasionka airport, and the school airport of the Rzeszów University of Technology's Aviation Training Center.`,
+      PL: "Z lotniska w Jasionce do centrum Rzeszowa jest w linii prostej 7,8\u00a0km. Z góry widać, co ułatwia tu samolotom podejście do lądowania. Teren jest płaski, a wokół lotniska nie ma wysokiej zabudowy.",
+      EN: "Jasionka’s airport is 7.8\u00a0km from the centre of Rzeszów as the crow flies. The aerial view shows why the approach is so clear. The land is flat and there are no tall buildings around the airport.",
+    },
+    source: {
+      label: "Port Lotniczy Rzeszów-Jasionka",
+      url: "https://www.rzeszowairport.pl/pl/lotnisko/dla-przewoznikow/informacje-o-lotnisku",
     },
     materials: [
       {
@@ -180,8 +186,12 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
     name: "Łąka",
     menuOrder: 2,
     description: {
-      PL: `Historia Łąki sięga XIV wieku, kiedy to wieś należała do dóbr królewskich. W ciągu wieków wieś wielokrotnie zmieniała właścicieli, przechodząc z rąk rodziny Rzeszowskich przez Pileckich aż po Lubomirskich i Sanguszków. Wiek XVIII i XIX przyniósł zmiany właścicielskie i rozwój architektoniczny, w tym budowę pałaców i kościołów, które do dziś stanowią ważne zabytki. Współcześnie wieś Łąka nie tylko pielęgnuje swoje dziedzictwo historyczne i kulturalne, ale także stawia na rozwój społeczności lokalnej. Funkcjonują tam liczne stowarzyszenia, w tym Ochotnicza Straż Pożarna, Ludowy Klub Sportowy oraz stowarzyszenie „Wszyscy Razem”, które organizują różnorodne wydarzenia integrujące mieszkańców. Według Narodowego Spisu Powszechnego Ludności i Mieszkań z 2021 roku liczba ludności we wsi Łąka to 2 018, z czego 52,2% mieszkańców stanowią kobiety, a 47,8% ludności to mężczyźni.`,
-      EN: `The history of Łąka dates back to the 14th century when the village belonged to the royal estates. Over the centuries, the village changed owners multiple times, passing from the Rzeszowski family through the Pilecki family to the Lubomirski and Sanguszko families. The 18th and 19th centuries brought ownership changes and architectural development, including the construction of palaces and churches, which remain important monuments today. Nowadays, the village of Łąka not only preserves its historical and cultural heritage but also focuses on the development of the local community. There are numerous associations operating there, including the Volunteer Fire Brigade, the People's Sports Club, and the „Wszyscy razem" association, which organizes various events integrating residents. According to the 2021 National Census of Population and Housing, the population of the village of Łąka is 2,018, with 52.2% of the population being women and 47.8% men.`,
+      PL: "Pałac, park i spichlerz w Łące były kiedyś częścią jednego majątku. Do dziś zachowały się też dawne stajnie i XVIII-wieczna brama wjazdowa. Z jeszcze wcześniejszego dworu Kostków przetrwały dwa poziomy piwnic.",
+      EN: "The palace, park and granary in Łąka once formed part of a single estate. The stables and the 18th-century gate still stand. Two levels of cellars survive from an earlier manor that belonged to the Kostka family.",
+    },
+    source: {
+      label: "Powiat Rzeszowski",
+      url: "https://powiat.rzeszowski.pl/aktualnosci/laka-palac-folwark-i-slady-dawnej-rezydencji/",
     },
     materials: [
       {
@@ -376,8 +386,13 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
     name: "Łukawiec",
     menuOrder: 3,
     description: {
-      PL: `Łukawiec jest podzielony na dwie części: Łukawiec Górny i Łukawiec Dolny, z rzeką Wisłok płynącą przez miejscowość. Leży ona 14 km od Rzeszowa. Według danych z Narodowego Spisu Powszechnego Ludności i Mieszkań z 2021 roku, w Łukawcu mieszka około 2425 osób. W wiosce działają dwie parafie: parafia Miłosierdzia Bożego oraz parafia św. Piotra i Pawła. W latach 1954-1961 Łukawiec był siedzibą władz gromady, a po jej likwidacji – centrum gromady Łąka do 1961 roku. W okresie od 1975 do 1998 roku miejscowość administracyjnie przynależała do województwa rzeszowskiego. Na terenie wsi funkcjonują dwa domy ludowe: jeden z nich to odnowiony budynek po dawnej placówce przedszkolnej w Łukawcu Dolnym, a drugi mieści się w Domu Strażaka w Łukawcu Górnym.`,
-      EN: `Łukawiec is divided into two parts: Upper Łukawiec and Lower Łukawiec, with the Wisłok River flowing through the village. It is located 14 km from Rzeszów. According to data from the National Census of Population and Housing in 2021, about 2425 people live in Łukawiec. The village has two parishes: the Parish of Divine Mercy and the Parish of Saints Peter and Paul. From 1954 to 1961, Łukawiec was the seat of the gromada authorities, and after its dissolution, it was the center of the Łąka gromada until 1961. Between 1975 and 1998, the village was administratively part of the Rzeszów Voivodeship. There are two community centers in the village: one is a renovated building of the former kindergarten in Lower Łukawiec, and the other is located in the Firefighter’s House in Upper Łukawiec.`,
+      PL: "Łukawiec i sąsiednia Łąka leżały kiedyś na lewym brzegu Wisłoka. W XVIII wieku powódź zmieniła bieg rzeki i obie wsie znalazły się na prawym brzegu. Śladem dawnego koryta jest Wisłoczysko.",
+      EN: "Łukawiec and neighbouring Łąka once stood on the left bank of the Wisłok. An 18th-century flood changed the course of the river, leaving both villages on its right bank. A remnant of the old riverbed is known as Wisłoczysko.",
+    },
+    source: {
+      label:
+        "R. Bereś, „Trzebownisko – odkrywamy dziedzictwo” (2026, PDF, 62 MB)",
+      url: "https://trzebownisko.pl/wp-content/uploads/2026/09/Trzebownisko-Odkrywamy-Dziedzictwo-Wydanie-rozszerzone.pdf#page=16",
     },
     materials: [
       {
@@ -494,8 +509,12 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
     name: "Nowa Wieś",
     menuOrder: 7,
     description: {
-      PL: "Łukawiec to malownicza wieś położona w sercu Podkarpacia, wchodząca w skład Gminy Trzebownisko, znajdująca się w bliskim sąsiedztwie Rzeszowa. Jest to miejsce, gdzie tradycja łączy się z nowoczesnością, a lokalna społeczność pielęgnuje bogate dziedzictwo kulturowe regionu. Otoczona zielonymi wzgórzami i rozległymi polami, Łukawiec oferuje swoim mieszkańcom i odwiedzającym spokój oraz bliskość natury, stanowiąc idealne miejsce dla osób szukających ucieczki od miejskiego zgiełku. ",
-      EN: "Jasionka is a small town located in south-eastern Poland, in the Podkarpackie Voivodeship, near Rzeszów. It is known primarily thanks to its developing Rzeszów-Jasionka Airport, which is an important communication point for the region, offering domestic and international connections. Besides its transport role, Jasionka attracts attention thanks to the modern Exhibition and Congress Centre, which is the venue for many significant events, trade fairs, conferences, and business meetings.",
+      PL: "Na zimowych zdjęciach z Nowej Wsi widać łyżwiarzy na Orliku. W tej samej miejscowości działa kryta pływalnia z sześcioma torami o długości 25\u00a0metrów. Na zewnątrz budynku wije się zjeżdżalnia długa na 61,5\u00a0metra.",
+      EN: "The winter photos show skaters at the Orlik sports complex in Nowa Wieś. The village also has an indoor pool with six 25-metre lanes. A 61.5-metre water slide winds around the outside of the building.",
+    },
+    source: {
+      label: "OSiR w Trzebownisku",
+      url: "https://basentrzebownisko.pl/strefa-wody/",
     },
     materials: [
       {
@@ -522,8 +541,13 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
     name: "Stobierna",
     menuOrder: 9,
     description: {
-      PL: "Łukawiec to malownicza wieś położona w sercu Podkarpacia, wchodząca w skład Gminy Trzebownisko, znajdująca się w bliskim sąsiedztwie Rzeszowa. Jest to miejsce, gdzie tradycja łączy się z nowoczesnością, a lokalna społeczność pielęgnuje bogate dziedzictwo kulturowe regionu. Otoczona zielonymi wzgórzami i rozległymi polami, Łukawiec oferuje swoim mieszkańcom i odwiedzającym spokój oraz bliskość natury, stanowiąc idealne miejsce dla osób szukających ucieczki od miejskiego zgiełku. ",
-      EN: "Jasionka is a small town located in south-eastern Poland, in the Podkarpackie Voivodeship, near Rzeszów. It is known primarily thanks to its developing Rzeszów-Jasionka Airport, which is an important communication point for the region, offering domestic and international connections. Besides its transport role, Jasionka attracts attention thanks to the modern Exhibition and Congress Centre, which is the venue for many significant events, trade fairs, conferences, and business meetings.",
+      PL: "W Stobiernej w 1804 roku urodził się poeta i uczestnik powstania listopadowego Ludwik Nabielak. W 2013 roku, na stulecie szkoły w przysiółku Krzywe, miejscowy zespół szkół przyjął jego imię.",
+      EN: "Ludwik Nabielak, a poet who took part in the November Uprising, was born in Stobierna in 1804. In 2013 the school complex in the hamlet of Krzywe took his name to mark the school’s centenary.",
+    },
+    source: {
+      label:
+        "R. Bereś, „Trzebownisko – odkrywamy dziedzictwo” (2026, PDF, 62 MB)",
+      url: "https://trzebownisko.pl/wp-content/uploads/2026/09/Trzebownisko-Odkrywamy-Dziedzictwo-Wydanie-rozszerzone.pdf#page=144",
     },
     materials: [
       {
@@ -568,8 +592,12 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
     name: "Terliczka",
     menuOrder: 6,
     description: {
-      PL: "Łukawiec to malownicza wieś położona w sercu Podkarpacia, wchodząca w skład Gminy Trzebownisko, znajdująca się w bliskim sąsiedztwie Rzeszowa. Jest to miejsce, gdzie tradycja łączy się z nowoczesnością, a lokalna społeczność pielęgnuje bogate dziedzictwo kulturowe regionu. Otoczona zielonymi wzgórzami i rozległymi polami, Łukawiec oferuje swoim mieszkańcom i odwiedzającym spokój oraz bliskość natury, stanowiąc idealne miejsce dla osób szukających ucieczki od miejskiego zgiełku. ",
-      EN: "Jasionka is a small town located in south-eastern Poland, in the Podkarpackie Voivodeship, near Rzeszów. It is known primarily thanks to its developing Rzeszów-Jasionka Airport, which is an important communication point for the region, offering domestic and international connections. Besides its transport role, Jasionka attracts attention thanks to the modern Exhibition and Congress Centre, which is the venue for many significant events, trade fairs, conferences, and business meetings.",
+      PL: "Ponad dachami Terliczki widać wieżę kościoła Matki Bożej Fatimskiej. W 1992 roku opiekę nad nową parafią objęli kapucyni. Trzynaście lat później powstało tu sanktuarium św. Ojca Pio.",
+      EN: "The tower of Our Lady of Fatima Church rises above the rooftops of Terliczka. Capuchin friars took charge of the new parish in 1992. Thirteen years later, the shrine of St Padre Pio was established here.",
+    },
+    source: {
+      label: "Diecezja Rzeszowska",
+      url: "https://diecezja.rzeszow.pl/parafie/terliczka/",
     },
     materials: [
       {
@@ -641,8 +669,13 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
     name: "Trzebownisko",
     menuOrder: 1,
     description: {
-      PL: "Łukawiec to malownicza wieś położona w sercu Podkarpacia, wchodząca w skład Gminy Trzebownisko, znajdująca się w bliskim sąsiedztwie Rzeszowa. Jest to miejsce, gdzie tradycja łączy się z nowoczesnością, a lokalna społeczność pielęgnuje bogate dziedzictwo kulturowe regionu. Otoczona zielonymi wzgórzami i rozległymi polami, Łukawiec oferuje swoim mieszkańcom i odwiedzającym spokój oraz bliskość natury, stanowiąc idealne miejsce dla osób szukających ucieczki od miejskiego zgiełku. ",
-      EN: "Jasionka is a small town located in south-eastern Poland, in the Podkarpackie Voivodeship, near Rzeszów. It is known primarily thanks to its developing Rzeszów-Jasionka Airport, which is an important communication point for the region, offering domestic and international connections. Besides its transport role, Jasionka attracts attention thanks to the modern Exhibition and Congress Centre, which is the venue for many significant events, trade fairs, conferences, and business meetings.",
+      PL: "1 sierpnia 1934 roku Trzebownisko zostało siedzibą nowej gminy. Połączyła ona jedenaście samodzielnych dotąd gmin wiejskich. Wśród nich były Miłocin i Staromieście.",
+      EN: "On 1 August 1934, Trzebownisko became the seat of a new municipality. It brought together eleven previously independent rural municipalities, including Miłocin and Staromieście.",
+    },
+    source: {
+      label:
+        "R. Bereś, „Trzebownisko – odkrywamy dziedzictwo” (2026, PDF, 62 MB)",
+      url: "https://trzebownisko.pl/wp-content/uploads/2026/09/Trzebownisko-Odkrywamy-Dziedzictwo-Wydanie-rozszerzone.pdf#page=55",
     },
     materials: [
       {
@@ -678,8 +711,12 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
     name: "Wólka Podleśna",
     menuOrder: 5,
     description: {
-      PL: "Łukawiec to malownicza wieś położona w sercu Podkarpacia, wchodząca w skład Gminy Trzebownisko, znajdująca się w bliskim sąsiedztwie Rzeszowa. Jest to miejsce, gdzie tradycja łączy się z nowoczesnością, a lokalna społeczność pielęgnuje bogate dziedzictwo kulturowe regionu. Otoczona zielonymi wzgórzami i rozległymi polami, Łukawiec oferuje swoim mieszkańcom i odwiedzającym spokój oraz bliskość natury, stanowiąc idealne miejsce dla osób szukających ucieczki od miejskiego zgiełku. ",
-      EN: "Jasionka is a small town located in south-eastern Poland, in the Podkarpackie Voivodeship, near Rzeszów. It is known primarily thanks to its developing Rzeszów-Jasionka Airport, which is an important communication point for the region, offering domestic and international connections. Besides its transport role, Jasionka attracts attention thanks to the modern Exhibition and Congress Centre, which is the venue for many significant events, trade fairs, conferences, and business meetings.",
+      PL: "W starszych dokumentach Wólka Podleśna występuje jako Wólka pod Lasem. W urzędowym wykazie z 1968 roku obie nazwy widnieją obok siebie. Przy nazwie wsi podano też przymiotnik „wólecki”.",
+      EN: "Older records list Wólka Podleśna as Wólka pod Lasem. The official register from 1968 lists both names side by side, along with the local adjective “wólecki”.",
+    },
+    source: {
+      label: "Monitor Polski, 1968, poz. 34 (PDF)",
+      url: "https://eli.gov.pl/api/acts/MP/1968/34/text.pdf#page=2",
     },
     materials: [
       {
@@ -706,8 +743,12 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
     name: "Zaczernie",
     menuOrder: 8,
     description: {
-      PL: "Łukawiec to malownicza wieś położona w sercu Podkarpacia, wchodząca w skład Gminy Trzebownisko, znajdująca się w bliskim sąsiedztwie Rzeszowa. Jest to miejsce, gdzie tradycja łączy się z nowoczesnością, a lokalna społeczność pielęgnuje bogate dziedzictwo kulturowe regionu. Otoczona zielonymi wzgórzami i rozległymi polami, Łukawiec oferuje swoim mieszkańcom i odwiedzającym spokój oraz bliskość natury, stanowiąc idealne miejsce dla osób szukających ucieczki od miejskiego zgiełku. ",
-      EN: "Jasionka is a small town located in south-eastern Poland, in the Podkarpackie Voivodeship, near Rzeszów. It is known primarily thanks to its developing Rzeszów-Jasionka Airport, which is an important communication point for the region, offering domestic and international connections. Besides its transport role, Jasionka attracts attention thanks to the modern Exhibition and Congress Centre, which is the venue for many significant events, trade fairs, conferences, and business meetings.",
+      PL: "Pierwsza orkiestra dęta w Zaczerniu powstała w 1910 roku. Druga grała w okresie międzywojennym. W styczniu 1984 roku w remizie spotkało się 18 osób, które dały początek trzeciej orkiestrze.",
+      EN: "Zaczernie’s first brass band formed in 1910. A second played between the two world wars. In January 1984, eighteen people met at the fire station to start a third band.",
+    },
+    source: {
+      label: "Gminne Centrum Kultury w Trzebownisku",
+      url: "https://gcktrzebownisko.pl/dzialalnosc/zespoly/orkiestra-deta/",
     },
     materials: [
       {

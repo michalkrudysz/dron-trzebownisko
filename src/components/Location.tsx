@@ -1,5 +1,6 @@
 import type { MunicipalityLocation } from "../../data/municipalityOfTrzebownisko";
 import { useLanguage } from "../store/language/languageContext";
+import SourceLink from "./SourceLink";
 import PhotoGrid from "./PhotoGrid";
 import classes from "./Location.module.scss";
 
@@ -14,7 +15,10 @@ export default function Location({
     <section>
       <div className={classes.summary}>
         <h2>{location.name}</h2>
-        <p>{location.description[language]}</p>
+        <div className={classes.description}>
+          <p>{location.description[language]}</p>
+          <SourceLink source={location.source} />
+        </div>
       </div>
       <h3 className={classes.materials}>
         {language === "PL" ? "Dostępne materiały" : "Available materials"}
