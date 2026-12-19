@@ -39,6 +39,8 @@ html:has(#root[inert]) {
     color: #9ccdff;
     min-height: 44px;
     text-underline-offset: 0.2em;
+    // This delay controls availability and does not animate movement.
+    animation: offerReload 0s 8s backwards !important;
   }
 
   @include media.phone {
@@ -95,10 +97,6 @@ html:has(#root[inert]) {
   }
 }
 
-#loading a {
-  animation: offerReload 0s 8s backwards;
-}
-
 @keyframes offerReload {
   from {
     visibility: hidden;
@@ -115,8 +113,20 @@ html:has(#root[inert]) {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  // A warm navigation often finishes in the first frame.
+  .loading-content,
+  #loading footer {
+    animation: showLoader 135ms 45ms ease-out backwards;
+  }
+
   #root:not([inert]) {
     animation: showPage 160ms ease-out;
+  }
+}
+
+@keyframes showLoader {
+  from {
+    opacity: 0;
   }
 }
 

@@ -267,3 +267,29 @@ test("releases a pending film when its viewer closes", async ({ page }) => {
   film.release();
   await player.dispose();
 });
+
+test("waits to offer a reload even when motion is reduced", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const photo = await holdRequests(page, /zakrzowek-2019-2-.*\.webp$/);
+  await page.goto("/portfolio", { waitUntil: "domcontentloaded" });
+  await photo.requested;
+  const reload = page.locator("#loading a");
+  await expect(reload).toBeHidden();
+  const delay = await reload.evaluate((link) => {
+    const [timer] = link.getAnimations();
+    if (!timer?.effect) throw new Error("Missing reload delay");
+    timer.finish();
+    return timer.effect.getTiming().delay;
+  });
+  expect(delay).toBe(8000);
+  await expect(reload).toBeVisible();
+  expect(
+    await page
+      .locator(".drone")
+      .evaluate((el) => el.getAnimations({ subtree: true }).length)
+  ).toBe(0);
+  photo.release();
+  await expectReady(page);
+});
