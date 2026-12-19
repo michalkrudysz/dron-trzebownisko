@@ -26,6 +26,8 @@ npm test
 
 The browser installation is needed once per Playwright version. The suite runs the production build, starts a temporary server on `127.0.0.1:4173` and checks navigation, language switching, content, media controls, quiz scoring and responsive layouts. Keep that port free during tests. The gallery tests open every photograph in both languages and check its title, year, description and source links.
 
+For a cross-browser check, install the other two Playwright engines with `npx playwright install firefox webkit` and run `npm test -- --browser all`. The [typography tests](tests/typography.spec.ts) measure line breaks in both languages and check enlarged text, longer place names and the quiz timer.
+
 To preview a production build separately, run `npm run build` followed by `npm run preview`. Deploy the contents of `dist/` at the site root. The host must serve `index.html` for client routes such as `/discover`. The Apache rewrite rules live in [public/.htaccess](public/.htaccess).
 
 On Apache, enable `mod_rewrite` and allow `FileInfo` overrides. With `mod_headers`, the browser revalidates the HTML and can keep fingerprinted assets for a year. Vite changes the URL when the file changes. Other hosts should apply the same policy and return 404 for missing assets. Upload the new assets before replacing `index.html`. Retaining assets from the previous release allows an already open tab to finish navigating. Check the rules on the deployment host because Vite's development and preview servers do not read `.htaccess`.
@@ -56,6 +58,8 @@ Vite 8 bundles the site. `npm run typecheck` uses the [TypeScript 7.1 compiler](
 - Use `satisfies` when a literal needs validation while preserving inference. ESLint rejects type assertions, non-null assertions, explicit `any` and JavaScript source files.
 
 ## Edit content
+
+Write Polish and English copy with ordinary spaces. Pass visible text through [typeset](src/utils/typography.ts) to keep one-letter words, initials and units with their neighbours. Preserve the original text for image alternatives, search values and links. The [home introduction](data/homePageContent.ts) groups the final phrase so that it can wrap as a unit when space permits.
 
 The [village gallery](data/municipalityOfTrzebownisko.ts) has 44 photographs and the [portfolio](data/portfolioPhotos.ts) has 50. For each [photo](data/photos.ts), describe the image and supply a distinct fact in both `PL` and `EN`. Retain the year in the original caption even when the file name differs. Include at least one [HTTPS source](data/source.ts) for the fact. Link to the exact page of a PDF where possible.
 
