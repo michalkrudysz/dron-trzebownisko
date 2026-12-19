@@ -13,6 +13,12 @@ test("binds short words, initials and units without joining unrelated words", ()
     ["St Jadwiga and St. Jerome", "St\u00a0Jadwiga and St.\u00a0Jerome"],
     ["Sp. z o.o.", "Sp. z\u00a0o.o."],
     ["art. 10", "art.\u00a010"],
+    ["W XVII wieku", "W\u00a0XVII\u00a0wieku"],
+    ["II wojną światową", "II\u00a0wojną światową"],
+    ["Jan Paweł II", "Jan Paweł\u00a0II"],
+    ["Pope John Paul II.", "Pope John Paul\u00a0II."],
+    ["Dimitrios II w falach", "Dimitrios\u00a0II w\u00a0falach"],
+    ["XVIII-wieczna brama", "XVIII-wieczna brama"],
     ["30 × 20 m court", "30\u00a0×\u00a020\u00a0m court"],
     ["14 lutego i 2 June", "14\u00a0lutego i\u00a02\u00a0June"],
     ["1,2 hektara", "1,2\u00a0hektara"],
@@ -123,7 +129,7 @@ for (const language of ["PL", "EN"]) {
             () => document.documentElement.scrollWidth - innerWidth
           );
           expect(overflow).toBeLessThanOrEqual(1);
-          if (size === 200) {
+          if (size > 100) {
             const toggle = page.locator("button[aria-controls=navigation]");
             await toggle.click();
             const nav = page.getByRole("navigation");

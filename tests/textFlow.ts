@@ -1,7 +1,9 @@
 import { expect, type Locator } from "@playwright/test";
+import { typeset } from "../src/utils/typography.ts";
 
 export async function expectJoinedWords(scope: Locator) {
-  const dangling = await scope.evaluate((root) => {
+  const { phrases, broken } = await scope.evaluate((root) => {
+    const texts = new Set<string>();
     const problems: string[] = [];
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     const range = document.createRange();
@@ -16,6 +18,7 @@ export async function expectJoinedWords(scope: Locator) {
       )
         continue;
       const text = node.data;
+      if (/\S\s+\S/u.test(text)) texts.add(text);
       // Measure the actual lines as well as the non-breaking spaces. An
       // emergency wrap can separate two characters even across a hard space.
       const breaksLine = (start: number, end: number) => {
@@ -24,13 +27,10 @@ export async function expectJoinedWords(scope: Locator) {
         const boxes = Array.from(range.getClientRects());
         return boxes.some((rect) => rect.top !== boxes[0]?.top);
       };
-      const shortWords =
-        /(?<![\p{L}\d’.'-])(?:[aAiIoOuUwWzZ]|St\.?|art\.)\s+(?=\S)/gu;
-      for (const match of text.matchAll(shortWords)) {
-        const first = match.index;
-        const next = first + match[0].length;
-        if (!match[0].endsWith("\u00a0") || breaksLine(first, next + 1))
-          problems.push(text.slice(first, next + 25));
+      for (const match of text.matchAll(/(?<=\S)\u00a0(?=\S)/gu)) {
+        const space = match.index;
+        if (breaksLine(space - 1, space + 2))
+          problems.push(text.slice(Math.max(0, space - 15), space + 25));
       }
       // A hyphen and an explicit <wbr> are valid breaks inside a compound.
       for (const match of text.matchAll(/drontrzebownisko\.pl|\p{L}{6,}/gu)) {
@@ -38,7 +38,9 @@ export async function expectJoinedWords(scope: Locator) {
           problems.push(match[0]);
       }
     }
-    return problems;
+    return { phrases: [...texts], broken: problems };
   });
-  expect(dangling).toEqual([]);
+  // Every text node should already include the required non-breaking spaces.
+  expect(phrases.filter((text) => typeset(text) !== text)).toEqual([]);
+  expect(broken).toEqual([]);
 }

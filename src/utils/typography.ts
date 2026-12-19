@@ -2,6 +2,8 @@
 // or accessible names. The lookbehind also handles consecutive words like "i z".
 const shortWord =
   /(?<=^|[\s([„“‘«"'…])([aAiIoOuUwWzZ]|(?:św|Św|ul|im|art|poz|No|Mr|\p{Lu})\.|St\.?|nr|PDF)\s+(?=\S)/gu;
+const historicalPeriod = /\b([IVX]+)\s+(?=wieku\b|wojn\p{L}+)/gu;
+const nameWithNumeral = /(\p{Lu}\p{Ll}+)\s+(?=[IVX]{2,}(?:[.,]|\s|$))/gu;
 const measure =
   /(\d)\s+(?=(?:km|cm|m|ha|kg|MB|s|metres|metrów|metry|sekund|seconds|roku|lat|hektara|hectares|tony|tonnes|milionów|million)(?!\p{L}))/gu;
 const dayAndMonth =
@@ -10,6 +12,8 @@ const dayAndMonth =
 export function typeset(text: string) {
   return text
     .replace(shortWord, "$1\u00a0")
+    .replace(historicalPeriod, "$1\u00a0")
+    .replace(nameWithNumeral, "$1\u00a0")
     .replace(measure, "$1\u00a0")
     .replace(dayAndMonth, "$1\u00a0")
     .replace(/(\d)\s+×\s+(?=\d)/gu, "$1\u00a0×\u00a0");
