@@ -1,52 +1,26 @@
 import { createPortal } from "react-dom";
 import { getMountElement } from "../utils/getMountElement";
-import classes from "./Loading.module.scss";
+import { useLanguage } from "../store/language/languageContext";
 import droneBody from "../assets/loading/drone-body.png";
 import propeller from "../assets/loading/propeller.png";
-import { useLanguage } from "../store/language/languageContext";
+import classes from "./Loading.module.scss";
 
 const currentYear = new Date().getFullYear();
 
 export default function Loading() {
   const { language } = useLanguage();
-
   return createPortal(
     <div className={classes.loading}>
-      <div className={classes["loading-box"]}>
-        <div className={`${classes["drone-propeller"]} ${classes["top-left"]}`}>
-          <img src={propeller} alt="Drone's propeller - top left" />
+      <div role="status" className={classes.status}>
+        <div className={classes.drone} aria-hidden="true">
+          <img src={droneBody} alt="" />
+          {[1, 2, 3, 4].map((rotor) => (
+            <img key={rotor} src={propeller} alt="" className={classes.rotor} />
+          ))}
         </div>
-        <div
-          className={`${classes["drone-propeller"]} ${classes["top-right"]}`}
-        >
-          <img src={propeller} alt="Drone's propeller - top right" />
-        </div>
-        <div className={classes["drone-body"]}>
-          <img src={droneBody} alt="Drone's body" />
-        </div>
-        <div
-          className={`${classes["drone-propeller"]} ${classes["bottom-left"]}`}
-        >
-          <img src={propeller} alt="Drone's propeller - bottom left" />
-        </div>
-        <div
-          className={`${classes["drone-propeller"]} ${classes["bottom-right"]}`}
-        >
-          <img src={propeller} alt="Drone's propeller - bottom right" />
-        </div>
+        {language === "PL" ? "Ładowanie…" : "Loading…"}
       </div>
-      <div className={classes["loading-text"]}>
-        {language === "PL" ? "Ładowanie..." : "Loading..."}
-      </div>
-      <div className={classes["description"]}>
-        {language === "PL"
-          ? `Aby zwiększyć Państwa komfort korzystania ze strony, wymagane jest
-        wcześniejsze załadowanie niektórych elementów.`
-          : `To enhance your comfort of using the site, it is required to pre-load some elements.`}
-      </div>
-      <footer className={classes["footer"]}>
-        <p>{`© 2017 - ${currentYear} DronTrzebownisko.pl`}</p>
-      </footer>
+      <footer>© 2017 – {currentYear} DronTrzebownisko.pl</footer>
     </div>,
     getMountElement("loading")
   );
