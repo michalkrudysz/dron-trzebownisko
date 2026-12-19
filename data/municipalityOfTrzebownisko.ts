@@ -448,108 +448,116 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
       {
         src: lukawiecChurch2017,
         alt: {
-          PL: "Parafia pw. Miłosierdzia Bożego",
-          EN: "Parish of Divine Mercy",
+          PL: "Fasada i wieża kościoła Miłosierdzia Bożego w Łukawcu",
+          EN: "The façade and tower of Divine Mercy Church in Łukawiec",
         },
         year: 2017,
         info: {
-          PL: `Parafia w Łukawcu została utworzona 12 września 1977 roku, przekształcając dom Zofii Gaweł w kaplicę. Następnego roku, 21 lipca, bp Ignacy Tokarczuk nadał jej status samodzielnego ośrodka duszpasterskiego. W trakcie swojej historii, parafia świadkowała wielu ważnym wydarzeniom, włącznie z rozpoczęciem budowy nowego kościoła w kwietniu 1979 roku, a także przeżyła liczne misje i wizytacje kanoniczne, z najnowszą w lipcu 2014 roku. Na terenie parafii odbywały się również uroczystości prymicyjne i przeprowadzono plebiscyt dotyczący przynależności parafialnej, który uzyskał poparcie większości mieszkańców. Od 1987 roku funkcjonuje tutaj chór przykościelny, a z czasem powstały kolejne grupy duszpasterskie i społecznościowe. Obecnie parafia liczy około 1100 wiernych i odgrywa aktywną rolę w duchowym i społecznym życiu lokalnej społeczności.`,
-          EN: `The parish in Łukawiec was established on September 12, 1977, by converting Zofia Gaweł’s house into a chapel. The following year, on July 21, Bishop Ignacy Tokarczuk granted it the status of an independent pastoral center. Throughout its history, the parish has witnessed many significant events, including the beginning of the construction of a new church in April 1979, as well as numerous missions and canonical visitations, the most recent being in July 2014. The parish also hosted first Mass celebrations and conducted a plebiscite regarding parish affiliation, which received the support of the majority of residents. Since 1987, there has been a church choir functioning here, and over time, additional pastoral and community groups have been formed. Currently, the parish has about 1100 faithful and plays an active role in the spiritual and social life of the local community.`,
+          PL: "Maria, Stanisław i Jan Paweł II to imiona trzech dzwonów widocznych po lewej stronie fasady. Poświęcono je 22 maja 1981 roku.",
+          EN: "The three bells on the left side of the façade are named Maria, Stanisław and Jan Paweł II. They were blessed on 22 May 1981.",
         },
         sources: [
           {
-            label: `lukawiec-mb.pl`,
-            url: `https://lukawiec-mb.pl/historia/`,
+            label: "Parafia Miłosierdzia Bożego w Łukawcu",
+            url: "https://lukawiec-mb.pl/historia/",
+          },
+          {
+            label: "Diecezja Rzeszowska",
+            url: "https://diecezja.rzeszow.pl/parafie/lukawiec/",
           },
         ],
       },
       {
         src: lukawiecChurch2017_2,
         alt: {
-          PL: `Parafia pw. Św. Apostołów Piotra i Pawła`,
-          EN: "Parish of St. Apostles Peter and Paul",
+          PL: "Ceglana fasada kościoła św. Piotra i Pawła w Łukawcu Dolnym",
+          EN: "The brick façade of Saints Peter and Paul Church in Łukawiec Dolny",
         },
         year: 2017,
         info: {
-          PL: `Parafia Rzymskokatolicka pw. św. Apostołów Piotra i Pawła w Łukawcu Dolnym została erygowana 18 sierpnia 2001 roku. Obszar ten, historycznie związany z Rzeszowem-Staromieściem, przez wieki należał do różnych parafii, co skłoniło do budowy lokalnego kościoła w latach 80. przez ks. Władysława Kopocińskiego.`,
-          EN: `The Roman Catholic Parish of Saints Peter and Paul in Łukawiec Dolny was established on August 18, 2001. This area, historically associated with Rzeszów-Staromieście, belonged to various parishes over the centuries, which led to the construction of a local church in the 1980s by Father Władysław Kopociński.`,
+          PL: "Mieszkańcy Łukawca Dolnego mieli daleko do kościoła parafialnego w Łące. Gdy w październiku 1985 roku ruszyła budowa kościoła w ich części wsi, sami włączyli się w prace.",
+          EN: "Residents of Łukawiec Dolny had a long way to travel to the parish church in Łąka. When work began on a church in their part of the village in October 1985, they helped build it themselves.",
         },
         sources: [
           {
-            label: `parafialukawiecdolny.pl`,
-            url: `https://parafialukawiecdolny.pl/?page_id=35`,
+            label: "Parafia św. Apostołów Piotra i Pawła w Łukawcu Dolnym",
+            url: "https://parafialukawiecdolny.pl/?page_id=35",
           },
         ],
       },
       {
         src: lukawiecChurch2019,
         alt: {
-          PL: `Parafia pw. Św. Apostołów Piotra i Pawła`,
-          EN: "Parish of St. Apostles Peter and Paul",
+          PL: "Kościół św. Piotra i Pawła w Łukawcu Dolnym od strony drogi",
+          EN: "Saints Peter and Paul Church in Łukawiec Dolny seen from the road",
         },
         year: 2019,
         info: {
-          PL: `Budowa kościoła w Łukawcu Dolnym rozpoczęła się w październiku 1985 roku według projektów architekta Romana Orlewskiego i konstruktora Władysława Jagiełły. Kamień węgielny został poświęcony przez bp. Ignacego Tokarczuka 22 czerwca 1986 roku, a sama świątynia została poświęcona 19 czerwca 1989 roku, otrzymując wezwanie Świętych Apostołów Piotra i Pawła.`,
-          EN: `The construction of the church in Łukawiec Dolny began in October 1985 according to the designs of architect Roman Orlewski and constructor Władysław Jagiełło. The cornerstone was blessed by Bishop Ignacy Tokarczuk on June 22, 1986, and the church itself was consecrated on June 19, 1989, receiving the dedication of Saints Peter and Paul.`,
+          PL: "Przez kilkanaście lat kościół w Łukawcu Dolnym należał do parafii w Łące. 18 sierpnia 2001 roku stał się siedzibą odrębnej parafii.",
+          EN: "For over a decade, the church in Łukawiec Dolny was part of Łąka parish. On 18 August 2001, Łukawiec Dolny gained a parish of its own.",
         },
         sources: [
           {
-            label: `parafialukawiecdolny.pl`,
-            url: `https://parafialukawiecdolny.pl/?page_id=35`,
+            label: "Parafia św. Apostołów Piotra i Pawła w Łukawcu Dolnym",
+            url: "https://parafialukawiecdolny.pl/?page_id=35",
+          },
+          {
+            label: "Diecezja Rzeszowska",
+            url: "https://diecezja.rzeszow.pl/parafie/lukawiec-dolny/",
           },
         ],
       },
       {
         src: lukawiecChurch2019_2,
         alt: {
-          PL: `Parafia pw. Św. Apostołów Piotra i Pawła`,
-          EN: "Parish of St. Apostles Peter and Paul",
+          PL: "Fasada i wieża kościoła św. Piotra i Pawła w Łukawcu Dolnym",
+          EN: "Façade and tower of the Church of Saints Peter and Paul in Łukawiec Dolny",
         },
         year: 2019,
         info: {
-          PL: `Parafia szybko się rozwinęła, zyskując około 1000 wiernych. Pierwszym proboszczem został mianowany ks. Jerzy Kowal, który zorganizował życie parafialne, w tym grupy duszpasterskie oraz katolickie organizacje. Proboszcz Kowal zbudował również plebanię i nadzorował prace upiększające kościół.`,
-          EN: `The parish quickly developed, gaining around 1000 faithful. The first pastor was appointed Father Jerzy Kowal, who organized parish life, including pastoral groups and Catholic organizations. Father Kowal also built the rectory and oversaw the beautification works of the church.`,
+          PL: "Jednonawowy kościół w Łukawcu Dolnym przypomina kształtem namiot.",
+          EN: "The single-nave church in Łukawiec Dolny is shaped like a tent.",
         },
         sources: [
           {
-            label: `parafialukawiecdolny.pl`,
-            url: `https://parafialukawiecdolny.pl/?page_id=35`,
+            label: "Niedziela Rzeszowska",
+            url: "https://www.niedziela.pl/artykul/159677/nd/Wies-dwoch-parafii",
           },
         ],
       },
       {
         src: lukawiecBridge2018,
         alt: {
-          PL: `Budowa mostu Łukawiec - Wólka Podleśna`,
-          EN: `Łukawiec - Wólka Podleśna Bridge`,
+          PL: "Budowa podpór mostu nad Wisłokiem w Łukawcu",
+          EN: "Bridge supports under construction on the Wisłok River in Łukawiec",
         },
         year: 2018,
         info: {
-          PL: `Dnia 7 grudnia 2017 roku w urzędzie gminy Trzebownisko zawarto umowę dotyczącą rozbudowy drogi gminnej w Łukawcu i Wólce Podleśnej, w tym konstrukcji mostu nad Wisłokiem. Projekt ten był współfinansowany przez Regionalny Program Operacyjny Województwa Podkarpackiego i miał na celu przyczynienie się do rozwoju ekonomii z niską emisją oraz podniesienie jakości mobilności lokalnych mieszkańców przez ulepszenie transportu publicznego. Łączny koszt tej inwestycji oszacowano na 25 636 235,64 zł brutto, z czego ponad 9 milionów złotych pochodziło z dofinansowania unijnego. Prace wykonała firma Skanska S.A.`,
-          EN: `On December 7, 2017, a contract was signed at the Trzebownisko municipality office regarding the expansion of the municipal road in Łukawiec and Wólka Podleśna, including the construction of a bridge over the Wisłok River. This project was co-financed by the Regional Operational Program of the Podkarpackie Voivodeship and aimed to contribute to the development of a low-emission economy and to improve the quality of mobility for local residents by enhancing public transportation. The total cost of this investment was estimated at PLN 25,636,235.64 gross, of which over PLN 9 million came from EU funding. The work was carried out by Skanska S.A.`,
+          PL: "Na obu brzegach Wisłoka widać, gdzie powstają filary mostu łączącego Łukawiec z Wólką Podleśną. Między nimi zaprojektowano przęsło o rozpiętości 63 m, a po bokach dwa krótsze, po 42 m każde.",
+          EN: "The piers of the bridge linking Łukawiec and Wólka Podleśna are taking shape on either bank of the Wisłok. The design calls for a 63-metre span between them, flanked by two 42-metre spans.",
         },
         sources: [
           {
-            label: `trzebownisko.pl`,
-            url: `https://trzebownisko.pl/?c=mdAktualnosci-cmPokazTresc-410-2330`,
+            label: "Gmina Trzebownisko · Favore.pl",
+            url: "https://przetargi.favore.pl/zamowienia/budowlane,1011/rozwoj-gospodarki-niskoemisyjnej-oraz-poprawa-mobilnosci-mieszkancow-poprzez-usprawnienie,2766618.html",
           },
         ],
       },
       {
         src: lukawiecBridge2018_2,
         alt: {
-          PL: `Budowa mostu Łukawiec - Wólka Podleśna`,
-          EN: `Łukawiec - Wólka Podleśna Bridge`,
+          PL: "Fundamenty mostu na obu brzegach Wisłoka w Łukawcu widziane z góry",
+          EN: "Aerial view of bridge foundations on both banks of the Wisłok in Łukawiec",
         },
         year: 2018,
         info: {
-          PL: `Inwestycja przewidziała nie tylko budowę mostu, ale również infrastrukturę wspierającą zrównoważony transport, taką jak ścieżki rowerowe, chodniki oraz zatoki autobusowe. Całość projektu obejmowała stworzenie 3-kilometrowej ścieżki rowerowej i chodnika wzdłuż łącznika między Łukawcem, Jasionką a Medynią Głogowską, co ma znacząco poprawić dostępność i bezpieczeństwo komunikacyjne w regionie.`,
-          EN: `The investment included not only the construction of the bridge but also infrastructure supporting sustainable transport, such as bicycle paths, sidewalks, and bus bays. The entire project involved the creation of a 3-kilometer bicycle path and sidewalk along the connector between Łukawiec, Jasionka, and Medynia Głogowska, which is expected to significantly improve accessibility and traffic safety in the region.`,
+          PL: "Dzięki nowemu mostowi między Łukawcem a Wólką Podleśną w grudniu 2019 roku ruszyła linia autobusowa nr 200. Jej trasa prowadziła przez prawie wszystkie sołectwa gminy.",
+          EN: "The new bridge between Łukawiec and Wólka Podleśna made it possible to launch bus route 200 in December 2019. It ran through almost every village in the municipality.",
         },
         sources: [
           {
-            label: `trzebownisko.pl`,
-            url: `https://trzebownisko.pl/?c=mdAktualnosci-cmPokazTresc-410-2330`,
+            label: "Gmina Trzebownisko · PDF 153",
+            url: "https://trzebownisko.pl/wp-content/uploads/2026/09/Trzebownisko-Odkrywamy-Dziedzictwo-Wydanie-rozszerzone.pdf#page=153",
           },
         ],
       },
