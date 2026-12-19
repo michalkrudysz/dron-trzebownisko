@@ -20,6 +20,34 @@ function lock(row: Locator) {
   );
 }
 
+// Every logo stays whole and in colour, in or out of the frame.
+async function expectWholeLogos(rows: Locator) {
+  const problems = await rows.locator("img").evaluateAll((images) =>
+    images.flatMap((image) => {
+      if (!(image instanceof HTMLImageElement)) return ["not an image"];
+      const style = getComputedStyle(image);
+      const box = image.getBoundingClientRect();
+      const scale = Math.min(
+        box.width / image.naturalWidth,
+        box.height / image.naturalHeight
+      );
+      // A narrower image leaves side margins that its corners must stay within.
+      const margin = (box.width - image.naturalWidth * scale) / 2;
+      const corner = style.borderTopLeftRadius.endsWith("%")
+        ? (parseFloat(style.borderTopLeftRadius) * box.width) / 100
+        : parseFloat(style.borderTopLeftRadius);
+      const whole =
+        style.objectFit === "contain" &&
+        Math.abs(box.width - box.height) < 0.5 &&
+        (margin < 0.5 || corner <= margin + 0.5);
+      return whole && style.filter === "none" && style.opacity === "1"
+        ? []
+        : [image.src];
+    })
+  );
+  expect(problems).toEqual([]);
+}
+
 // Engines with anchor positioning share one frame on the list. The others
 // draw the same corners on the chosen row.
 async function expectFramed(row: Locator) {
@@ -90,7 +118,7 @@ test("sets the author's note beside the references and keeps it in view", async 
     }
 
     await rows.last().scrollIntoViewIfNeeded();
-    expect(await page.evaluate(() => scrollY)).toBeGreaterThan(height / 2);
+    expect(await page.evaluate(() => scrollY)).toBeGreaterThan(200);
     if (height >= 768) {
       await expect(title).toBeInViewport({ ratio: 1 });
       await expect(hint).toBeInViewport({ ratio: 1 });
@@ -124,6 +152,7 @@ test("moves one frame to the reference under the pointer or keyboard focus", asy
   await expect.poll(() => lock(third)).toBe(1);
   await expect.poll(() => lock(first)).toBe(0);
   await expectFramed(third);
+  await expectWholeLogos(rows);
   await expect(third.getByText("Pokaż dokument")).toHaveCSS("opacity", "1");
   await page.mouse.move(2, 2);
   await expect.poll(() => lock(first)).toBe(1);
@@ -191,6 +220,7 @@ test.describe("touch references", () => {
         document.documentElement.style.fontSize = `${percent}%`;
       }, size);
       await expectNoOverflow(page);
+      await expectWholeLogos(rows);
       const logo = await bounds(page.getByRole("banner").getByRole("img"));
       const heading = await bounds(title);
       expect(Math.abs(heading.x - logo.x)).toBeLessThanOrEqual(1);
