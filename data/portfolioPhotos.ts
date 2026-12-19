@@ -537,24 +537,73 @@ export const portfolioPhotos: readonly Photo[] = [
   },
   {
     src: castle2017,
-    alt: { PL: "Wyspa Yeronissos Cypr", EN: "Yeronissos Island Cyprus" },
+    alt: {
+      PL: "Zamek Lubomirskich z wieżą zegarową na tle zimowego Rzeszowa",
+      EN: "Lubomirski Castle and its clock tower against the Rzeszów skyline in winter",
+    },
     year: 2019,
-    info: { PL: "Andrzej był tutaj", EN: "Andrzej was here" },
-    sources: cyprusSources,
+    info: {
+      PL: "Dolna część zamkowej wieży pochodzi z XVII wieku. Górną część z tarczami zegara dobudowano na początku XX wieku.",
+      EN: "The lower section of the castle tower dates back to the 17th century. The upper section, with its clock faces, was added in the early 20th century.",
+    },
+    sources: [
+      {
+        label: "Narodowy Instytut Dziedzictwa",
+        url: "https://zabytek.pl/pl/obiekty/rzeszow-zespol-zamkowy",
+      },
+      {
+        label: "Urząd Miasta Rzeszowa",
+        url: "https://erzeszow.pl/1073-zabytki-rzeszowa/20788-zespoly-rezydencjonalne/20789-zamek-lubomirskich.html",
+      },
+    ],
   },
   {
     src: castle20172,
-    alt: { PL: "Wyspa Yeronissos Cypr", EN: "Yeronissos Island Cyprus" },
+    alt: {
+      PL: "Zamek Lubomirskich w Rzeszowie z ośnieżonym Bastionem św. Hieronima",
+      EN: "Lubomirski Castle in Rzeszów with the snow-covered St Jerome Bastion",
+    },
     year: 2019,
-    info: { PL: "Andrzej był tutaj", EN: "Andrzej was here" },
-    sources: cyprusSources,
+    info: {
+      PL: "Po prawej widać Bastion św. Hieronima. Od wschodu mur łączący dwa bastiony tworzył z ich bocznymi ścianami kąty rozwarte. Ułatwiało to obrońcom ostrzał terenu przed zamkiem.",
+      EN: "St Jerome Bastion is on the right. The castle’s eastern curtain wall met the flanks of the two bastions at obtuse angles, making it easier for defenders to fire across the ground beyond the walls.",
+    },
+    sources: [
+      {
+        label: "Urząd Miasta Rzeszowa",
+        url: "https://erzeszow.pl/1073-zabytki-rzeszowa/20748-zamek-lubomirskich.html",
+      },
+      {
+        label: "Narodowy Instytut Dziedzictwa",
+        url: "https://zabytek.pl/pl/obiekty/rzeszow-zespol-zamkowy",
+      },
+      {
+        label: "Generalny Konserwator Zabytków · PDF 26",
+        url: "https://konserwator.nid.pl/media/procedure_standard/wytyczne-gkz-dotyczce-fortyfikacji-od-po-xvi-do-2-po-xviii-tekst-wytycznych.pdf#page=26",
+      },
+    ],
   },
   {
     src: castle20173,
-    alt: { PL: "Wyspa Yeronissos Cypr", EN: "Yeronissos Island Cyprus" },
+    alt: {
+      PL: "Zimowy widok na Zamek Lubomirskich w Rzeszowie od strony ul. Dąbrowskiego",
+      EN: "Winter view of Lubomirski Castle in Rzeszów from Dąbrowskiego Street",
+    },
     year: 2019,
-    info: { PL: "Andrzej był tutaj", EN: "Andrzej was here" },
-    sources: cyprusSources,
+    info: {
+      PL: "Podczas remontu zamku w latach 1983–1993 na drugim piętrze odkryto i odtworzono dawną kaplicę. Dziś służy ona jako sala rozpraw.",
+      EN: "During renovations between 1983 and 1993, the castle’s former chapel was rediscovered and restored on the second floor. It now serves as a courtroom.",
+    },
+    sources: [
+      {
+        label: "Narodowy Instytut Dziedzictwa",
+        url: "https://zabytek.pl/pl/obiekty/rzeszow-zespol-zamkowy",
+      },
+      {
+        label: "Polskie Radio Rzeszów",
+        url: "https://radio.rzeszow.pl/294630/ferie-w-rzeszowie-z-historia-w-tle-zwiedzanie-zamku-lubomirskich-przyciaga-tlumy/",
+      },
+    ],
   },
   {
     src: colorfulBridge2017,
