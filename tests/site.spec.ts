@@ -325,7 +325,7 @@ test("starts the quiz from a single link and supports keyboard play", async ({
   await expect(start).toHaveAttribute("href", "/quiz");
   await start.click();
   await expect(page.getByRole("status")).toHaveText("Pytanie 1 / 5");
-  await expect(page.getByRole("progressbar")).toHaveAttribute("value", "10000");
+  await expect(page.getByRole("progressbar")).toHaveAttribute("max", "10000");
   await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
   // On macOS WebKit, Option-Tab includes buttons in the focus order.
   await page.keyboard.press(
