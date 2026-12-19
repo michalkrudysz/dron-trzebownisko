@@ -9,6 +9,10 @@ type QuestionTimerProps = {
 };
 
 const duration = 10000;
+function nextTick(ms: number) {
+  const part = ms % 1000;
+  return part === 0 ? Math.min(ms, 1000) : part;
+}
 
 export default function QuestionTimer({
   stopped,
@@ -21,17 +25,20 @@ export default function QuestionTimer({
   useEffect(() => {
     if (stopped) return;
     const end = Date.now() + timeLeft.current;
-    const interval = window.setInterval(() => {
-      setRemaining(Math.max(0, end - Date.now()));
-    }, 1000);
-    const deadline = window.setTimeout(() => {
-      setRemaining(0);
-      onTimeout();
-    }, timeLeft.current);
+    // Keep ticks aligned with whole seconds even across short menu pauses.
+    let timer = window.setTimeout(tick, nextTick(timeLeft.current));
+    function tick() {
+      const left = Math.max(0, end - Date.now());
+      setRemaining(left);
+      if (!left) {
+        onTimeout();
+        return;
+      }
+      timer = window.setTimeout(tick, nextTick(left));
+    }
     return () => {
       timeLeft.current = Math.max(0, end - Date.now());
-      clearInterval(interval);
-      clearTimeout(deadline);
+      clearTimeout(timer);
     };
   }, [onTimeout, stopped]);
 

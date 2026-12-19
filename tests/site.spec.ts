@@ -264,7 +264,10 @@ test("keeps the quiz clock, order and score across both languages", async ({
   await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
 });
 
-test("offers an untimed quiz before the first question", async ({ page }) => {
+test("offers an untimed quiz before the first question", async ({
+  page,
+  browserName,
+}) => {
   await page.clock.install();
   await page.goto("/discover");
   await page.getByRole("link", { name: "Graj bez limitu czasu" }).click();
@@ -272,7 +275,13 @@ test("offers an untimed quiz before the first question", async ({ page }) => {
   await expect(page.getByRole("progressbar")).toHaveCount(0);
   await page.clock.fastForward(60000);
   await expect(page.getByRole("status")).toHaveText("Pytanie 1 / 5");
-  await page.keyboard.press("Tab");
+  await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
+  // On macOS WebKit, Option-Tab includes buttons in the focus order.
+  await page.keyboard.press(
+    browserName === "webkit" && process.platform === "darwin"
+      ? "Alt+Tab"
+      : "Tab"
+  );
   await expect(
     page.getByRole("main").getByRole("button").first()
   ).toBeFocused();

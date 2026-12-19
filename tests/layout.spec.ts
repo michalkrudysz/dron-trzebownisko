@@ -691,3 +691,45 @@ test("separates the quiz timer from the question at double text size", async ({
   await expect(page.getByRole("definition")).toHaveCount(3);
   await expectNoOverflow(page);
 });
+
+test("counts only visible time across repeated menu interruptions", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.clock.install();
+  await page.goto("/quiz");
+  const timer = page.getByRole("progressbar");
+  await expect(timer).toBeVisible();
+  await page.clock.pauseAt(
+    new Date(await page.evaluate(() => Date.now() + 200))
+  );
+  const menu = page.getByRole("button", { name: "Menu główne" });
+  async function interrupt() {
+    await menu.press("Enter");
+    await expect(page.locator("main")).toBeHidden();
+    await page.clock.runFor(4500);
+    await page.keyboard.press("Escape");
+    await expect(timer).toBeVisible();
+  }
+  for (let i = 0; i < 5; i++) {
+    await page.clock.runFor(900);
+    await interrupt();
+  }
+  await expect(timer).toHaveAttribute("aria-valuetext", "6 s");
+  const wrong = page.getByRole("button", { name: "Stadion sportowy" });
+  await wrong.press("Enter");
+  await page.clock.runFor(700);
+  await interrupt();
+  await page.clock.runFor(300);
+  await expect(wrong).toHaveAttribute("data-incorrect", "true");
+  const status = page.getByRole("status");
+  await expect(status).toContainText("Centrum Wystawienniczo-Kongresowe");
+  await page.clock.runFor(1750);
+  await interrupt();
+  await page.clock.runFor(249);
+  await expect(wrong).toBeVisible();
+  await page.clock.runFor(1);
+  await expect(status).toHaveText("Pytanie 2 / 5");
+  await expect(timer).toHaveAttribute("value", "10000");
+});

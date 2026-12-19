@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { usePageStatus } from "../utils/usePageStatus";
 import type { QuizQuestion } from "../../data/questions";
 import QUIZ_CONTENT from "../../data/quizContent";
@@ -9,6 +9,9 @@ import { useQuizHeading } from "../utils/useQuizHeading";
 import Answers from "./Answers";
 import QuestionTimer from "./QuestionTimer";
 import classes from "./Question.module.scss";
+
+const feedbackDelay = 1000;
+const feedbackDuration = 2000;
 
 type QuestionProps = {
   question: QuizQuestion;
@@ -31,6 +34,7 @@ export default function Question({
   const paused = usePageStatus() !== "ready";
   const [selection, setSelection] = useState<Selection | null>(null);
   const [revealed, setRevealed] = useState(false);
+  const feedbackLeft = useRef(feedbackDelay + feedbackDuration);
 
   const skip = useCallback(() => {
     setSelection((current) => current ?? { result: "skipped", index: null });
@@ -45,9 +49,18 @@ export default function Question({
 
   useEffect(() => {
     if (!selection || paused) return;
-    const reveal = window.setTimeout(() => setRevealed(true), 1000);
-    const advance = window.setTimeout(() => onComplete(selection.result), 3000);
+    const remaining = feedbackLeft.current;
+    const end = Date.now() + remaining;
+    const reveal = window.setTimeout(
+      () => setRevealed(true),
+      Math.max(0, remaining - feedbackDuration)
+    );
+    const advance = window.setTimeout(
+      () => onComplete(selection.result),
+      remaining
+    );
     return () => {
+      feedbackLeft.current = Math.max(0, end - Date.now());
       clearTimeout(reveal);
       clearTimeout(advance);
     };
@@ -63,7 +76,18 @@ export default function Question({
   return (
     <section className={classes.quiz}>
       <div className={classes.top}>
-        <span role="status">{status()}</span>
+        <span role="status">
+          {status()}
+          {revealed && selection?.result !== "correct" && (
+            <span className={classes.answerForReader}>
+              {" "}
+              {language === "PL"
+                ? "Poprawna odpowiedź to"
+                : "The correct answer is"}{" "}
+              {question.answers[0][language]}.
+            </span>
+          )}
+        </span>
         {timed ? (
           <QuestionTimer
             stopped={selection !== null || paused}
