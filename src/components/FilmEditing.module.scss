@@ -1,3 +1,5 @@
+@use "../media";
+
 .editing,
 .clips {
   display: grid;
@@ -55,5 +57,11 @@
 @container (width >= 58rem) {
   .editing {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  }
+}
+
+@include media.phone {
+  .timeline {
+    border-color: var(--border);
   }
 }

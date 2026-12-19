@@ -1,3 +1,5 @@
+@use "../media";
+
 .home {
   display: grid;
   align-items: center;
@@ -158,5 +160,12 @@
   }
   75% {
     transform: rotate(4deg);
+  }
+}
+
+@include media.phone {
+  .footer::before {
+    height: clamp(4.5rem, 11svh, 6.5rem);
+    opacity: 0.45;
   }
 }

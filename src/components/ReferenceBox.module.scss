@@ -1,3 +1,5 @@
+@use "../media";
+
 .card {
   display: grid;
   grid-template-columns: clamp(3rem, 4vw, 3.75rem) minmax(0, 1fr);
@@ -113,5 +115,20 @@
     max-height: var(--available);
     margin-inline: auto;
     border-radius: 0.375rem;
+  }
+}
+
+@include media.phone {
+  .card {
+    border-color: var(--border);
+    background: linear-gradient(115deg, #101d2e, var(--panel) 46%);
+
+    &:is(:hover, :focus-visible) {
+      box-shadow: none;
+    }
+  }
+
+  .avatar img {
+    box-shadow: 0 0 0.625rem #1768ce4d;
   }
 }

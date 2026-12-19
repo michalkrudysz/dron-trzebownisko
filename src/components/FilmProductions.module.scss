@@ -1,3 +1,5 @@
+@use "../media";
+
 .production {
   display: grid;
   align-items: center;
@@ -37,5 +39,12 @@
       grid-column: 1;
       grid-row: 1;
     }
+  }
+}
+
+@include media.phone {
+  .production h3 {
+    background: #10233b;
+    color: #b7d9ff;
   }
 }

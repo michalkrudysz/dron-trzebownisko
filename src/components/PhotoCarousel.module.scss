@@ -1,3 +1,5 @@
+@use "../media";
+
 .carousel {
   position: relative;
   min-width: 0;
@@ -50,5 +52,11 @@
     width: min(100%, max(15rem, calc((100svh - 12rem) * 16 / 9)));
     margin-inline: auto;
     padding-top: 1rem;
+  }
+}
+
+@include media.phone {
+  .carousel::before {
+    border: 1px solid var(--border);
   }
 }

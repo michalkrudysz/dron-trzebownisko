@@ -1,3 +1,5 @@
+@use "../media";
+
 .link {
   display: inline-flex;
   align-items: center;
@@ -15,7 +17,9 @@
   text-wrap: balance;
   text-decoration: none;
   box-shadow: 0 0 2.5rem -0.75rem #1e6fd959;
-  transition: background-color 180ms ease, color 180ms ease;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
 
   &:is(:hover, :focus-visible) {
     background-color: var(--blue);
@@ -30,5 +34,11 @@
 
   &:is(:hover, :focus-visible) {
     background-color: #145ab5;
+  }
+}
+
+@include media.phone {
+  .link {
+    box-shadow: none;
   }
 }
