@@ -8,12 +8,12 @@ import PORTFOLIO_CONTENT from "../../data/portfolioContent";
 import { useLanguage } from "../store/language/languageContext";
 import { useEffect, useState } from "react";
 import Loading from "./Loading";
-import VideoModal from "../components/VideoModal";
 
 export default function Portfolio() {
   const { language } = useLanguage();
   const [isLoading, setIsLoading] = useState(true);
-  const content = PORTFOLIO_CONTENT[0][language]?.content;
+  const [intro, gallery, editing, productions] = PORTFOLIO_CONTENT;
+  const content = intro[language].content;
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -28,7 +28,6 @@ export default function Portfolio() {
   }
   return (
     <>
-      <VideoModal />
       <div className={classes["top"]}>
         <div className={classes["portfolio"]}>
           <div className={classes["left"]}>
@@ -59,13 +58,13 @@ export default function Portfolio() {
             </div>
           </div>
           <div className={classes["right"]}>
-            <Category materials={PORTFOLIO_CONTENT[1]} />
+            <Category materials={gallery} />
           </div>
         </div>
       </div>
-      <FilmEditing content={PORTFOLIO_CONTENT[2]} />
-      <FilmProductions content={PORTFOLIO_CONTENT[3]} />
-      <Photos photos={PORTFOLIO_CONTENT[1]} />
+      <FilmEditing content={editing} />
+      <FilmProductions content={productions} />
+      <Photos photos={gallery} />
     </>
   );
 }

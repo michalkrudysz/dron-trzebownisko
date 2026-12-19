@@ -1,22 +1,24 @@
+import type { EditingSection } from "../../data/portfolioContent";
+import type { ModalHandle } from "./useModal";
 import classes from "./FilmEditing.module.scss";
 import screenshotFromThePremiereProProject from "../assets/portfolio/screenshot-from-the-premiere-pro-project.png";
 import { useLanguage } from "../store/language/languageContext";
 import { useRef, useState } from "react";
 import VideoModal from "./VideoModal";
 
-export default function FilmEditing({ content }) {
+interface FilmEditingProps {
+  content: EditingSection;
+}
+
+export default function FilmEditing({ content }: FilmEditingProps) {
   const { language } = useLanguage();
-  const [currentVideo, setCurrentVideo] = useState(null);
-  const videoModal = useRef();
+  const [currentVideo, setCurrentVideo] = useState<string>();
+  const videoModal = useRef<ModalHandle>(null);
+  const substance = content[language];
 
-  let substance = content.PL;
-  if (language === "EN") {
-    substance = content.EN;
-  }
-
-  const openVideo = (videoSrc) => {
+  const openVideo = (videoSrc: string | undefined) => {
     setCurrentVideo(videoSrc);
-    videoModal.current.openModal();
+    videoModal.current?.openModal();
   };
 
   return (

@@ -1,14 +1,16 @@
+import type { ProductionsSection } from "../../data/portfolioContent";
 import classes from "./FilmProductions.module.scss";
 import Film from "./Film";
 import { useLanguage } from "../store/language/languageContext";
 
-export default function FilmProductions({ content }) {
+interface FilmProductionsProps {
+  content: ProductionsSection;
+}
+
+export default function FilmProductions({ content }: FilmProductionsProps) {
   const { language } = useLanguage();
 
-  let substance = content.PL;
-  if (language === "EN") {
-    substance = content.EN;
-  }
+  const substance = content[language];
 
   return (
     <>

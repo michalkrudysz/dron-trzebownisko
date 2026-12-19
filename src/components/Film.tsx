@@ -1,19 +1,20 @@
+import type { Production } from "../../data/portfolioContent";
+import type { ModalHandle } from "./useModal";
 import classes from "./Film.module.scss";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import VideoModal from "./VideoModal";
 
-export default function Film({ material, isReversed }) {
-  const [currentVideo, setCurrentVideo] = useState(null);
-  const videoModal = useRef();
+interface FilmProps {
+  material: Production;
+  isReversed: boolean;
+}
 
-  const openVideo = (videoSrc) => {
-    setCurrentVideo(videoSrc);
-    videoModal.current.openModal();
-  };
+export default function Film({ material, isReversed }: FilmProps) {
+  const videoModal = useRef<ModalHandle>(null);
 
   return (
     <>
-      <VideoModal ref={videoModal} videoData={currentVideo} />
+      <VideoModal ref={videoModal} videoData={material.videoSrc} />
       <div
         className={`${classes["movies"]} ${isReversed ? classes.reversed : ""}`}
       >
@@ -26,7 +27,7 @@ export default function Film({ material, isReversed }) {
         </div>
         <div className={classes.right}>
           <div
-            onClick={() => openVideo(material.videoSrc)}
+            onClick={() => videoModal.current?.openModal()}
             className={classes["video-box"]}
           >
             <img src={material.src} alt={material.alt}></img>
