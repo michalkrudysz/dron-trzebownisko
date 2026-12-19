@@ -1,3 +1,4 @@
+import type { MouseEvent } from "react";
 import leftArrow from "../assets/left-arrow.png";
 import rightArrow from "../assets/right-arrow.png";
 import { useLanguage } from "../store/language/languageContext";
@@ -19,12 +20,19 @@ export default function PhotoControls({
   const { language } = useLanguage();
   if (count < 2) return null;
 
+  function move(step: -1 | 1) {
+    return (event: MouseEvent<HTMLButtonElement>) => {
+      event.currentTarget.focus({ preventScroll: true });
+      onMove(step);
+    };
+  }
+
   return (
     <div className={classes.controls} data-placement={placement}>
       <button
         type="button"
         aria-label={language === "PL" ? "Poprzednie zdjęcie" : "Previous photo"}
-        onClick={() => onMove(-1)}
+        onClick={move(-1)}
       >
         <img src={leftArrow} alt="" draggable={false} />
       </button>
@@ -34,7 +42,7 @@ export default function PhotoControls({
       <button
         type="button"
         aria-label={language === "PL" ? "Następne zdjęcie" : "Next photo"}
-        onClick={() => onMove(1)}
+        onClick={move(1)}
       >
         <img src={rightArrow} alt="" draggable={false} />
       </button>
