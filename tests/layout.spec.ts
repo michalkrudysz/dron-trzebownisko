@@ -71,6 +71,11 @@ test("centres the footer below all cards and keeps the welcome text readable", a
       expect(footer.y + footer.height).toBeLessThanOrEqual(height + 1);
     const cards = page.locator("section img");
     await expect(cards).toHaveCount(3);
+    if (width >= 1100) {
+      const first = await bounds(cards.first().locator("../.."));
+      const second = await bounds(cards.nth(1).locator("../.."));
+      expect(second.x - first.x).toBeGreaterThan(120);
+    }
     let lastBottom = 0;
     for (const logo of await cards.all()) {
       const card = await bounds(logo.locator("../.."));

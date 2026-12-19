@@ -9,9 +9,9 @@
 
 .section {
   display: grid;
-  gap: clamp(2.5rem, 6vw, 5rem);
+  gap: clamp(2rem, 4vw, 4rem);
   align-items: center;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
 }
 
 .h1 {
@@ -52,7 +52,8 @@
   gap: clamp(0.75rem, 1.75svh, 1.25rem);
 
   > div {
-    width: 92%;
+    width: min(100%, clamp(24rem, 68%, 28rem));
+    min-height: 10rem;
     min-width: 0;
   }
 }
@@ -96,16 +97,28 @@
   .h1 {
     font-size: clamp(1.75rem, 8.6vw, 3rem);
   }
+}
 
+@container (width <= 38rem) {
   .right-container > div {
     width: 100%;
   }
 }
 
 @media (width <= 30rem) {
+  .right-container > div {
+    min-height: 11.375rem;
+  }
+
   .button-container a {
     flex-grow: 1;
     min-width: 0;
+  }
+}
+
+@media (width <= 22rem) {
+  .right-container > div {
+    min-height: 12.75rem;
   }
 }
 
