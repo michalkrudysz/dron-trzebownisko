@@ -208,187 +208,225 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
     materials: [
       {
         src: lakaChurch2017,
-        alt: { PL: "Parafia św. Onufrego", EN: "Parish of St. Onuphrius" },
+        alt: {
+          PL: "Kościół św. Onufrego w Łące od północnego zachodu",
+          EN: "St Onuphrius Church in Łąka seen from the northwest",
+        },
         year: 2017,
         info: {
-          PL: `Kościół św. Onufrego w Łące to parafia rzymskokatolicka zlokalizowana w diecezji rzeszowskiej, w dekanacie Rzeszów Północ. Erygowana w 1409 roku z fundacji Jana Feliksa Rzeszowskiego, parafia ta początkowo obejmowała większe terytorium, w tym miejscowości takie jak Sokołów Małopolski i Stobierna. Obecnie terytorium parafii obejmuje jedynie Łąkę.`,
-          EN: `The Church of St. Onuphrius in Łąka is a Roman Catholic parish located in the Diocese of Rzeszów, in the Rzeszów North deanery. Established in 1409 by the foundation of Jan Feliks Rzeszowski, this parish originally covered a larger territory, including towns such as Sokołów Małopolski and Stobierna. Currently, the parish territory encompasses only Łąka.`,
+          PL: "W 1742 roku książę Paweł Sanguszko wznowił po latach budowę kościoła w Łące. Budowniczowie rozebrali zniszczone mury i na dawnych fundamentach wznieśli dzisiejszą świątynię.",
+          EN: "In 1742, Prince Paweł Sanguszko resumed work on the church in Łąka after a long pause. The builders took down the weathered walls and built the present church on the original foundations.",
         },
         sources: [
           {
-            label: `wikiwand.com`,
-            url: `https://www.wikiwand.com/pl/Parafia_%C5%9Bw._Onufrego_w_%C5%81%C4%85ce`,
+            label: "Parafia św. Onufrego w Łące",
+            url: "https://parafialaka.pl/historia_parafii",
+          },
+          {
+            label: "Narodowy Instytut Dziedzictwa",
+            url: "https://zabytek.pl/pl/obiekty/laka-zespol-kosciola-parafialnego-pw-sw-onufrego",
           },
         ],
       },
       {
         src: lakaChurch2017_2,
-        alt: { PL: "Parafia św. Onufrego", EN: "Parish of St. Onuphrius" },
+        alt: {
+          PL: "Kościół św. Onufrego w Łące i dzwonnica przy bramie",
+          EN: "St Onuphrius Church in Łąka and the bell tower by the gate",
+        },
         year: 2017,
         info: {
-          PL: `Parafia w Łące została założona w 1409 roku, kiedy zbudowano pierwszy drewniany kościół, który przetrwał niemal 300 lat. Następnie zastąpiono go mniejszą kaplicą, która była stopniowo rozbudowywana. Obecny kościół, zbudowany w pierwszej połowie XVIII wieku, ma barokowe cechy. Budynek posiada wydzielone prezbiterium i prosty dach dwuspadowy. Zewnętrzne elewacje są skromnie zdobione, ale wnętrze jest bogato wyposażone i dekorowane, z zielono-złotym ołtarzem głównym i bocznymi ołtarzami, które współgrają kolorystycznie z amboną i chrzcielnicą.`,
-          EN: `The parish in Łąka was established in 1409, when the first wooden church was built, which survived almost 300 years. It was then replaced by a smaller chapel, which was gradually expanded. The current church, built in the first half of the 18th century, has Baroque features. The building has a separate chancel and a simple gable roof. The external facades are modestly decorated, but the interior is richly equipped and decorated, with a green-gold main altar and side altars that match in color with the pulpit and baptismal font.`,
+          PL: "Na trzeciej, najwyższej kondygnacji dzwonnicy są cztery łukowe otwory, po jednym na każdą stronę świata. Z tej perspektywy widać dwa z nich.",
+          EN: "The bell tower’s third and highest level has four arched openings, one facing each cardinal direction. Two are visible from this angle.",
         },
         sources: [
           {
-            label: `rowerowaprzygoda.podkarpackie.eu`,
-            url: `https://rowerowaprzygoda.podkarpackie.eu/krainy/rzeszow-miasto-i-region/atrakcje/kosciol-rzymskokatolicki-pw-sw-onufrego-pustelnika-w-lace`,
+            label: "Narodowy Instytut Dziedzictwa",
+            url: "https://zabytek.pl/pl/obiekty/laka-zespol-kosciola-parafialnego-pw-sw-onufrego",
           },
         ],
       },
       {
         src: lakaChurch2017_3,
-        alt: { PL: "Parafia św. Onufrego", EN: "Parish of St. Onuphrius" },
+        alt: {
+          PL: "Kościół św. Onufrego i dzwonnica w Łące od wschodu",
+          EN: "St Onuphrius Church and bell tower in Łąka seen from the east",
+        },
         year: 2017,
         info: {
-          PL: `W kościele znajduje się pięć bocznych ołtarzy oraz główny ołtarz, gdzie centralne miejsce zajmuje obraz olejny św. Onufrego, patrona parafii, fundacji rodziny Sanguszko. Święty Onufry, przedstawiany jako pustelnik i syn perskiego księcia, jest postacią o dużym znaczeniu dla lokalnej społeczności, która szczególnie celebruje jego kult podczas uroczystości odpustowych 12 czerwca każdego roku.`,
-          EN: `In the church, there are five side altars and a main altar, where the central place is occupied by the oil painting of St. Onuphrius, the patron saint of the parish, founded by the Sanguszko family. Saint Onuphrius, depicted as a hermit and the son of a Persian prince, is a figure of great significance to the local community, which especially celebrates his cult during the feast day celebrations on June 12th each year.`,
+          PL: "Na prawo od dzwonnicy, na drugim końcu muru, stoi niewielki budynek na planie kwadratu. Zaznaczono go już na mapie katastralnej Łąki z 1849 roku.",
+          EN: "A small square building stands at the far end of the wall to the right of the bell tower. It already appears on the 1849 cadastral map of Łąka.",
         },
         sources: [
           {
-            label: `parafialaka.pl`,
-            url: `https://parafialaka.pl/historia`,
+            label: "Narodowy Instytut Dziedzictwa",
+            url: "https://zabytek.pl/pl/obiekty/laka-zespol-kosciola-parafialnego-pw-sw-onufrego",
           },
         ],
       },
       {
         src: church2019,
-        alt: { PL: "Parafia św. Onufrego", EN: "Parish of St. Onuphrius" },
+        alt: {
+          PL: "Kościół św. Onufrego i dzwonnica w Łące od południowego zachodu",
+          EN: "St Onuphrius Church and its bell tower in Łąka from the southwest",
+        },
         year: 2019,
         info: {
-          PL: `Parafia odgrywa aktywną rolę w życiu społeczności, oferując programy dla różnych grup, takich jak Katolickie Stowarzyszenie Młodzieży czy Róże Różańcowe, a także prowadzi Dom Opieki Społecznej, zainicjowany przez Siostry Opatrzności Bożej, który ma długą historię pomocy potrzebującym.`,
-          EN: `The parish plays an active role in the community life, offering programs for various groups such as the Catholic Youth Association or the Rosary Societies, and also runs a Social Care Home, initiated by the Sisters of Divine Providence, which has a long history of helping those in need.`,
+          PL: "W październiku 1941 roku dzwony w Łące zabrzmiały po raz ostatni na odpuście Matki Bożej Różańcowej. Na rozkaz niemieckich władz wywieziono je do Rzeszowa, a parafia dostała pokwitowanie na 519 kg metalu.",
+          EN: "In October 1941, the bells of Łąka rang for the last time on the feast of Our Lady of the Rosary. They were taken to Rzeszów on orders from the German authorities, and the parish was given a receipt for 519 kg of metal.",
         },
         sources: [
           {
-            label: `parafialaka.pl`,
-            url: `https://parafialaka.pl/historia`,
+            label: "Resovia Sacra 4 · PDF 21–22",
+            url: "https://bazhum.muzhp.pl/media/texts/resovia-sacra-studia-teologiczno-filozoficzne-diecezji-rzeszowskiej/1997-tom-4/resovia_sacra_studia_teologiczno_filozoficzne_diecezji_rzeszowskiej-r1997-t4-s243-276.pdf#page=21",
           },
         ],
       },
       {
         src: church2019_2,
-        alt: { PL: "Parafia św. Onufrego", EN: "Parish of St. Onuphrius" },
+        alt: {
+          PL: "Kościół św. Onufrego w Łące na tle pól, widok od południowego wschodu",
+          EN: "St Onuphrius Church in Łąka seen from the southeast, with fields beyond",
+        },
         year: 2019,
         info: {
-          PL: `Obecny kościół został ukończony w 1742 roku przez księcia Pawła Karola Sanguszko, a jego konsekracja odbyła się w 1748 roku za sprawą biskupa Wacława Hieronima Sierakowskiego.`,
-          EN: `The current church was completed in 1742 by Prince Paweł Karol Sanguszko, and its consecration took place in 1748 through the efforts of Bishop Wacław Hieronim Sierakowski.`,
+          PL: "Niższy, srebrzysty dach kościoła w Łące kryje prezbiterium. Pod jego posadzką znajduje się krypta ze sklepieniem kolebkowym.",
+          EN: "The lower, silvery roof of the church in Łąka covers the chancel. A barrel-vaulted crypt lies beneath the chancel floor.",
         },
         sources: [
           {
-            label: `wikiwand.com`,
-            url: `https://www.wikiwand.com/pl/Parafia_%C5%9Bw._Onufrego_w_%C5%81%C4%85ce`,
+            label: "Narodowy Instytut Dziedzictwa",
+            url: "https://zabytek.pl/pl/obiekty/laka-zespol-kosciola-parafialnego-pw-sw-onufrego",
           },
         ],
       },
       {
         src: nursingHome2017,
         alt: {
-          PL: "Dom Pomocy Społecznej dla Dzieci",
-          EN: "Care Home for Children",
+          PL: "Pałac w Łące i alejka do fontanny widziane z góry",
+          EN: "The palace in Łąka and the path to the fountain seen from above",
         },
         year: 2017,
         info: {
-          PL: `Dom Pomocy Społecznej dla Dzieci w Łące jest zarządzany przez Zgromadzenie Sióstr Opatrzności Bożej. Obiekt ten, zlokalizowany w historycznym pałacu hrabiego Alfreda Potockiego, przyciąga uwagę swoim zabytkowym charakterem. W obrębie posesji znajduje się także figura św. Jana Nepomucena z XVIII wieku. Placówka działa od 1954 roku i zapewnia opiekę 85 dziewczynkom z niepełnosprawnościami intelektualnymi. W pałacu zainstalowano windę, co ułatwia poruszanie się osobom o ograniczonej sprawności ruchowej.`,
-          EN: `The Residential Home for Children in Łąka is managed by the Congregation of the Sisters of Divine Providence. This facility, located in the historic palace of Count Alfred Potocki, draws attention with its historical character. There is also a statue of St. John of Nepomuk from the 18th century on the premises. The institution has been operating since 1954 and provides care for 85 girls with intellectual disabilities. An elevator has been installed in the palace, which facilitates the movement of people with limited mobility.`,
+          PL: "Sanguszkowie założyli przy pałacu w Łące ogród włoski. Później Aleksander Morski i jego syn Ignacy przekształcili go w park w stylu angielskim, którego układ widać na mapie z 1849 roku.",
+          EN: "The Sanguszko family laid out an Italian garden at the palace in Łąka. Aleksander Morski and his son Ignacy later turned it into an English landscape park whose layout appears on a map from 1849.",
         },
         sources: [
           {
-            label: `pcpr.powiat.rzeszowski.pl`,
-            url: `https://pcpr.powiat.rzeszowski.pl/dps-w-lace/`,
+            label: "Gmina Trzebownisko · PDF 40",
+            url: "https://trzebownisko.pl/wp-content/uploads/2024/12/Gminny-Program-Opieki-nad-Zabytkami-Gminy-Trzebownisko.pdf#page=40",
           },
         ],
       },
       {
         src: nursingHome2017_2,
         alt: {
-          PL: "Dom Pomocy Społecznej dla Dzieci",
-          EN: "Care Home for Children",
+          PL: "Wejście do pałacu w Łące i kolisty plac z fontanną",
+          EN: "The entrance to Łąka Palace and the circular courtyard with a fountain",
         },
         year: 2017,
         info: {
-          PL: `W domu realizowane są zadania opiekuńcze, wychowawcze, dydaktyczne, kompensacyjne i terapeutyczne. Pracownicy domu, w tym siostry zakonne i osoby świeckie, tworzą atmosferę akceptacji i miłości. W 1984 roku w placówce utworzono filię Zespołu Szkół Specjalnych z Rzeszowa, w ramach której działała Szkoła Życia i klasa przysposabiająca do zawodu krawiec-tkacz.`,
-          EN: `Care, educational, compensatory, and therapeutic tasks are carried out at home. The staff of the house, including nuns and laypeople, create an atmosphere of acceptance and love. In 1984, a branch of the Special Schools Complex from Rzeszów was established in the facility, within which a School of Life operated and a class preparing for the profession of tailor-weaver.`,
+          PL: "W 1835 roku hrabia Alfred Potocki kupił majątek w Łące. Założył tu fabrykę sukna, która działała tylko przez krótki czas.",
+          EN: "In 1835, Count Alfred Potocki bought the Łąka estate. The woollen mill he set up here operated only briefly.",
         },
         sources: [
           {
-            label: `dps-laka.pl`,
-            url: `http://www.dps-laka.pl/?c=mdTresc-cmPokaz-761`,
+            label: "Gmina Trzebownisko · PDF 39",
+            url: "https://trzebownisko.pl/wp-content/uploads/2024/12/Gminny-Program-Opieki-nad-Zabytkami-Gminy-Trzebownisko.pdf#page=39",
+          },
+          {
+            label: "Powiat Rzeszowski",
+            url: "https://powiat.rzeszowski.pl/aktualnosci/laka-palac-folwark-i-slady-dawnej-rezydencji/",
           },
         ],
       },
       {
         src: oldGranary2017,
-        alt: { PL: "Stary Spichlerz", EN: "Old Granary" },
+        alt: {
+          PL: "Spichlerz dworski w Łące przed remontem, widok od północy",
+          EN: "The estate granary in Łąka before restoration, viewed from the north",
+        },
         year: 2017,
         info: {
-          PL: `Odnowiony spichlerz zyskał nowe życie jako przestrzeń służąca lokalnej społeczności oraz turystom. Fotografia, którą Państwo widzą, przedstawia jeszcze jego dawny wygląd. Teraz, dzięki odrestaurowaniu, można udać się na wirtualny spacer, by zobaczyć, jak starannie przekształcono to miejsce w nowoczesne centrum, które jednocześnie zachowało swój historyczny charakter. Obecnie budynek nosi miano Centrum Kultury i Sztuki w Łące.`,
-          EN: `The renovated granary has gained a new life as a space serving the local community and tourists. The photograph you see still depicts its former appearance. Now, thanks to restoration, you can take a virtual tour to see how carefully this place has been transformed into a modern center, while still retaining its historical character. Currently, the building is known as the Culture and Art Center in Łąka.`,
+          PL: "Spichlerz w Łące wznieśli Morscy. Z inwentarza folwarku z 1818 roku wiemy, że dach pokrywał wówczas drewniany gont.",
+          EN: "The Morski family built the granary in Łąka. An 1818 inventory of the estate records that the roof was then covered with wooden shingles.",
         },
         sources: [
           {
-            label: `trzebownisko.pl`,
-            url: `https://trzebownisko.pl/?c=mdAktualnosci-cmPokazTresc-413-3168`,
+            label: "Łącki spichlerz · PDF 40",
+            url: "https://trzebownisko.pl/wp-content/uploads/2024/12/Lacki-Spichlerz.pdf#page=40",
           },
         ],
       },
       {
         src: oldGranary2017_2,
-        alt: { PL: "Stary Spichlerz", EN: "Old Granary" },
+        alt: {
+          PL: "Front i ściana szczytowa spichlerza w Łące przed remontem",
+          EN: "The front and gable end of the granary in Łąka before restoration",
+        },
         year: 2017,
         info: {
-          PL: `Spichlerz został wybudowany w XVIII wieku przez książąt Sanguszków, przez wieki służył jako magazyn na plony i sprzęt rolniczy. Niestety, wielki pożar w 1878 roku znacząco go uszkodził. Po II wojnie światowej, w wyniku reformy rolnej z 1944 roku, majątek przeszedł w ręce miejscowych chłopów, a następnie, w 1953 roku, budynek spichlerza został przejęty przez Spółdzielnię Produkcyjną „Zwycięstwo”. Mimo prób konserwacji budynek ostatecznie popadł w ruinę i w 1968 roku został objęty ścisłą ochroną konserwatorską.`,
-          EN: `The granary was built in the 18th century by the Sanguszko princes, and for centuries it served as a storage for crops and agricultural equipment. Unfortunately, a great fire in 1878 significantly damaged it. After World War II, as a result of the agricultural reform of 1944, the property was transferred to the hands of local peasants, and then, in 1953, the granary building was taken over by the „Zwycięstwo” Production Cooperative. Despite conservation efforts, the building eventually fell into ruin and in 1968 it was placed under strict conservation protection.`,
+          PL: "Tuż nad daszkiem wejściowym, między dwiema parami okien, widać pas odsłoniętych cegieł. To ślad po zamurowanych drzwiach balkonowych na piętrze spichlerza.",
+          EN: "Just above the entrance canopy, a patch of exposed brickwork between two pairs of windows marks a former balcony doorway that was bricked up.",
         },
         sources: [
           {
-            label: `ckislaka.pl`,
-            url: `https://ckislaka.pl/o-nas/historia`,
+            label: "Łącki spichlerz · PDF 89",
+            url: "https://trzebownisko.pl/wp-content/uploads/2024/12/Lacki-Spichlerz.pdf#page=89",
           },
         ],
       },
       {
         src: oldGranary2017_3,
-        alt: { PL: "Stary Spichlerz", EN: "Old Granary" },
+        alt: {
+          PL: "Spichlerz w Łące przed remontem i sąsiednie boiska",
+          EN: "The granary in Łąka before renovation and the nearby sports grounds",
+        },
         year: 2017,
         info: {
-          PL: `Spichlerz od wieków służył do przechowywania plonów pochodzących z dziedzicznego majątku. Przede wszystkim przemiału zboża, ale również jarzyn i owoców. Obiekt został zbudowany z solidnych, ceglanych murów. Posiadał parter oraz strych, który przykrywał dwuspadowy dach, pokryty dachówką. Natomiast część piwnic wykorzystywano jako magazyn sprzętu gospodarczego.`,
-          EN: `The granary has been used for centuries to store crops from the ancestral estate. Mainly for the milling of cereals, but also vegetables and fruits. The building was constructed from solid brick walls. It had a ground floor and an attic, which was covered by a gable roof, tiled. The basement part was used as a storage for farm equipment.`,
+          PL: "W styczniu 2022 roku w odnowionym spichlerzu otwarto Centrum Kultury i Sztuki w Łące. Wśród jego pracowni znalazła się ciemnia do wywoływania zdjęć analogowych.",
+          EN: "The Łąka Arts and Culture Centre opened in the restored granary in January 2022. Its facilities included a darkroom for film photography.",
         },
         sources: [
           {
-            label: `trzebownisko.pl`,
-            url: `https://trzebownisko.pl/?c=mdAktualnosci-cmPokazTresc-413-2817`,
+            label: "Łącki spichlerz · PDF 9, 81",
+            url: "https://trzebownisko.pl/wp-content/uploads/2024/12/Lacki-Spichlerz.pdf#page=9",
           },
         ],
       },
       {
         src: school2017,
-        alt: { PL: "Szkoła Podstawowa", EN: "Primary School" },
+        alt: {
+          PL: "Zespół Szkół w Łące od strony głównego wejścia, z boiskami w tle",
+          EN: "Main entrance to Łąka School Complex with the sports grounds beyond",
+        },
         year: 2017,
         info: {
-          PL: `Szkoła w Łące, założona na przełomie 1881/82 roku, początkowo funkcjonowała jako placówka jednoklasowa. Z biegiem lat przekształciła się kolejno w szkołę dwuklasową, a na początku XX wieku w czteroklasową, by ostatecznie stać się siedmioklasową. Jej rozbudowa miała miejsce w latach 50. i 60. XX wieku, finansowana ze składek społecznych oraz państwowych dotacji. W 1967 roku szkoła zyskała status ośmioklasowej. Kolejny ważny etap w jej historii to kapitalny remont przeprowadzony w 1983 roku, który obejmował instalację centralnego ogrzewania, kanalizacji oraz bieżącej wody.`,
-          EN: `The school in Łąka, founded at the turn of 1881/82, initially functioned as a one-class facility. Over the years, it was transformed successively into a two-class school, and at the beginning of the 20th century into a four-class school, to ultimately become a seven-class school. Its expansion took place in the 1950s and 1960s, financed by community contributions and state subsidies. In 1967, the school gained the status of an eight-class school. Another important stage in its history was the major renovation carried out in 1983, which included the installation of central heating, sewage, and running water.`,
+          PL: "W starej szkole w Łące brakowało już sal, a drewniane stropy zaczęły pękać. W 1990 roku mieszkańcy powołali komitet budowy nowej szkoły, którą widać na zdjęciu.",
+          EN: "The old school in Łąka was running out of classroom space, and its timber ceilings had begun to crack. In 1990, villagers formed a committee to build the new school pictured here.",
         },
         sources: [
           {
-            label: `zslaka.pl`,
-            url: `https://zslaka.pl/historia-szkoly`,
+            label: "Zespół Szkół w Łące",
+            url: "https://zslaka.pl/historia-szkoly/",
           },
         ],
       },
       {
         src: school2017_2,
-        alt: { PL: "Szkoła Podstawowa", EN: "Primary School" },
+        alt: {
+          PL: "Szkoła w Łące od strony boisk z dziedzińcem między skrzydłami",
+          EN: "Łąka school and its courtyard seen from the playing fields",
+        },
         year: 2017,
         info: {
-          PL: `W latach 80. wieś Łąka intensywnie się rozbudowywała, co prowadziło do wzrostu liczby uczniów oraz braku miejsc w klasach. Pierwotny budynek szkolny zaczął być zagrożeniem z powodu pękających drewnianych stropów. W rezultacie podjęto decyzję o wzniesieniu nowej szkoły. Społeczny Komitet Budowy Szkoły został powołany w grudniu 1990 roku, a prace projektowe trwały przez dwa lata. Budowa rozpoczęła się w kwietniu 1992 roku, a zakończyła w sierpniu 1995 roku. Szkoła została oficjalnie otwarta i poświęcona w listopadzie 1995 roku.`,
-          EN: `In the 1980s, the village of Łąka was intensively expanding, leading to an increase in the number of students and a lack of space in classrooms. The original school building began to be a hazard due to cracking wooden ceilings. As a result, the decision was made to construct a new school. The Community School Building Committee was established in December 1990, and the design work lasted for two years. Construction began in April 1992 and ended in August 1995. The school was officially opened and dedicated in November 1995.`,
+          PL: "Wiejski Ośrodek Zdrowia w Łące przeniósł się do zachodniej części budynku szkoły. Później otwarto tam też punkt apteczny.",
+          EN: "The village health centre in Łąka moved into the western part of the school building. A pharmacy outlet later opened there too.",
         },
         sources: [
           {
-            label: `zslaka.pl`,
-            url: `https://zslaka.pl/historia-szkoly`,
+            label: "100 lat OSP w Łące · PDF 110",
+            url: "https://trzebownisko.pl/wp-content/uploads/2024/12/100-Lat-Ochotniczej-Strazy-Pozarnej-w-Lace.pdf#page=110",
           },
         ],
       },
