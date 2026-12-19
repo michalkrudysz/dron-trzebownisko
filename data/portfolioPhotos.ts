@@ -329,26 +329,38 @@ export const portfolioPhotos: readonly Photo[] = [
   {
     src: church2019,
     alt: {
-      PL: "Kościół w karpackiej dolinie",
-      EN: "Church in a Carpathian valley",
+      PL: "Kościół Nawiedzenia NMP z wieżą zegarową w Medyni Głogowskiej",
+      EN: "Church of the Visitation and its clock tower in Medynia Głogowska",
     },
     year: 2019,
     info: {
-      PL: "Tradycyjny polski kościół drewniany w otoczeniu spektakularnego górskiego krajobrazu",
-      EN: "Traditional Polish wooden church surrounded by spectacular mountain landscape",
+      PL: "Wieża zegarowa wraz z krzyżem ma 40,5 m wysokości. Dokładnie tyle samo wynosi długość całego kościoła.",
+      EN: "The clock tower measures 40.5 metres to the tip of the cross, exactly the same as the length of the church.",
     },
+    sources: [
+      {
+        label: "Parafia Nawiedzenia NMP w Medyni Głogowskiej",
+        url: "https://parafia.medynia.pl/pl/o-parafii/historia-parafii",
+      },
+    ],
   },
   {
     src: glogowMlp,
     alt: {
-      PL: "Park logistyczny w Głogowie Małopolskim",
-      EN: "Logistics park in Głogów Małopolski",
+      PL: "Widok z góry na ratusz i cztery skwery na rynku w Głogowie Małopolskim",
+      EN: "Głogów Małopolski market square from above, with its town hall and four gardens",
     },
     year: 2021,
     info: {
-      PL: "Nowoczesny park logistyczny i przemysłowy uchwycony z lotu ptaka",
-      EN: "Modern logistics and industrial park captured from a bird's eye view",
+      PL: "W XVI wieku ze środka każdego boku rynku wytyczono po jednej ulicy. Te cztery główne ulice miasta nazywano krzyżowymi.",
+      EN: "In the 16th century, four main streets were laid out, one leading from the midpoint of each side of the square. They were known as the “cross streets”.",
     },
+    sources: [
+      {
+        label: "Narodowy Instytut Dziedzictwa",
+        url: "https://zabytek.pl/pl/obiekty/g-254947",
+      },
+    ],
   },
   {
     src: corinthCanal2017,
