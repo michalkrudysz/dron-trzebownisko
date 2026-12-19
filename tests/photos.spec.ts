@@ -89,7 +89,10 @@ test("keeps the river photo linked to Głogowiec and its original caption year",
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/portfolio");
-  await page.locator('img[src*="wislok-into-the-san-2019-2-"]').click();
+  const preview = page.getByRole("button", {
+    name: /Ujście Wisłoka do Sanu w Głogowcu/,
+  });
+  await preview.click();
   const dialog = page.getByRole("dialog");
   await expect(dialog).toHaveAccessibleName(
     /Ujście Wisłoka do Sanu w Głogowcu/
@@ -100,6 +103,8 @@ test("keeps the river photo linked to Głogowiec and its original caption year",
   await source.scrollIntoViewIfNeeded();
   await expect(source).toBeInViewport({ ratio: 1 });
   await expect(source).toHaveAttribute("href", /^https:\/\/tryncza\.eu\//);
+  await page.keyboard.press("Escape");
+  await expect(preview).toBeFocused();
 });
 
 test("walks through visible villages, wraps and stays within the selected village", async ({
@@ -211,6 +216,7 @@ test.describe("touch gallery", () => {
     await dialog.getByRole("button", { name: "Close" }).tap();
     await expect(hero.locator('[aria-live="polite"]')).toHaveText("3 / 50");
     await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(open).toBeFocused();
     await open.press("ArrowLeft");
     await expect(hero.locator('[aria-live="polite"]')).toHaveText("2 / 50");
   });

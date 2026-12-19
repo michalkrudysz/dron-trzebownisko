@@ -31,12 +31,13 @@ export function PhotoButton({
         type="button"
         className={classes.preview}
         aria-haspopup="dialog"
-        onClick={() =>
+        onClick={(event) => {
+          event.currentTarget.focus({ preventScroll: true });
           setOpened({
             startIndex: gallery.indexOf(photo),
             preview: image.current?.currentSrc ?? "",
-          })
-        }
+          });
+        }}
       >
         <img
           key={photo.src}
