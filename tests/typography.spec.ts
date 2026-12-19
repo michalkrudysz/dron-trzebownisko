@@ -3,6 +3,10 @@ import { typeset } from "../src/utils/typography.ts";
 import { expectJoinedWords } from "./textFlow.ts";
 
 test("binds short words, initials and units without joining unrelated words", () => {
+  for (const word of "aAiIoOuUwWzZ") {
+    expect(typeset(`${word} domu`)).toBe(`${word}\u00a0domu`);
+  }
+
   const examples = [
     ["by z innej perspektywy", "by z\u00a0innej perspektywy"],
     ["i z\n   którymi", "i\u00a0z\u00a0którymi"],
