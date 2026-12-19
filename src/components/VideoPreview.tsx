@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Video } from "../../data/portfolioContent";
 import { useLanguage } from "../store/language/languageContext";
+import { previewSources } from "../utils/previewSources";
 import VideoModal from "./VideoModal";
 import classes from "./VideoPreview.module.scss";
 
@@ -18,7 +19,14 @@ export default function VideoPreview({ video }: { video: Video }) {
         aria-label={`${language === "PL" ? "Odtwórz" : "Play"} ${title}`}
         onClick={() => setIsOpen(true)}
       >
-        <img src={video.poster} alt={title} loading="lazy" decoding="async" />
+        <img
+          loading="lazy"
+          sizes="auto, (min-width: 44rem) 48vw, 94vw"
+          alt={title}
+          decoding="async"
+          srcSet={previewSources(video.poster)}
+          src={video.poster}
+        />
       </button>
       {isOpen && (
         <VideoModal

@@ -370,3 +370,35 @@ test("keeps quiz controls and scores reachable in short and narrow viewports", a
     if (index < 5) await page.clock.runFor(13000);
   }
 });
+
+test("loads small previews and opens the original only on request", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const requests = new Set<string>();
+  page.on("request", (request) => {
+    if (request.resourceType() === "image") requests.add(request.url());
+  });
+
+  for (const path of ["/discover", "/portfolio"]) {
+    await page.goto(path);
+    const preview = page.locator("main button[aria-haspopup=dialog]").first();
+    const { original, selected } = await preview
+      .locator("img")
+      .evaluate(async (img) => {
+        if (!(img instanceof HTMLImageElement))
+          throw new Error("Missing preview");
+        await img.decode();
+        return { original: img.src, selected: img.currentSrc };
+      });
+
+    expect(selected).toMatch(/\.webp$/);
+    expect(requests.has(original)).toBe(false);
+    await preview.click();
+    const image = page.getByRole("dialog").locator("figure img");
+    await expect(image).toHaveJSProperty("currentSrc", original);
+    await expect(image).toHaveJSProperty("complete", true);
+    expect(requests.has(original)).toBe(true);
+    await page.keyboard.press("Escape");
+  }
+});
