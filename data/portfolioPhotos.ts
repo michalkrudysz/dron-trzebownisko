@@ -821,10 +821,29 @@ export const portfolioPhotos: readonly Photo[] = [
   },
   {
     src: wislokIntoTheSan20192,
-    alt: { PL: "Wyspa Yeronissos Cypr", EN: "Yeronissos Island Cyprus" },
+    alt: {
+      PL: "Ujście Wisłoka do Sanu w Głogowcu i platforma widokowa na cyplu",
+      EN: "The Wisłok flowing into the San at Głogowiec and the viewing platform on the point",
+    },
     year: 2019,
-    info: { PL: "Andrzej był tutaj", EN: "Andrzej was here" },
-    sources: cyprusSources,
+    info: {
+      PL: "Wisłok i Jasiołka biorą początek w rezerwacie „Źródliska Jasiołki” w Beskidzie Niskim. Po ponad 200 km Wisłok wpada tu do Sanu.",
+      EN: "The Wisłok and the Jasiołka both rise in the Źródliska Jasiołki nature reserve in the Low Beskids. More than 200 km downstream, the Wisłok joins the San here.",
+    },
+    sources: [
+      {
+        label: "Nadleśnictwo Rymanów",
+        url: "https://www.gov.pl/web/nadlesnictwo-rymanow/ochrona-przyrody",
+      },
+      {
+        label: "Miasto i Gmina Sieniawa · PDF 49",
+        url: "https://bip.sieniawa.pl/downloadFile/2314#page=49",
+      },
+      {
+        label: "Gmina Tryńcza · 2017",
+        url: "https://tryncza.eu/?c=mdAktualnosci-cmPokazTresc-69-2821",
+      },
+    ],
   },
   {
     src: wislokIntoTheSan20193,
