@@ -45,6 +45,9 @@ export default function ExploreTheMunicipality() {
           <Link to={paths.quiz} className={links.primary}>
             {content.quizButton}
           </Link>
+          <Link className={classes.untimed} to={`${paths.quiz}?timer=off`}>
+            {content.untimed}
+          </Link>
         </div>
         <div className={classes.action}>
           <h2 id="location-search">{content.findPlaceTitle}</h2>

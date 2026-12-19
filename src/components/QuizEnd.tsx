@@ -1,91 +1,65 @@
-import { paths } from "../paths";
-import type { QuizQuestion } from "../../data/questions";
-import type { UserAnswer } from "../types/quiz";
-import classes from "./QuizEnd.module.scss";
-import { useLanguage } from "../store/language/languageContext";
-import { useNavigate } from "react-router-dom";
-
+import { Link } from "react-router-dom";
+import QUESTIONS from "../../data/questions";
 import QUIZ_CONTENT from "../../data/quizContent";
+import { paths } from "../paths";
+import { useLanguage } from "../store/language/languageContext";
+import type { Result } from "../types/quiz";
+import { useQuizHeading } from "../utils/useQuizHeading";
+import SourceLink from "./SourceLink";
+import links from "./NavLink.module.scss";
+import classes from "./QuizEnd.module.scss";
 
 type QuizEndProps = {
-  userAnswers: readonly UserAnswer[];
-  questions: readonly QuizQuestion[];
+  results: readonly Result[];
+  onRetry: () => void;
 };
 
-export default function QuizEnd({ userAnswers, questions }: QuizEndProps) {
+const categories = ["correct", "skipped", "incorrect"] satisfies Result[];
+
+export default function QuizEnd({ results, onRetry }: QuizEndProps) {
   const { language } = useLanguage();
-  const navigate = useNavigate();
-
-  const totalQuestions = questions.length;
-  const correctAnswers = questions.filter((question, index) => {
-    const correctAnswer =
-      language === "EN" ? question.answersEN[0] : question.answersPL[0];
-    return userAnswers[index] === correctAnswer;
-  }).length;
-  const skippedAnswers = userAnswers.filter((answer) => answer === null).length;
-  const incorrectAnswers = totalQuestions - correctAnswers - skippedAnswers;
-
-  const correctPercentage = (correctAnswers / totalQuestions) * 100;
-  const skippedPercentage = (skippedAnswers / totalQuestions) * 100;
-  const incorrectPercentage = (incorrectAnswers / totalQuestions) * 100;
-
   const content = QUIZ_CONTENT[language];
-
-  const handleRetryQuiz = () => {
-    navigate(paths.quizReset);
-    setTimeout(() => {
-      navigate(paths.quiz);
-    }, 0);
-  };
-
-  const backToHome = () => {
-    navigate(paths.home);
-  };
+  const heading = useQuizHeading();
 
   return (
-    <>
-      <div className={classes.summary}>
-        <h1 className={classes.title}>
-          <span className={classes.strong}>{content.congrats}</span>{" "}
-          {content.congratsText}
-        </h1>
-        <h2 className={classes["summary-results"]}>{content.resultsSummary}</h2>
-        <div className={classes.results}>
-          <p className={classes.paragraph}>
-            <strong className={classes.text}>{content.correctAnswers}:</strong>
-            <span className={classes.score}>
-              {" "}
-              {correctAnswers} ({correctPercentage.toFixed(2)}%)
-            </span>
-          </p>
-          <p className={classes.paragraph}>
-            <strong className={classes.text}>{content.skippedAnswers}:</strong>
-            <span className={classes.score}>
-              {" "}
-              {skippedAnswers} ({skippedPercentage.toFixed(2)}%)
-            </span>
-          </p>
-          <p className={classes.paragraph}>
-            <strong className={classes.text}>
-              {content.incorrectAnswers}:
-            </strong>
-            <span className={classes.score}>
-              {" "}
-              {incorrectAnswers} ({incorrectPercentage.toFixed(2)}%)
-            </span>
-          </p>
-        </div>
-        <div className={classes.buttons}>
-          <button onClick={backToHome} className={classes.button}>
-            {content.returnButton}
-          </button>
-          <button onClick={handleRetryQuiz} className={classes.button}>
-            {content.retryButton}
-          </button>
-        </div>
+    <section className={classes.summary}>
+      <h1 ref={heading} tabIndex={-1}>
+        {content.summary}
+      </h1>
+      <dl>
+        {categories.map((category) => {
+          const count = results.filter((result) => result === category).length;
+          const percentage = ((100 * count) / results.length).toFixed(2);
+          return (
+            <div key={category}>
+              <dt>{content.labels[category]}</dt>
+              <dd>
+                {count} ({percentage}%)
+              </dd>
+            </div>
+          );
+        })}
+      </dl>
+      <div className={classes.actions}>
+        <Link to={paths.home} className={links.link}>
+          {content.home}
+        </Link>
+        <button type="button" className={links.primary} onClick={onRetry}>
+          {content.retry}
+        </button>
       </div>
-
-      <div className={classes["shadow"]}></div>
-    </>
+      <details>
+        <summary>{content.sources}</summary>
+        <ol>
+          {QUESTIONS.map((question) => (
+            <li key={question.id}>
+              <p>{question.prompt[language]}</p>
+              <strong>{question.answers[0][language]}</strong>
+              <SourceLink source={question.source} />
+            </li>
+          ))}
+        </ol>
+      </details>
+    </section>
   );
 }

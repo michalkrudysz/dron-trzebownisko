@@ -6,6 +6,7 @@ type ExploreCopy = {
   quizTitle: string;
   quizDescription: string;
   quizButton: string;
+  untimed: string;
   findPlaceTitle: string;
   findPlaceDescription: string;
   allVillages: string;
@@ -20,8 +21,9 @@ const EXPLORE_MUNICIPALITY_CONTENT = {
     subHeader: "Zagraj w quiz lub znajdź interesujące miejsce",
     quizTitle: "Quiz",
     quizDescription:
-      "Rozwiąż quiz i sprawdź swoją wiedzę o Gminie Trzebownisko.",
+      "Sprawdź, jak dobrze znasz Jasionkę. Masz 10 sekund na każde z pięciu pytań.",
     quizButton: "Rozpocznij",
+    untimed: "Graj bez limitu czasu",
     findPlaceTitle: "Znajdź miejsce",
     findPlaceDescription:
       "Wybierz miejscowość, by wyświetlić dostępne materiały.",
@@ -36,8 +38,9 @@ const EXPLORE_MUNICIPALITY_CONTENT = {
     subHeader: "Play a quiz or find an interesting place",
     quizTitle: "Quiz",
     quizDescription:
-      "Solve the quiz and check your knowledge about the Trzebownisko Municipality.",
+      "How well do you know Jasionka? You have 10 seconds for each of the five questions.",
     quizButton: "Start",
+    untimed: "Play without a time limit",
     findPlaceTitle: "Find a place",
     findPlaceDescription: "Select a village to view available materials.",
     allVillages: "All villages",

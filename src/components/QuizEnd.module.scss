@@ -1,142 +1,108 @@
 .summary {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  width: auto;
-  height: auto;
-  padding: 5.5em 4em;
-  border: 2px solid #5c9df2;
-  background-color: #5c9df21f;
-  transform: translate(-50%, -50%);
-  animation: movementFromAbove 1s ease forwards;
+  margin: auto;
+  width: min(var(--page-width), 34rem);
+  padding-block: clamp(1rem, 5svh, 3rem) var(--section-gap);
 
-  .title {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    font-size: 1.7em;
-    font-weight: 700;
-
-    .strong {
-      width: 50%;
-      padding: 0.3em;
-      margin-bottom: 0.5em;
-      font-size: 1.7em;
-      font-weight: 900;
-      text-align: center;
-      background-color: #5c9df2;
-    }
-  }
-
-  .summary-results {
-    width: 50%;
-    margin-top: 1em;
-    border-radius: 4px;
-    background-color: #bf7839;
+  h1 {
     text-align: center;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    outline: none;
   }
 
-  .results {
-    margin-top: 0.5em;
-    text-align: left;
+  dl {
+    margin-block: 1.5rem;
+    padding-inline: clamp(1rem, 4vw, 2rem);
+    border-radius: 0.75rem;
+    border: 1px solid var(--border);
+    background-color: var(--panel);
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
 
-    .paragraph {
-      .text {
-        margin-top: 0.1em;
-        font-size: 1.1em;
-      }
+    div {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.75rem;
+      justify-content: space-between;
+      padding-block: 0.875rem;
+    }
 
-      .score {
-        margin-top: 0.5em;
-        font-size: 1.1em;
-        font-weight: 900;
-        letter-spacing: 0.02em;
-        color: #be7738;
-      }
+    div + div {
+      border-top: 1px solid var(--border);
+    }
+
+    dd {
+      color: var(--accent);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
     }
   }
 
-  .buttons {
-    display: flex;
-    justify-content: center;
-    padding-top: 1.5em;
+  details {
+    margin-top: 1rem;
 
-    .button {
-      all: unset;
-      width: 45%;
-      height: 3.8em;
-      margin: 0em 0.5em;
-      padding: 0;
-      border: 2px solid #1e6fd9;
-      font-size: 1em;
-      font-weight: 400;
-      text-align: center;
-      letter-spacing: 0.05em;
-      color: white;
+    summary {
       cursor: pointer;
-      transition: background-color 0.8s;
+      padding-block: 0.75rem;
+      color: var(--accent);
+      width: fit-content;
+      margin-inline: auto;
+      font-weight: 600;
+    }
 
-      &:hover {
-        border: 2px solid transparent;
-        background-color: #0d65d9;
-      }
+    ol {
+      padding-left: 1.5em;
+    }
+
+    li {
+      padding-block: 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    strong {
+      display: block;
+      margin-top: 0.35rem;
+      color: #fff;
     }
   }
 }
 
-.shadow {
-  position: absolute;
-  bottom: 0;
-  z-index: -1;
-  width: 100%;
-  box-shadow: 0px -50px 170px 18px rgba(30, 111, 217, 1);
-  -webkit-box-shadow: 0px -100px 100px 12px rgba(30, 111, 217, 1);
-  -moz-box-shadow: 0px -100px 100px 12px rgba(30, 111, 217, 1);
-  box-shadow: 0px -50px 170px 18px rgba(30, 111, 217, 1);
+.actions {
+  display: grid;
+  gap: 0.875rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
 }
 
-@keyframes movementFromAbove {
-  from {
-    top: 40%;
-  }
-  to {
-    top: 50%;
-  }
-}
-@media (max-width: 1515px) {
+@media (width >= 34rem) and (height <= 30rem) {
   .summary {
-    padding: 3em;
-    top: 55%;
+    width: min(var(--page-width), 47rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 0.5rem 1.5rem;
+    align-items: center;
+    padding-block: 0.5rem 1rem;
 
-    .title,
-    .strong {
-      font-size: 1.5em;
+    h1 {
+      grid-column: 1 / -1;
+      font-size: 1.5rem;
     }
 
-    .title {
-      padding-top: 1.5em;
-    }
+    dl {
+      padding-inline: 1rem;
+      margin: 0;
 
-    .summary-results {
-      font-size: 1.1em;
-      padding-top: 0.2em;
-      padding-bottom: 0.2em;
-      .results {
-        .paragraph,
-        .score {
-          font-size: 1em;
-        }
+      div {
+        padding-block: 0.5rem;
       }
     }
 
-    .buttons {
-      padding-bottom: 2.5em;
-
-      .button {
-        height: 3.4em;
-        font-size: 0.9em;
-      }
+    details {
+      margin: 0;
+      grid-column: 1 / -1;
     }
+  }
+
+  .actions {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
   }
 }

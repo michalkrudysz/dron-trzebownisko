@@ -145,15 +145,17 @@ test("scores correct, incorrect and timed-out answers and restarts the quiz", as
     name: "Centrum Wystawienniczo-Kongresowe",
   });
   await first.click();
-  await page.getByRole("button", { name: "Stadion sportowy" }).click();
+  await expect(
+    page.getByRole("button", { name: "Stadion sportowy" })
+  ).toBeDisabled();
   await page.clock.runFor(1000);
-  await expect(first).toHaveClass(/_correctly_/);
+  await expect(first).toHaveAttribute("data-correct", "true");
   await page.clock.runFor(2000);
 
-  const wrong = page.getByRole("button", { name: "Prezydent USA, Joe Biden" });
+  const wrong = page.getByRole("button", { name: "Joego Bidena" });
   await wrong.click();
   await page.clock.runFor(1000);
-  await expect(wrong).toHaveClass(/_incorrectly_/);
+  await expect(wrong).toHaveAttribute("data-incorrect", "true");
   await page.clock.runFor(2000);
 
   for (let i = 0; i < 3; i++) {
@@ -163,7 +165,7 @@ test("scores correct, incorrect and timed-out answers and restarts the quiz", as
     await page.clock.runFor(3000);
   }
 
-  await expect(page.locator("p span")).toHaveText([
+  await expect(page.getByRole("definition")).toHaveText([
     "1 (20.00%)",
     "3 (60.00%)",
     "1 (20.00%)",
@@ -193,4 +195,77 @@ test("keeps the language during navigation when storage is blocked", async ({
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(menu).toHaveAttribute("aria-expanded", "false");
   await expect(page.getByRole("main")).toBeFocused();
+});
+
+test("keeps the quiz clock, order and score across both languages", async ({
+  page,
+}) => {
+  await page.clock.install();
+  await page.goto("/quiz-reset");
+  await expect(page).toHaveURL(/\/quiz$/);
+  const timer = page.getByRole("progressbar");
+  await expect(timer).toBeVisible();
+  await page.clock.pauseAt(
+    new Date(await page.evaluate(() => Date.now() + 500))
+  );
+  await page.clock.runFor(4000);
+  const choices = page.getByRole("main").getByRole("button");
+  const order = await choices.allTextContents();
+  const index = order.indexOf("Centrum Wystawienniczo-Kongresowe");
+  expect(index).toBeGreaterThanOrEqual(0);
+  const english = page.getByRole("button", { name: "English" });
+  const polish = page.getByRole("button", { name: "Polski" });
+  await english.click();
+  await expect(timer).toHaveAttribute("value", "6000");
+  await expect(choices.nth(index)).toHaveText("Exhibition and Congress Centre");
+  await page.clock.runFor(5000);
+  await expect(timer).toHaveAttribute("value", "1000");
+  await choices.nth(index).click();
+  await polish.click();
+  await page.clock.runFor(1000);
+  await expect(page.getByRole("status")).toHaveText("Dobra odpowiedź!");
+  await page.clock.runFor(2000);
+
+  for (const text of [
+    "Papieża Jana Pawła II",
+    "Kamień węgielny",
+    "2012",
+    "W Centrum Wystawienniczo-Kongresowym",
+  ]) {
+    await page.getByRole("button", { name: text, exact: true }).click();
+    await page.clock.runFor(3000);
+  }
+  const score = page.getByRole("definition").first();
+  await expect(score).toHaveText("5 (100.00%)");
+  await english.click();
+  await expect(score).toHaveText("5 (100.00%)");
+  await page.getByText("Answers and sources").click();
+  await expect(page.locator("details a")).toHaveCount(5);
+  await expect(page.locator("details strong")).toHaveText([
+    "Exhibition and Congress Centre",
+    "Pope John Paul II",
+    "The cornerstone",
+    "2012",
+    "At the Exhibition and Congress Centre",
+  ]);
+  await page.getByRole("button", { name: "Try again" }).click();
+  await expect(timer).toHaveAttribute("value", "10000");
+  await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
+});
+
+test("offers an untimed quiz before the first question", async ({ page }) => {
+  await page.clock.install();
+  await page.goto("/discover");
+  await page.getByRole("link", { name: "Graj bez limitu czasu" }).click();
+  await expect(page.getByRole("status")).toHaveText("Pytanie 1 / 5");
+  await expect(page.getByRole("progressbar")).toHaveCount(0);
+  await page.clock.fastForward(60000);
+  await expect(page.getByRole("status")).toHaveText("Pytanie 1 / 5");
+  await page.keyboard.press("Tab");
+  await expect(
+    page.getByRole("main").getByRole("button").first()
+  ).toBeFocused();
+  await page.keyboard.press("Enter");
+  await page.clock.runFor(3000);
+  await expect(page.getByRole("status")).toHaveText("Pytanie 2 / 5");
 });

@@ -267,3 +267,35 @@ test("plays every English clip with separate touch controls on a narrow phone", 
     await control.click({ trial: true });
   }
 });
+
+test("keeps quiz controls and scores reachable in short and narrow viewports", async ({
+  page,
+}) => {
+  await page.clock.install();
+  await page.goto("/quiz");
+  await expect(page.getByRole("progressbar")).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  await page.clock.pauseAt(
+    new Date(await page.evaluate(() => Date.now() + 500))
+  );
+
+  for (let index = 0; index <= 5; index++) {
+    for (const [width, height] of [
+      [320, 568],
+      [568, 320],
+      [844, 390],
+    ] satisfies [number, number][]) {
+      await page.setViewportSize({ width, height });
+      const buttons = page.getByRole("main").getByRole("button");
+      await expect(buttons).toHaveCount(index === 5 ? 1 : 4);
+      await expectNoOverflow(page);
+      for (const button of await buttons.all()) {
+        const box = await bounds(button);
+        expect(box.height).toBeGreaterThanOrEqual(44);
+        expect(box.y).toBeGreaterThanOrEqual(0);
+        expect(box.y + box.height).toBeLessThanOrEqual(height);
+      }
+    }
+    if (index < 5) await page.clock.runFor(13000);
+  }
+});

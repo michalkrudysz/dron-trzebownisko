@@ -1,36 +1,51 @@
 import type { Localized } from "./language";
+import type { Result } from "../src/types/quiz";
 
 type QuizCopy = {
-  congrats: string;
-  congratsText: string;
-  resultsSummary: string;
-  correctAnswers: string;
-  skippedAnswers: string;
-  incorrectAnswers: string;
-  returnButton: string;
-  retryButton: string;
+  question: string;
+  timer: string;
+  untimed: string;
+  selected: string;
+  feedback: Record<Result, string>;
+  summary: string;
+  labels: Record<Result, string>;
+  sources: string;
+  home: string;
+  retry: string;
 };
 
 const QUIZ_CONTENT = {
   PL: {
-    congrats: "Brawo!",
-    congratsText: "Ukończyłeś test dotyczący wiedzy o Gminie Trzebownisko!",
-    resultsSummary: "Podsumowanie wyników",
-    correctAnswers: "Poprawne odpowiedzi",
-    skippedAnswers: "Pominięte odpowiedzi",
-    incorrectAnswers: "Niepoprawne odpowiedzi",
-    returnButton: "Powrót do strony głównej",
-    retryButton: "Powtórz test",
+    question: "Pytanie",
+    timer: "Pozostały czas",
+    untimed: "Bez limitu czasu",
+    selected: "Wybrano",
+    feedback: {
+      correct: "Dobra odpowiedź!",
+      incorrect: "Błędna odpowiedź",
+      skipped: "Czas minął",
+    },
+    summary: "Twój wynik",
+    labels: { correct: "Poprawne", skipped: "Pominięte", incorrect: "Błędne" },
+    sources: "Odpowiedzi i źródła",
+    home: "Strona główna",
+    retry: "Powtórz test",
   },
   EN: {
-    congrats: "Congrats!",
-    congratsText: "You've finished the Trzebownisko Municipality quiz!",
-    resultsSummary: "Score Breakdown",
-    correctAnswers: "Correct answers",
-    skippedAnswers: "Skipped answers",
-    incorrectAnswers: "Incorrect answers",
-    returnButton: "Back to Home",
-    retryButton: "Give it Another Go",
+    question: "Question",
+    timer: "Time left",
+    untimed: "No time limit",
+    selected: "Selected",
+    feedback: {
+      correct: "Correct!",
+      incorrect: "Incorrect",
+      skipped: "Time’s up",
+    },
+    summary: "Your score",
+    labels: { correct: "Correct", skipped: "Skipped", incorrect: "Incorrect" },
+    sources: "Answers and sources",
+    home: "Home",
+    retry: "Try again",
   },
 } satisfies Localized<QuizCopy>;
 

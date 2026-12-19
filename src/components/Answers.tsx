@@ -1,35 +1,48 @@
 import { useState } from "react";
-import type { AnswerState, UserAnswer } from "../types/quiz";
-import classes from "../pages/Quiz.module.scss";
+import type { QuizQuestion } from "../../data/questions";
+import { useLanguage } from "../store/language/languageContext";
+import type { Selection } from "../types/quiz";
+import { shuffle } from "../utils/shuffle";
+import classes from "./Question.module.scss";
 
 type AnswersProps = {
-  answers: readonly string[];
-  selectedAnswer: UserAnswer | undefined;
-  answerState: AnswerState;
-  onSelect: (answer: string) => void;
+  answers: QuizQuestion["answers"];
+  selection: Selection | null;
+  revealed: boolean;
+  onSelect: (index: number) => void;
 };
 
 export default function Answers({
   answers,
-  selectedAnswer,
-  answerState,
+  selection,
+  revealed,
   onSelect,
 }: AnswersProps) {
-  const [shuffledAnswers] = useState(() =>
-    [...answers].sort(() => Math.random() - 0.5)
+  const { language } = useLanguage();
+  const [choices] = useState(() =>
+    shuffle(answers.map((answer, index) => ({ answer, index })))
   );
 
   return (
     <ul className={classes.answers}>
-      {shuffledAnswers.map((answer) => {
-        const isSelected = selectedAnswer === answer;
-        const cssClasses =
-          isSelected && answerState ? classes[answerState] : "";
-
+      {choices.map(({ answer, index }) => {
+        const selected = index === selection?.index;
+        const showCorrect = revealed && index === 0;
+        const showError = revealed && selected && !showCorrect;
         return (
-          <li key={answer} className={classes.answer}>
-            <button onClick={() => onSelect(answer)} className={cssClasses}>
-              {answer}
+          <li key={index}>
+            <button
+              type="button"
+              disabled={selection !== null}
+              data-selected={selected}
+              data-correct={showCorrect}
+              data-incorrect={showError}
+              onClick={() => onSelect(index)}
+            >
+              <span aria-hidden="true">
+                {showCorrect ? "✓" : showError ? "×" : selected ? "●" : ""}
+              </span>
+              {answer[language]}
             </button>
           </li>
         );

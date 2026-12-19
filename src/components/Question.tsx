@@ -1,53 +1,90 @@
-import type { AnswerState, UserAnswer } from "../types/quiz";
-import classes from "../pages/Quiz.module.scss";
-import QuestionTimer from "./QuestionTimer";
+import { useCallback, useEffect, useState } from "react";
+import type { QuizQuestion } from "../../data/questions";
+import QUIZ_CONTENT from "../../data/quizContent";
+import { useLanguage } from "../store/language/languageContext";
+import type { Result, Selection } from "../types/quiz";
+import { useQuizHeading } from "../utils/useQuizHeading";
 import Answers from "./Answers";
+import QuestionTimer from "./QuestionTimer";
+import classes from "./Question.module.scss";
 
 type QuestionProps = {
-  questionText: string;
-  answers: readonly string[];
-  onSelectAnswer: (answer: string) => void;
-  activeQuestionIndex: number;
-  handleSkipAnswer: () => void;
-  answerState: AnswerState;
-  userAnswers: readonly UserAnswer[];
-  imageSrc: string | undefined;
-  imageAlt: string;
+  question: QuizQuestion;
+  number: number;
+  total: number;
+  timed: boolean;
+  onComplete: (result: Result) => void;
 };
 
 export default function Question({
-  questionText,
-  answers,
-  onSelectAnswer,
-  activeQuestionIndex,
-  handleSkipAnswer,
-  answerState,
-  userAnswers,
-  imageSrc,
-  imageAlt,
+  question,
+  number,
+  total,
+  timed,
+  onComplete,
 }: QuestionProps) {
+  const { language } = useLanguage();
+  const content = QUIZ_CONTENT[language];
+  const heading = useQuizHeading();
+  const [selection, setSelection] = useState<Selection | null>(null);
+  const [revealed, setRevealed] = useState(false);
+
+  const skip = useCallback(() => {
+    setSelection((current) => current ?? { result: "skipped", index: null });
+  }, []);
+
+  function select(index: number) {
+    setSelection(
+      (current) =>
+        current ?? { index, result: index === 0 ? "correct" : "incorrect" }
+    );
+  }
+
+  useEffect(() => {
+    if (!selection) return;
+    const reveal = window.setTimeout(() => setRevealed(true), 1000);
+    const advance = window.setTimeout(() => onComplete(selection.result), 3000);
+    return () => {
+      clearTimeout(reveal);
+      clearTimeout(advance);
+    };
+  }, [selection, onComplete]);
+
+  function status() {
+    if (!selection) return `${content.question} ${number} / ${total}`;
+    if (selection.result === "skipped" || revealed)
+      return content.feedback[selection.result];
+    return content.selected;
+  }
+
   return (
-    <div className={classes.quiz}>
-      <div className={classes.timer}>
-        <QuestionTimer
-          key={activeQuestionIndex}
-          timeout={10000}
-          onTimeout={handleSkipAnswer}
-        />
+    <section className={classes.quiz}>
+      <div className={classes.top}>
+        <span role="status">{status()}</span>
+        {timed ? (
+          <QuestionTimer stopped={selection !== null} onTimeout={skip} />
+        ) : (
+          <span>{content.untimed}</span>
+        )}
       </div>
-      <div className={classes.image}>
-        <img src={imageSrc} alt={imageAlt} />
-      </div>
-      <div className={classes.question}>
-        <h2 className={classes.header}>{questionText}</h2>
+      <img
+        className={classes.photo}
+        src={question.image}
+        alt={question.alt[language]}
+        width="1920"
+        height="1080"
+      />
+      <div>
+        <h1 className={classes.title} ref={heading} tabIndex={-1}>
+          {question.prompt[language]}
+        </h1>
         <Answers
-          key={activeQuestionIndex}
-          answers={answers}
-          selectedAnswer={userAnswers[userAnswers.length - 1]}
-          answerState={answerState}
-          onSelect={onSelectAnswer}
+          answers={question.answers}
+          selection={selection}
+          revealed={revealed}
+          onSelect={select}
         />
       </div>
-    </div>
+    </section>
   );
 }

@@ -1,42 +1,48 @@
 import { useState, useEffect } from "react";
-import classes from "./QuestionTimer.module.scss";
+import QUIZ_CONTENT from "../../data/quizContent";
+import { useLanguage } from "../store/language/languageContext";
+import classes from "./Question.module.scss";
 
 type QuestionTimerProps = {
-  timeout: number;
+  stopped: boolean;
   onTimeout: () => void;
 };
 
+const duration = 10000;
+
 export default function QuestionTimer({
-  timeout,
+  stopped,
   onTimeout,
 }: QuestionTimerProps) {
-  const [remainingTime, setRemainingTime] = useState(timeout);
+  const { language } = useLanguage();
+  const [remaining, setRemaining] = useState(duration);
 
   useEffect(() => {
-    const timeoutId = setTimeout(onTimeout, timeout);
-    return () => clearTimeout(timeoutId);
-  }, [onTimeout, timeout]);
-
-  useEffect(() => {
-    const intervalId = setInterval(() => {
-      setRemainingTime((prevRemainingTime) => {
-        const newRemainingTime = prevRemainingTime - 1000;
-        if (newRemainingTime <= 0) {
-          clearInterval(intervalId);
-          return 0;
-        }
-        return newRemainingTime;
-      });
+    if (stopped) return;
+    const end = Date.now() + duration;
+    const interval = window.setInterval(() => {
+      setRemaining(Math.max(0, end - Date.now()));
     }, 1000);
+    const deadline = window.setTimeout(() => {
+      setRemaining(0);
+      onTimeout();
+    }, duration);
+    return () => {
+      clearInterval(interval);
+      clearTimeout(deadline);
+    };
+  }, [onTimeout, stopped]);
 
-    return () => clearInterval(intervalId);
-  }, []);
-
+  const seconds = Math.ceil(remaining / 1000);
   return (
-    <progress
-      className={classes["question-time"]}
-      max={timeout}
-      value={remainingTime}
-    />
+    <div className={classes.time}>
+      <progress
+        max={duration}
+        value={remaining}
+        aria-label={QUIZ_CONTENT[language].timer}
+        aria-valuetext={`${seconds} s`}
+      />
+      <span aria-hidden="true">{seconds} s</span>
+    </div>
   );
 }

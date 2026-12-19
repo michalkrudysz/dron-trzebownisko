@@ -1,7 +1,11 @@
 import { paths } from "./paths";
 import { Suspense, lazy } from "react";
 import { LanguageProvider } from "./store/language/LanguageProvider";
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import {
+  createBrowserRouter,
+  Navigate,
+  RouterProvider,
+} from "react-router-dom";
 import Loading from "./pages/Loading";
 
 const HomePage = lazy(() => import("./pages/HomePage"));
@@ -23,7 +27,7 @@ const router = createBrowserRouter([
       { path: paths.references, element: <References /> },
       { path: paths.discover, element: <ExploreTheMunicipality /> },
       { path: paths.quiz, element: <Quiz /> },
-      { path: paths.quizReset, element: <Loading /> },
+      { path: paths.quizReset, element: <Navigate to={paths.quiz} replace /> },
     ],
   },
 ]);
