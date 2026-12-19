@@ -1,6 +1,19 @@
+import type { AnswerState, UserAnswer } from "../types/quiz";
 import classes from "../pages/Quiz.module.scss";
 import QuestionTimer from "./QuestionTimer";
 import Answers from "./Answers";
+
+interface QuestionProps {
+  questionText: string;
+  answers: readonly string[];
+  onSelectAnswer: (answer: string) => void;
+  activeQuestionIndex: number;
+  handleSkipAnswer: () => void;
+  answerState: AnswerState;
+  userAnswers: readonly UserAnswer[];
+  imageSrc: string | undefined;
+  imageAlt: string;
+}
 
 export default function Question({
   questionText,
@@ -12,7 +25,7 @@ export default function Question({
   userAnswers,
   imageSrc,
   imageAlt,
-}) {
+}: QuestionProps) {
   return (
     <div className={classes.quiz}>
       <div className={classes.timer}>

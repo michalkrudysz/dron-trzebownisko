@@ -1,20 +1,25 @@
+import type { QuizQuestion } from "../../data/questions";
+import type { UserAnswer } from "../types/quiz";
 import classes from "./QuizEnd.module.scss";
 import { useLanguage } from "../store/language/languageContext";
 import { useNavigate } from "react-router-dom";
 
 import QUIZ_CONTENT from "../../data/quizContent";
 
-export default function QuizEnd({ userAnswers, questions }) {
+interface QuizEndProps {
+  userAnswers: readonly UserAnswer[];
+  questions: readonly QuizQuestion[];
+}
+
+export default function QuizEnd({ userAnswers, questions }: QuizEndProps) {
   const { language } = useLanguage();
   const navigate = useNavigate();
 
   const totalQuestions = questions.length;
-  const correctAnswers = userAnswers.filter((answer, index) => {
+  const correctAnswers = questions.filter((question, index) => {
     const correctAnswer =
-      language === "EN"
-        ? questions[index].answersEN[0]
-        : questions[index].answersPL[0];
-    return answer === correctAnswer;
+      language === "EN" ? question.answersEN[0] : question.answersPL[0];
+    return userAnswers[index] === correctAnswer;
   }).length;
   const skippedAnswers = userAnswers.filter((answer) => answer === null).length;
   const incorrectAnswers = totalQuestions - correctAnswers - skippedAnswers;
@@ -23,7 +28,7 @@ export default function QuizEnd({ userAnswers, questions }) {
   const skippedPercentage = (skippedAnswers / totalQuestions) * 100;
   const incorrectPercentage = (incorrectAnswers / totalQuestions) * 100;
 
-  const content = QUIZ_CONTENT[language] || QUIZ_CONTENT.PL;
+  const content = QUIZ_CONTENT[language];
 
   const handleRetryQuiz = () => {
     navigate("/quiz-reset");

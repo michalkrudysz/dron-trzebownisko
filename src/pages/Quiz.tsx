@@ -1,25 +1,33 @@
+import type { AnswerState, UserAnswer } from "../types/quiz";
 import QuizEnd from "../components/QuizEnd";
 import classes from "./Quiz.module.scss";
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import QUESTIONS from "../../data/questions";
 import Question from "../components/Question";
 import { useLanguage } from "../store/language/languageContext";
 import Loading from "./Loading";
 
 export default function Quiz() {
-  const [loadedImages, setLoadedImages] = useState({});
+  const [loadedImages, setLoadedImages] = useState<Record<string, string>>({});
   const [isLoading, setIsLoading] = useState(true);
-  const [answerState, setAnswerState] = useState("");
-  const [userAnswers, setUserAnswers] = useState([]);
+  const [answerState, setAnswerState] = useState<AnswerState>("");
+  const [userAnswers, setUserAnswers] = useState<UserAnswer[]>([]);
+  const feedbackTimer = useRef<number | null>(null);
   const { language } = useLanguage();
 
   const activeQuestionIndex =
     answerState === "" ? userAnswers.length : userAnswers.length - 1;
-  const quizFinished = activeQuestionIndex === QUESTIONS.length;
+  const question = QUESTIONS[activeQuestionIndex];
 
   useEffect(() => {
-    const loadImage = (imageSrc) =>
-      new Promise((resolve, reject) => {
+    return () => {
+      if (feedbackTimer.current !== null) clearTimeout(feedbackTimer.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    const loadImage = (imageSrc: string) =>
+      new Promise<{ src: string; id: string }>((resolve, reject) => {
         const img = new Image();
         img.src = imageSrc;
         img.onload = () => resolve({ src: img.src, id: imageSrc });
@@ -27,7 +35,6 @@ export default function Quiz() {
       });
 
     const loadImagesAsync = async () => {
-      setIsLoading(true);
       const startTime = Date.now();
 
       try {
@@ -35,14 +42,17 @@ export default function Quiz() {
           loadImage(question.image)
         );
         const images = await Promise.all(imagePromises);
-        const imagesMap = images.reduce((acc, image) => {
-          acc[image.id] = image.src;
-          return acc;
-        }, {});
+        const imagesMap = images.reduce<Record<string, string>>(
+          (acc, image) => {
+            acc[image.id] = image.src;
+            return acc;
+          },
+          {}
+        );
 
         const elapsedTime = Date.now() - startTime;
         if (elapsedTime < 1000) {
-          await new Promise((resolve) =>
+          await new Promise<void>((resolve) =>
             setTimeout(resolve, 1000 - elapsedTime)
           );
         }
@@ -55,31 +65,29 @@ export default function Quiz() {
       }
     };
 
-    loadImagesAsync();
+    void loadImagesAsync();
   }, []);
 
   const handleAnswerClick = useCallback(
-    (answer) => {
-      if (answerState !== "") {
+    (answer: UserAnswer) => {
+      if (!question || answerState !== "") {
         return;
       }
       setAnswerState("answered");
       setUserAnswers((prevUserAnswers) => [...prevUserAnswers, answer]);
 
-      setTimeout(() => {
+      feedbackTimer.current = window.setTimeout(() => {
         const correctAnswer =
-          language === "EN"
-            ? QUESTIONS[activeQuestionIndex].answersEN[0]
-            : QUESTIONS[activeQuestionIndex].answersPL[0];
+          language === "EN" ? question.answersEN[0] : question.answersPL[0];
         const newState = answer === correctAnswer ? "correctly" : "incorrectly";
         setAnswerState(newState);
 
-        setTimeout(() => {
+        feedbackTimer.current = window.setTimeout(() => {
           setAnswerState("");
         }, 2000);
       }, 1000);
     },
-    [activeQuestionIndex, answerState, language]
+    [question, answerState, language]
   );
 
   const handleSkipAnswer = useCallback(
@@ -91,11 +99,10 @@ export default function Quiz() {
     return <Loading />;
   }
 
-  if (quizFinished) {
+  if (!question) {
     return <QuizEnd userAnswers={userAnswers} questions={QUESTIONS} />;
   }
 
-  const question = QUESTIONS[activeQuestionIndex];
   const imageSrc = loadedImages[question.image];
 
   return (
