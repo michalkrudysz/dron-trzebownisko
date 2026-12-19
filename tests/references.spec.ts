@@ -1,9 +1,12 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
 async function bounds(locator: Locator) {
-  const box = await locator.boundingBox();
-  if (!box) throw new Error(`Missing layout box for ${locator.toString()}`);
-  return box;
+  await expect(locator).toBeVisible();
+  // Read the size directly. Subtracting fractional edges in Firefox can change it after a scroll.
+  return locator.evaluate((element) => {
+    const { x, y, width, height } = element.getBoundingClientRect();
+    return { x, y, width, height };
+  });
 }
 
 async function expectNoOverflow(page: Page) {
