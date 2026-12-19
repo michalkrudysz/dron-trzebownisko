@@ -9,30 +9,27 @@ import { Link } from "react-router-dom";
 import {
   filterLocations,
   customSelectStyles,
+  type LocationOption,
 } from "../utils/exploreMunicipalityUtils";
 
+const options: readonly LocationOption[] = [
+  { value: "1", label: "Trzebownisko" },
+  { value: "2", label: "Łąka" },
+  { value: "3", label: "Łukawiec" },
+  { value: "4", label: "Jasionka" },
+  { value: "5", label: "Wólka Podleśna" },
+  { value: "6", label: "Terliczka" },
+  { value: "7", label: "Nowa Wieś" },
+  { value: "8", label: "Zaczernie" },
+  { value: "9", label: "Stobierna" },
+];
+
 export default function ExploreTheMunicipality() {
-  const [selectedOption, setSelectedOption] = useState(null);
+  const [selectedOption, setSelectedOption] = useState<LocationOption | null>(
+    null
+  );
   const { language } = useLanguage();
-
-  const content =
-    EXPLORE_MUNICIPALITY_CONTENT[language] || EXPLORE_MUNICIPALITY_CONTENT.PL;
-
-  const options = [
-    { value: "1", label: "Trzebownisko" },
-    { value: "2", label: "Łąka" },
-    { value: "3", label: "Łukawiec" },
-    { value: "4", label: "Jasionka" },
-    { value: "5", label: "Wólka Podleśna" },
-    { value: "6", label: "Terliczka" },
-    { value: "7", label: "Nowa Wieś" },
-    { value: "8", label: "Zaczernie" },
-    { value: "9", label: "Stobierna" },
-  ];
-
-  const selectLocation = (selectedOption) => {
-    setSelectedOption(selectedOption);
-  };
+  const content = EXPLORE_MUNICIPALITY_CONTENT[language];
 
   const filteredLocations = filterLocations(
     MUNICIPALITY_OF_TRZEBOWNISKO,
@@ -59,11 +56,11 @@ export default function ExploreTheMunicipality() {
             <div className={classes.description}>
               {content.findPlaceDescription}
             </div>
-            <Select
-              className={classes["custom-select"]}
+            <Select<LocationOption, false>
+              className={classes["custom-select"] ?? ""}
               options={options}
               styles={customSelectStyles}
-              onChange={selectLocation}
+              onChange={setSelectedOption}
               placeholder={content.allVillages}
               noOptionsMessage={() => content.noOptions}
             />

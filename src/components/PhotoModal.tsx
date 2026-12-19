@@ -1,30 +1,30 @@
 import { createPortal } from "react-dom";
-import { useState, forwardRef, useImperativeHandle } from "react";
+import { forwardRef } from "react";
+import type { MunicipalityPhoto, PortfolioPhoto } from "../../data/photos";
+import { getMountElement } from "../utils/getMountElement";
+import { useModal, type ModalHandle } from "./useModal";
 import { useLanguage } from "../store/language/languageContext";
 import classes from "./PhotoModal.module.scss";
 import buttonClose from "../assets/close-reference.png";
 
-const PhotoModal = forwardRef(({ imageData }, ref) => {
+interface PhotoModalProps {
+  imageData: MunicipalityPhoto | PortfolioPhoto | null;
+}
+
+const PhotoModal = forwardRef<ModalHandle, PhotoModalProps>(function PhotoModal(
+  { imageData },
+  ref
+) {
   const { language } = useLanguage();
-  const [isOpen, setIsOpen] = useState(false);
+  const { isOpen, closeModal } = useModal(ref);
 
-  function closeModal(event) {
-    event.stopPropagation();
-    setIsOpen(false);
-  }
-
-  function openModal() {
-    setIsOpen(true);
-  }
-
-  useImperativeHandle(ref, () => ({
-    openModal: openModal,
-    closeModal: closeModal,
-  }));
-
-  if (!isOpen) {
+  if (!isOpen || !imageData) {
     return null;
   }
+
+  const src = "img" in imageData ? imageData.img : imageData.imgUrl;
+  const altPL = "alt" in imageData ? imageData.alt : imageData.altPL;
+  const title = language === "PL" ? altPL : imageData.altEN;
 
   return createPortal(
     <>
@@ -37,21 +37,10 @@ const PhotoModal = forwardRef(({ imageData }, ref) => {
       <div className={classes.modal}>
         <div className={classes["modal-content"]}>
           <div className={classes.photo}>
-            <img
-              src={imageData.img ? imageData.img : imageData.imgUrl}
-              alt={
-                language === "PL"
-                  ? imageData.alt || imageData.altPL
-                  : imageData.altEN
-              }
-            />
+            <img src={src} alt={title} />
           </div>
           <div className={classes["photo-description"]}>
-            <div className={classes["photo-description-title"]}>
-              {language === "PL"
-                ? imageData.alt || imageData.altPL
-                : imageData.altEN}
-            </div>
+            <div className={classes["photo-description-title"]}>{title}</div>
             <div className={classes["photo-date"]}>
               {language === "PL"
                 ? `Rok wykonania zdjęcia:`
@@ -85,9 +74,8 @@ const PhotoModal = forwardRef(({ imageData }, ref) => {
       </div>
       <div className={classes.shadow}></div>
     </>,
-    document.getElementById("photo")
+    getMountElement("photo")
   );
 });
 
-PhotoModal.displayName = "PhotoModal";
 export default PhotoModal;

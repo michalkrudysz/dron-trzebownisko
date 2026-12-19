@@ -1,3 +1,6 @@
+import type { MunicipalityLocation } from "../../data/municipalityOfTrzebownisko";
+import type { MunicipalityPhoto } from "../../data/photos";
+import type { ModalHandle } from "./useModal";
 import classes from "./Location.module.scss";
 import PhotoModal from "./PhotoModal";
 import { useLanguage } from "../store/language/languageContext";
@@ -5,19 +8,25 @@ import { useRef, useState } from "react";
 import { LazyLoadImage } from "react-lazy-load-image-component";
 import "react-lazy-load-image-component/src/effects/blur.css";
 
-export default function Location({ location }) {
+interface LocationProps {
+  location: MunicipalityLocation;
+}
+
+export default function Location({ location }: LocationProps) {
   const { language } = useLanguage();
-  const photoModal = useRef();
+  const photoModal = useRef<ModalHandle>(null);
 
-  const [selectedLocation, setSelectedLocation] = useState(null);
+  const [selectedPhoto, setSelectedPhoto] = useState<MunicipalityPhoto | null>(
+    null
+  );
 
-  const openPhoto = (material) => {
-    setSelectedLocation(material);
-    photoModal.current.openModal();
+  const openPhoto = (material: MunicipalityPhoto) => {
+    setSelectedPhoto(material);
+    photoModal.current?.openModal();
   };
   return (
     <>
-      <PhotoModal ref={photoModal} imageData={selectedLocation} />
+      <PhotoModal ref={photoModal} imageData={selectedPhoto} />
       <div className={classes.container}>
         <div className={classes.top}>
           <div className={classes.left}>

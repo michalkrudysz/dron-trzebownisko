@@ -1,20 +1,22 @@
+import type { Gallery } from "../../data/portfolioContent";
+import type { ModalHandle } from "./useModal";
 import classes from "./Category.module.scss";
 import leftArrow from "../assets/left-arrow.png";
 import rightArrow from "../assets/right-arrow.png";
 import PhotoModal from "./PhotoModal";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { useLanguage } from "../store/language/languageContext";
-import { useState } from "react";
 
-export default function Category({ materials }) {
+export default function Category({ materials }: { materials: Gallery }) {
   const { language } = useLanguage();
   const [currentPhotoIndex, setCurrentPhotoIndex] = useState(0);
   const photosLength = materials.materials.length;
   const currentPhoto = materials.materials[currentPhotoIndex];
 
-  const photoModal = useRef();
+  const photoModal = useRef<ModalHandle>(null);
+  if (!currentPhoto) return null;
 
-  const clickButton = (whichButton) => {
+  const clickButton = (whichButton: "left" | "right") => {
     if (whichButton === "left") {
       setCurrentPhotoIndex(
         (prevIndex) => (prevIndex - 1 + photosLength) % photosLength
@@ -25,7 +27,7 @@ export default function Category({ materials }) {
   };
 
   const openPhoto = () => {
-    photoModal.current.openModal();
+    photoModal.current?.openModal();
   };
 
   return (
@@ -46,7 +48,7 @@ export default function Category({ materials }) {
         />
         <div className={classes["category-item"]}>
           <img
-            onClick={() => openPhoto()}
+            onClick={openPhoto}
             className={classes.item}
             src={currentPhoto.imgUrl}
             alt={language === "PL" ? currentPhoto.altPL : currentPhoto.altEN}

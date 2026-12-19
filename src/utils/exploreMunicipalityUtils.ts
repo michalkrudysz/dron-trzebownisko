@@ -1,4 +1,15 @@
-export const filterLocations = (locations, selectedOption) => {
+import type { StylesConfig } from "react-select";
+import type { MunicipalityLocation } from "../../data/municipalityOfTrzebownisko";
+
+export interface LocationOption {
+  value: string;
+  label: MunicipalityLocation["name"];
+}
+
+export const filterLocations = (
+  locations: readonly MunicipalityLocation[],
+  selectedOption: LocationOption | null
+) => {
   if (selectedOption) {
     return locations.filter(
       (location) => location.name === selectedOption.label
@@ -7,11 +18,11 @@ export const filterLocations = (locations, selectedOption) => {
   return locations;
 };
 
-export const customSelectStyles = {
+export const customSelectStyles: StylesConfig<LocationOption, false> = {
   control: (provided, state) => ({
     ...provided,
     backgroundColor: "transparent",
-    borderColor: state.isFocused ? "#5096f2" : "#5096f2",
+    borderColor: "#5096f2",
     boxShadow: state.isFocused ? "0px" : "none",
     borderRadius: 0,
     cursor: "pointer",
@@ -33,7 +44,7 @@ export const customSelectStyles = {
   option: (provided, state) => ({
     ...provided,
     backgroundColor: state.isSelected ? "#3084F2" : "#586274e5",
-    color: state.isSelected ? "white" : "white",
+    color: "white",
     cursor: "pointer",
     fontWeight: 400,
     "&:hover": {
