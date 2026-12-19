@@ -16,7 +16,10 @@ test("persists the selected language and opens reference documents", async ({
   );
   expect(new Set(names).size).toBe(3);
 
-  await page.getByText("EN", { exact: true }).click();
+  await page.getByRole("button", { name: "EN – English" }).click();
+  await expect(
+    page.getByRole("button", { name: "PL – Polski" })
+  ).toHaveAttribute("lang", "pl");
   await expect(page.getByRole("heading", { name: /Hello!/ })).toBeVisible();
   await page.reload();
   await page.getByRole("link", { name: "References" }).click();
@@ -34,13 +37,18 @@ test("persists the selected language and opens reference documents", async ({
 test("navigates through the mobile menu", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  await page.getByAltText("Open menu").click();
-  await expect(page.getByAltText("Close menu")).toBeVisible();
+  const toggle = page.getByRole("button", { name: "Menu główne" });
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  await page.keyboard.press("Escape");
+  await expect(toggle).toBeFocused();
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await toggle.click();
   await page.getByRole("link", { name: "Referencje" }).click();
   await expect(
     page.getByRole("heading", { name: "Co piszą o mnie" })
   ).toBeVisible();
-  await expect(page.getByAltText("Open menu")).toBeVisible();
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
 });
 
 test("filters locations, opens a photo and resets the filter on navigation", async ({

@@ -38,8 +38,7 @@ export default function Header() {
       }
     }
 
-    document.addEventListener("pointerdown", closeOutside, { signal });
-    document.addEventListener("focusin", closeOutside, { signal });
+    document.addEventListener("click", closeOutside, { signal });
     document.addEventListener(
       "keydown",
       (event) => {
@@ -68,13 +67,19 @@ export default function Header() {
         className={classes.logo}
         onClick={() => setIsOpen(false)}
       >
-        <img src={logo} alt="Logo" width="872" height="298" />
+        <img
+          src={logo}
+          alt={`Dron Trzebownisko – ${content.home}`}
+          width="872"
+          height="298"
+        />
       </Link>
       <button
         type="button"
         className={classes.language}
         onClick={toggleLanguage}
-        aria-label={language === "PL" ? "English" : "Polski"}
+        lang={content.languageSwitch.toLowerCase()}
+        aria-label={language === "PL" ? "EN – English" : "PL – Polski"}
       >
         {content.languageSwitch}
       </button>
@@ -87,10 +92,7 @@ export default function Header() {
         aria-label={language === "PL" ? "Menu główne" : "Main menu"}
         onClick={() => setIsOpen((open) => !open)}
       >
-        <img
-          src={isOpen ? closeMenuIcon : menu}
-          alt={isOpen ? "Close menu" : "Open menu"}
-        />
+        <img src={isOpen ? closeMenuIcon : menu} alt="" />
       </button>
       <nav id="navigation" className={classes.menu}>
         {pages.map((page) => (

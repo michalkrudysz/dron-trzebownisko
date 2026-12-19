@@ -47,6 +47,26 @@ test("keeps the language and mobile navigation usable after resizing", async ({
   await expect(page.getByRole("combobox")).toBeVisible();
 });
 
+test("opens navigation above the page without swallowing the next click", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const menu = page.getByRole("button", { name: "Menu główne" });
+  await menu.click();
+  const navigation = page.getByRole("navigation");
+  const bottom = await navigation.evaluate(
+    (nav) => nav.getBoundingClientRect().bottom
+  );
+  const main = page.getByRole("main");
+  expect(
+    await main.evaluate((element) => element.getBoundingClientRect().top)
+  ).toBeGreaterThanOrEqual(bottom);
+  await main.getByRole("link", { name: "Portfolio" }).click();
+  await expect(page).toHaveURL(/\/portfolio$/);
+  await expect(navigation).toBeHidden();
+});
+
 test("centres the footer below all cards and keeps the welcome text readable", async ({
   page,
 }) => {
@@ -162,7 +182,7 @@ test("keeps a village filter through the menu and clears it without a reload", a
   await expect(village).toBeVisible();
   await expect(page.locator("ol > li")).toHaveCount(1);
   await expectNoOverflow(page);
-  await page.getByAltText("Open menu").click();
+  await page.getByRole("button", { name: "Menu główne" }).click();
   await page.keyboard.press("Escape");
   await expect(village).toBeVisible();
   await search.press("Backspace");

@@ -1,6 +1,4 @@
 .header {
-  position: relative;
-  z-index: 2;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto;
   grid-template-areas: "logo language toggle";
@@ -57,27 +55,18 @@
 }
 
 @container (width <= 64rem) {
-  .header:has(.toggle[aria-expanded="true"]) + main {
-    opacity: 0.2;
-    pointer-events: none;
-  }
-
   .toggle[aria-expanded="false"] + .menu {
     display: none;
   }
 
   .menu {
-    position: absolute;
-    top: 100%;
-    right: 0;
-    width: min(100%, 24rem);
+    grid-column: 1 / -1;
     display: grid;
     gap: 0.5rem;
     padding: 0.75rem;
     border-radius: 0.75rem;
     border: 1px solid var(--border);
     background: var(--panel);
-    box-shadow: 0 1rem 2rem #000b;
 
     a {
       padding-inline: 0.5rem;
@@ -87,12 +76,9 @@
   }
 }
 
-@media (height <= 30rem) {
-  @container (36rem <= width <= 64rem) {
-    .menu {
-      width: min(100%, 36rem);
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+@container (29rem <= width <= 64rem) {
+  .menu {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
