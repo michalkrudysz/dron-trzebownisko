@@ -7,7 +7,8 @@ DronTrzebownisko is an interactive web application showcasing drone photography,
 ## Technology Stack
 
 ### Core Technologies
-- **React 18** - JavaScript library for building user interfaces
+- **TypeScript 7** - Strict type checking for the application, content, tooling and tests
+- **React 18** - User interface components written in TSX
 - **React Router 6** - For client-side routing
 - **Vite** - Modern build tool and development server
 - **SCSS/Sass** - CSS preprocessor for styling
@@ -23,14 +24,15 @@ DronTrzebownisko is an interactive web application showcasing drone photography,
 - `react-window` - For efficient rendering of large lists
 
 ### Development Tools
-- **ESLint** - For static code analysis
+- **ESLint** and **typescript-eslint** - Type-aware linting and React checks
+- **Playwright** - Browser regression tests against a production build
 - **Sass** - For SCSS compilation
 - **File-loader** - For loading static assets
 
 ## Project Structure
 
 ```
-drontrzebownisko/
+dron-trzebownisko/
 │
 ├── public/              # Public static assets
 ├── src/                 # Source code
@@ -39,16 +41,18 @@ drontrzebownisko/
 │   ├── pages/           # Page components
 │   ├── store/           # State management
 │   │   └── language/    # Language context
+│   ├── types/           # Shared UI types
 │   ├── utils/           # Utility functions
-│   └── main.jsx         # Application entry point
+│   └── main.tsx         # Application entry point
 │
-├── data/                # Content data files
+├── data/                # Typed content and data models
+├── tests/               # Playwright tests
 └── docs/                # Documentation and assets
 ```
 
 ## Features
 
-- **Dynamic References** - Homepage displays rotating references every three seconds, clickable for detailed view in modals
+- **Dynamic References** - The homepage rotates three references every 2.5 seconds. Click one to open its document.
 - **Language Switching** - Toggle between Polish and English interfaces with localStorage persistence
 - **Custom Video Players** - Feature-rich video players with play/pause, timeline scrubbing, skip controls, and progress tracking
 - **Location-based Content Filtering** - Filter photo gallery by specific locations
@@ -82,20 +86,21 @@ drontrzebownisko/
 ## Installation and Setup
 
 ### Prerequisites
-- Node.js (v16.x or later recommended)
-- npm (v8.x or later recommended)
+
+The project has been tested with Node.js 24 LTS and npm 11.
 
 ### Installation Steps
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/drontrzebownisko.git
-   cd drontrzebownisko
+   git clone https://github.com/michalkrudysz/dron-trzebownisko.git
+   cd dron-trzebownisko
+   git switch dev
    ```
 
 2. **Install dependencies**
    ```bash
-   npm install
+   npm ci
    ```
 
 3. **Start development server**
@@ -120,17 +125,40 @@ drontrzebownisko/
 ### Available Scripts
 
 - `npm run dev` - Start development server
-- `npm run build` - Build production version
-- `npm run lint` - Run ESLint for code quality checks
+- `npm run typecheck` - Check the browser and tooling projects with `tsc -b`
+- `npm run build` - Type-check both projects and bundle the app with Vite
+- `npm run lint` - Run type-aware ESLint checks with zero warnings allowed
+- `npm test` - Build the app and run browser regression tests
 - `npm run preview` - Preview production build
+
+### TypeScript conventions
+
+`tsconfig.app.json` covers `src/` and `data/`. `tsconfig.node.json` covers the tool configuration files and browser tests. Both inherit `strict`, `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes` from `tsconfig.json`.
+
+The browser project uses `skipLibCheck` because React Router 6.23.1 has conflicting declarations for optional route properties. TypeScript still checks how application code uses those types.
+
+Use `T[]` or `readonly T[]` for arrays and narrow unions before accessing variant-specific fields. For example, `UserAnswer` is `string | null`, where `null` records a skipped question. ESLint rejects type assertions, non-null assertions and explicit `any`.
+
+The [TypeScript compatibility setup](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-6-0) gives `tsc` the TypeScript 7 compiler and provides the TypeScript 6 API to [typescript-eslint](https://typescript-eslint.io/users/dependency-versions/).
+
+### Browser tests
+
+Install the Chromium headless shell once after `npm ci`, then run the suite.
+
+```bash
+npx playwright install --only-shell chromium
+npm test
+```
+
+Playwright starts its own preview server on `127.0.0.1:4173`. Leave that port free. The tests cover language persistence, references, mobile navigation, location filtering, photo and video controls, and timed quiz scoring.
 
 ### Content Management
 
-All application content is stored in JavaScript files in the `data/` directory. To update text, images, videos, or other content, modify these files directly.
+Edit the TypeScript modules in `data/` to update content and media imports. Run `npm run typecheck` after changing a data structure. The first entry in each quiz answer list is the correct choice.
 
 ### Adding Translations
 
-The application uses a language context system defined in `src/store/language/languageContext.jsx`. Components access the current language using the `useLanguage()` hook.
+The `Language` union in `data/language.ts` defines the supported language codes. Provide both Polish and English entries in localized content. `src/store/language/LanguageProvider.tsx` persists the language. Components read it with `useLanguage()` from `src/store/language/languageContext.ts`.
 
 ### Component Structure
 
