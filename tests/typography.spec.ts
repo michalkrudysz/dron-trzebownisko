@@ -22,6 +22,44 @@ test("binds short words, initials and units without joining unrelated words", ()
   }
 });
 
+test("keeps the full village name visible at double text size", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto("/discover");
+  await page.addStyleTag({ content: "html { font-size: 200% }" });
+  const search = page.getByRole("combobox");
+  await search.fill("Trzebownisko");
+  await page.getByRole("option", { name: "Trzebownisko" }).click();
+  const value = page.locator(".village__single-value");
+  await expect(value).toHaveText("Trzebownisko");
+  expect(await value.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(
+    true
+  );
+  await expectJoinedWords(value);
+});
+
+test("keeps the countdown and unit together with extra text spacing", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 568, height: 320 });
+  await page.clock.install();
+  await page.goto("/quiz");
+  await expect(page.getByRole("progressbar")).toBeVisible();
+  await page.addStyleTag({
+    content:
+      "body * { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important }",
+  });
+  const countdown = page.getByText(/^10\s+s$/);
+  await expect(countdown).toBeVisible();
+  const lines = await countdown.evaluate((el) => {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    return new Set(Array.from(range.getClientRects(), (rect) => rect.top)).size;
+  });
+  expect(lines).toBe(1);
+});
+
 for (const language of ["PL", "EN"]) {
   test(
     "keeps short words on the same line as their neighbours in " + language,
@@ -45,7 +83,9 @@ for (const language of ["PL", "EN"]) {
           [1148, 992, 100],
           [844, 390, 100],
           [390, 844, 100],
+          [320, 568, 150],
           [320, 568, 200],
+          [568, 320, 200],
         ] satisfies [number, number, number][]) {
           await page.setViewportSize({ width, height });
           await page.evaluate(async (percent) => {

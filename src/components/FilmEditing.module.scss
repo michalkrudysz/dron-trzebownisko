@@ -48,6 +48,13 @@
   font-size: clamp(1rem, 1.55vw, 1.125rem);
 }
 
+@container (width < 12rem) {
+  .editing ul {
+    padding-inline-start: 0;
+    list-style-position: inside;
+  }
+}
+
 @container (width >= 42rem) {
   .clips {
     grid-template-columns: repeat(2, minmax(0, 1fr));

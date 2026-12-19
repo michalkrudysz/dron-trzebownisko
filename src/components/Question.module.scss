@@ -38,6 +38,7 @@
   span {
     text-align: end;
     width: 2.75rem;
+    min-width: max-content;
   }
 
   progress {
@@ -138,6 +139,16 @@
       font-size: 1rem;
       min-height: 2.75rem;
       padding-block: 0.4rem;
+    }
+  }
+}
+
+@container (width < 18rem) {
+  .answers button {
+    padding-inline: 1.15rem 0.3rem;
+
+    span {
+      left: 0.15rem;
     }
   }
 }

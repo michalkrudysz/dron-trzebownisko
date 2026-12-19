@@ -117,6 +117,27 @@
     height: 2.75rem;
   }
 
+  @container (width < 18rem) {
+    :global(.village__value-container) {
+      padding-left: 0.375rem;
+      flex-basis: min(100%, 6.625rem);
+    }
+
+    :global(.village__single-value),
+    :global(.village__placeholder) {
+      white-space: normal;
+    }
+
+    :global(.village__indicators) {
+      margin-left: auto;
+    }
+
+    :global(.village__indicator) {
+      width: 44px;
+      height: 44px;
+    }
+  }
+
   :global(.village__menu) {
     margin-block: 0.375rem;
     background: #101e30;

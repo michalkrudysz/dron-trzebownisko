@@ -67,6 +67,23 @@
   }
 }
 
+@container (width < 18rem) {
+  .card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.45rem;
+    padding-inline: 2.5vw;
+  }
+
+  .avatar {
+    width: 2.25rem;
+    justify-self: center;
+  }
+
+  .company {
+    text-align: center;
+  }
+}
+
 .document {
   max-width: 100%;
   cursor: zoom-in;

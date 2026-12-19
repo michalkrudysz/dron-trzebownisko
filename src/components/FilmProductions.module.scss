@@ -30,6 +30,12 @@
   font-weight: 600;
 }
 
+@container (width < 12rem) {
+  .production h3 {
+    padding-inline: 0.375em;
+  }
+}
+
 @container (width >= 58rem) {
   .production {
     grid-template-columns: repeat(2, minmax(0, 1fr));

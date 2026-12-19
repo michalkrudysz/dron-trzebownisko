@@ -40,6 +40,7 @@
 }
 
 .caption {
+  container-type: inline-size;
   padding: clamp(1rem, 3vw, 2rem);
   overflow-wrap: anywhere;
   color: #e0e7f1;
@@ -48,6 +49,10 @@
   h2 {
     color: #fff;
     font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+
+    @container (width < 10rem) {
+      font-size: clamp(1.0625rem, 12.5cqi, 1.25rem);
+    }
   }
 
   h3 {
@@ -64,10 +69,6 @@
 @media (width <= 28rem) {
   .caption {
     padding-inline: clamp(10px, 4vw, 16px);
-
-    h2 {
-      font-size: clamp(1rem, 6.25vw, 1.25rem);
-    }
   }
 }
 
