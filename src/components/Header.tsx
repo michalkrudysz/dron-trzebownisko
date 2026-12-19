@@ -100,7 +100,7 @@ export default function Header() {
             className={
               (page === "discover" ? linkStyles.primary : linkStyles.link) ?? ""
             }
-            reloadDocument
+            onClick={() => setIsOpen(false)}
           >
             {content[page]}
           </NavLink>

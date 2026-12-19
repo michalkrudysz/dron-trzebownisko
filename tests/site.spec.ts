@@ -172,3 +172,25 @@ test("scores correct, incorrect and timed-out answers and restarts the quiz", as
   await page.clock.resume();
   await expect(first).toBeVisible();
 });
+
+test("keeps the language during navigation when storage is blocked", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "localStorage", {
+      get() {
+        throw new DOMException("Storage blocked", "SecurityError");
+      },
+    });
+  });
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "English" }).click();
+  const menu = page.getByRole("button", { name: "Main menu" });
+  await menu.click();
+  await page.getByRole("link", { name: "References" }).click();
+  await expect(page).toHaveURL(/\/references$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(menu).toHaveAttribute("aria-expanded", "false");
+  await expect(page.getByRole("main")).toBeFocused();
+});
