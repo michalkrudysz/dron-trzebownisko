@@ -110,6 +110,9 @@ test("centres the footer below all cards and keeps the welcome text readable", a
 
   for (const [width, height] of [
     [1148, 992],
+    [1440, 900],
+    [1280, 800],
+    [1366, 768],
     [1280, 720],
     [1518, 700],
     [1366, 625],
@@ -127,7 +130,8 @@ test("centres the footer below all cards and keeps the welcome text readable", a
     if (width >= 1100)
       expect(footer.y + footer.height).toBeLessThanOrEqual(height + 1);
     const cards = page.getByRole("listitem").locator("img");
-    await expect(cards).toHaveCount(3);
+    // A tall two-column window has room for a fourth card.
+    await expect(cards).toHaveCount(width >= 1100 && height >= 768 ? 4 : 3);
     if (width >= 1100) {
       const first = await bounds(cards.first().locator("../.."));
       const second = await bounds(cards.nth(1).locator("../.."));
@@ -290,7 +294,7 @@ test("loads reference scans on demand and respects reduced motion", async ({
   });
   await page.goto("/");
   const cards = page.getByRole("listitem").locator("strong");
-  await expect(cards).toHaveCount(3);
+  await expect(cards).toHaveCount(4);
   const original = await cards.allTextContents();
   await page.clock.runFor(10000);
   await expect(cards).toHaveText(original);
@@ -391,6 +395,64 @@ test("steps the home references through one queue until a card is focused", asyn
   // Another step would start within a frame.
   await page.waitForTimeout(250);
   await expect(cards).toHaveText(inView(steps));
+});
+
+test("turns four home references in a circle on a tall desktop window", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.clock.install();
+  await page.goto("/");
+  const cards = page.getByRole("listitem").locator("strong");
+  await expect(cards).toHaveCount(4);
+  const queue = await page.locator("main li strong").allTextContents();
+  const size = queue.length;
+  const inView = (steps: number) =>
+    [0, 1, 2, 3].map((place) => queue.at((place - steps) % size) ?? "");
+  await page.clock.pauseAt(
+    new Date(await page.evaluate(() => Date.now() + 500))
+  );
+  const supported = await page.evaluate(() => "startViewTransition" in document);
+  if (supported)
+    await page.addStyleTag({
+      content:
+        "::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-play-state: paused !important; }",
+    });
+  await page.clock.runFor(5000);
+  await expect(cards).toHaveText(inView(1));
+  // Three cards step down and one image carries the last place back to the
+  // first, where the next reference takes over.
+  if (supported)
+    await expect
+      .poll(() =>
+        page.evaluate(() => [
+          ...new Set(
+            document
+              .getAnimations()
+              .flatMap(({ effect }) =>
+                effect instanceof KeyframeEffect && effect.pseudoElement
+                  ? [effect.pseudoElement]
+                  : []
+              )
+          ),
+        ].sort())
+      )
+      .toEqual([
+        "::view-transition-group(reference-0)",
+        "::view-transition-group(reference-1)",
+        "::view-transition-group(reference-2)",
+        "::view-transition-group(reference-wrap)",
+        "::view-transition-new(reference-wrap)",
+        "::view-transition-old(reference-wrap)",
+      ]);
+  for (let steps = 2; steps <= size; steps++) {
+    await page.clock.runFor(5000);
+    await expect(cards).toHaveText(inView(steps));
+  }
+
+  // A low window goes back to three cards.
+  await page.setViewportSize({ width: 1366, height: 625 });
+  await expect(cards).toHaveCount(3);
 });
 
 test("keeps a village filter through the menu and clears it without a reload", async ({

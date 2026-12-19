@@ -227,7 +227,7 @@ test("loads all eight logos before the first rotation", async ({ page }) => {
       (images) => new Set(images.map((image) => image.getAttribute("src"))).size
     );
   expect(loaded).toBe(8);
-  await expect(page.getByRole("main").getByRole("button")).toHaveCount(3);
+  await expect(page.getByRole("main").getByRole("button")).toHaveCount(4);
 });
 
 test("waits for the currently selected responsive image after rotation", async ({

@@ -11,9 +11,9 @@ test("persists the selected language and opens reference documents", async ({
   await page.goto("/");
   await expect(page.getByRole("heading", { name: /Cześć!/ })).toBeVisible();
   const cards = page.getByRole("main").getByRole("button");
-  await expect(cards.locator("img")).toHaveCount(3);
+  await expect(cards.locator("img")).toHaveCount(4);
   const names = await cards.locator("strong").allTextContents();
-  expect(new Set(names).size).toBe(3);
+  expect(new Set(names).size).toBe(4);
 
   await page.getByRole("button", { name: "EN – English" }).click();
   await expect(

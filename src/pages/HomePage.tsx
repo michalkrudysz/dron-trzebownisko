@@ -18,10 +18,35 @@ function advance(queue: readonly Reference[]) {
   return [...queue.slice(-1), ...queue.slice(0, -1)];
 }
 
-const inView = 3;
 // Every turning card shares one transition class; the arriving card adds its own.
 const turning = classes.turning ?? "none";
 const arriving = `${turning} ${classes.arriving ?? ""}`;
+const wrapping = classes.wrapping ?? "none";
+
+// Names the cards that take part in a turn. Three cards in view turn with the
+// next one, which waits under the first. Four cards turn in a circle.
+function transitionStyle(
+  id: number,
+  place: number,
+  count: number,
+  inView: number,
+  wrapped: boolean
+) {
+  const own = { viewTransitionName: `reference-${id}` };
+  if (inView > 3) {
+    if (place === (wrapped ? 0 : inView - 1))
+      return {
+        viewTransitionName: "reference-wrap",
+        viewTransitionClass: wrapping,
+      };
+    return place < inView
+      ? { ...own, viewTransitionClass: turning }
+      : undefined;
+  }
+  return place < inView || place === count - 1
+    ? { ...own, viewTransitionClass: place === 0 ? arriving : turning }
+    : undefined;
+}
 
 export default function HomePage() {
   const { language } = useLanguage();
@@ -29,6 +54,12 @@ export default function HomePage() {
   const [description, closing] = content.description;
   const [references, setReferences] = useState(REFERENCES);
   const [stopped, setStopped] = useState(false);
+  // The stylesheet decides how many cards a window shows: three, or four in
+  // a tall two-column window. With four the carousel closes into a circle:
+  // the last place and the first share one transition name around a turn,
+  // so the card travels back to the top and gives way to the next reference.
+  const [inView, setInView] = useState(3);
+  const [wrapped, setWrapped] = useState(false);
   const active = usePageStatus() === "ready";
   const cards = useRef<HTMLUListElement>(null);
 
@@ -44,7 +75,14 @@ export default function HomePage() {
         list.matches(":hover")
       )
         return;
-      const step = () => setReferences(advance);
+      const shown =
+        Number(getComputedStyle(list).getPropertyValue("--in-view")) || 3;
+      const circle = shown > 3;
+      const step = () => {
+        setReferences(advance);
+        setWrapped(circle);
+      };
+      flushSync(() => setInView(shown));
       if (!("startViewTransition" in document)) {
         step();
         return;
@@ -64,9 +102,9 @@ export default function HomePage() {
       }
       // The browser moves the named cards to their new places. A transition
       // can be skipped, for example when the window is resized.
-      document
-        .startViewTransition(() => flushSync(step))
-        .ready.catch(() => undefined);
+      const transition = document.startViewTransition(() => flushSync(step));
+      transition.ready.catch(() => undefined);
+      void transition.finished.then(() => setWrapped(false));
     }, 5000);
     return () => {
       clearInterval(interval);
@@ -111,16 +149,13 @@ export default function HomePage() {
             {references.map((reference, place) => (
               <li
                 key={reference.id}
-                // The carousel turns four cards at a time: the three in view
-                // and the next one, which waits under the first.
-                style={
-                  place < inView || place === references.length - 1
-                    ? {
-                        viewTransitionName: `reference-${reference.id}`,
-                        viewTransitionClass: place === 0 ? arriving : turning,
-                      }
-                    : undefined
-                }
+                style={transitionStyle(
+                  reference.id,
+                  place,
+                  references.length,
+                  inView,
+                  wrapped
+                )}
               >
                 <ReferenceBox reference={reference} />
               </li>
