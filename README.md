@@ -43,7 +43,9 @@ On Apache, enable `mod_rewrite` and allow `FileInfo` overrides. With `mod_header
 | [data](data) | Typed copy, media imports, sources and quiz questions |
 | [tests](tests) | Playwright scenarios for the production bundle |
 
-The loading screen is part of the initial HTML. Each route waits for its styles, fonts and decoded images, including the last gallery thumbnail. All eight home logos and the five quiz images are ready before the rotation or timer starts. A slow connection exposes a reload link. A failed asset or page module offers a retry. Full-resolution photos, scans and films load on request.
+Every page ends with the same [responsive footer](src/components/_footer.scss). The loading screen uses those styles too. Vite includes the [loading screen initializer](src/prepareLoadingScreen.ts) in the initial HTML so the saved language and current year appear before the main script arrives.
+
+Each route waits for its styles, fonts and decoded images, including the last gallery thumbnail. If a font fails, the browser uses the system font. All eight home logos and the five quiz images are ready before the rotation or timer starts. A slow connection exposes a reload link. If a page module fails or an image has no working fallback, visitors can retry. Full-resolution photos, scans and films load on request.
 
 Home shows three references at a time. They rotate automatically every 2.5 seconds. Hovering holds the current set. Focusing or pressing a card stops rotation for the rest of the visit to that page. The site respects the system preference for reduced motion. The quiz offers ten seconds per question at [the timed route](http://localhost:5173/quiz) and no time limit at [the untimed route](http://localhost:5173/quiz?timer=off). Opening the mobile menu pauses the countdown until the question is visible again.
 

@@ -53,8 +53,39 @@ test("shows the loader before startup and waits for fonts and offscreen photos",
   await expectLoading(page);
   font.release();
   await expectReady(page);
+  expect(
+    await page.evaluate(() =>
+      Array.from(document.fonts).some(
+        (font) =>
+          font.family.includes("Barlow") &&
+          font.weight === "700" &&
+          font.status === "loaded"
+      )
+    )
+  ).toBe(true);
   await expect(page.locator("main ul li button img")).toHaveCount(50);
   expect(originals).toEqual([]);
+});
+
+test("keeps the home page usable if the web fonts fail", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.route(/\.ttf$/, (route) => route.abort());
+  await page.goto("/");
+  await expectReady(page);
+  expect(
+    await page.evaluate(() =>
+      Array.from(document.fonts).some(
+        (font) => font.family.includes("Barlow") && font.status === "error"
+      )
+    )
+  ).toBe(true);
+  await expect(page.getByRole("heading", { name: /Cześć!/ })).toBeVisible();
+  const footer = page.getByRole("contentinfo");
+  await footer.scrollIntoViewIfNeeded();
+  await expect(footer).toBeInViewport({ ratio: 1 });
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth)
+  ).toBeLessThanOrEqual(390);
 });
 
 test("respects saved English before the application script arrives", async ({
