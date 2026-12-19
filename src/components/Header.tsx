@@ -20,48 +20,32 @@ export default function Header() {
   const { language, toggleLanguage } = useLanguage();
   const content = NAVIGATION_CONTENT[language];
   const [isOpen, setIsOpen] = useState(false);
-  const header = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!isOpen) return;
 
-    const controller = new AbortController();
-    const { signal } = controller;
-
-    function closeOutside(event: Event) {
-      if (
-        event.target instanceof Node &&
-        !header.current?.contains(event.target)
-      ) {
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
         setIsOpen(false);
+        toggle.current?.focus();
       }
     }
 
-    document.addEventListener("click", closeOutside, { signal });
-    document.addEventListener(
-      "keydown",
-      (event) => {
-        if (event.key === "Escape") {
-          setIsOpen(false);
-          toggle.current?.focus();
-        }
-      },
-      { signal }
-    );
+    document.addEventListener("keydown", closeOnEscape);
     const observer = new ResizeObserver(() => {
       if (!toggle.current?.offsetWidth) setIsOpen(false);
     });
     if (toggle.current) observer.observe(toggle.current);
 
     return () => {
-      controller.abort();
+      document.removeEventListener("keydown", closeOnEscape);
       observer.disconnect();
     };
   }, [isOpen]);
 
   return (
-    <header className={classes.header} ref={header}>
+    <header className={classes.header}>
       <Link
         to={paths.home}
         className={classes.logo}

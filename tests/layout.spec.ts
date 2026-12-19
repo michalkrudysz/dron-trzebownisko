@@ -47,23 +47,46 @@ test("keeps the language and mobile navigation usable after resizing", async ({
   await expect(page.getByRole("combobox")).toBeVisible();
 });
 
-test("opens navigation above the page without swallowing the next click", async ({
+test("slides the mobile menu in from the right without shifting the header", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
   const menu = page.getByRole("button", { name: "Menu główne" });
+  await expect(menu).toBeVisible();
+  const original = await bounds(menu);
+  await page.addStyleTag({
+    content: "#navigation { animation-play-state: paused; }",
+  });
   await menu.click();
   const navigation = page.getByRole("navigation");
-  const bottom = await navigation.evaluate(
-    (nav) => nav.getBoundingClientRect().bottom
-  );
-  const main = page.getByRole("main");
-  expect(
-    await main.evaluate((element) => element.getBoundingClientRect().top)
-  ).toBeGreaterThanOrEqual(bottom);
-  await main.getByRole("link", { name: "Portfolio" }).click();
+  await expect(page.locator("main")).toBeHidden();
+  expect(await bounds(menu)).toEqual(original);
+  const slide = await navigation.evaluate((nav) => {
+    const [animation] = nav.getAnimations();
+    if (!animation?.effect) throw new Error("Missing menu animation");
+    const { duration } = animation.effect.getTiming();
+    const offsets = [0, 250, 500].map((time) => {
+      animation.currentTime = time;
+      return Math.round(nav.getBoundingClientRect().left);
+    });
+    return { duration, offsets };
+  });
+  expect(slide).toEqual({ duration: 500, offsets: [390, 123, 0] });
+  await expectNoOverflow(page);
+  await navigation.getByRole("link", { name: "Portfolio" }).click();
   await expect(page).toHaveURL(/\/portfolio$/);
+  await expect(navigation).toBeHidden();
+  await expect(page.getByRole("main")).toBeVisible();
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await menu.click();
+  await expect(navigation).toBeInViewport({ ratio: 1 });
+  expect(await navigation.evaluate((nav) => nav.getAnimations().length)).toBe(
+    0
+  );
+  await menu.click();
   await expect(navigation).toBeHidden();
 });
 
