@@ -20,7 +20,8 @@
   border-radius: 0.75rem;
   background: var(--panel);
 
-  img {
+  img,
+  .retry {
     display: block;
     width: 100%;
     height: auto;
@@ -28,6 +29,14 @@
     object-fit: contain;
     background: #070b10 center / contain no-repeat;
   }
+}
+
+.retry {
+  aspect-ratio: 16 / 9;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  outline-offset: -4px;
 }
 
 .caption {
@@ -68,7 +77,8 @@
     grid-template-columns: minmax(0, 1.8fr) minmax(min(17rem, 55%), 1fr);
     align-items: center;
 
-    img {
+    img,
+    .retry {
       position: sticky;
       top: 0;
       align-self: start;

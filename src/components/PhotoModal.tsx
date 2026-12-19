@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { previewSources } from "../utils/previewSources";
 import { usePhotoNavigation } from "../utils/usePhotoNavigation";
 import PhotoControls from "./PhotoControls";
@@ -14,6 +14,84 @@ type PhotoModalProps = {
   preview: string;
   onDismiss: (index: number) => void;
 };
+
+type ViewerImageProps = {
+  src: string;
+  alt: string;
+  preview: string | undefined;
+  initial: boolean;
+};
+
+function ViewerImage({ src, alt, preview, initial }: ViewerImageProps) {
+  const ref = useRef<HTMLImageElement>(null);
+  const [failed, setFailed] = useState(false);
+  const { language } = useLanguage();
+
+  useLayoutEffect(() => {
+    const image = ref.current;
+    if (!image) return;
+
+    // Show the cached thumbnail immediately. A burst of swipes only needs
+    // the original of the slide the visitor stops on.
+    let timer: number | undefined;
+    let originalRequested = false;
+    const showOriginal = () => {
+      originalRequested = true;
+      image.src = src;
+    };
+    image.onerror = () => {
+      if (!originalRequested) {
+        clearTimeout(timer);
+        showOriginal();
+      } else if (
+        preview &&
+        image.getAttribute("src") === src &&
+        image.src !== preview
+      ) {
+        image.src = preview;
+      } else {
+        setFailed(true);
+      }
+    };
+    if (preview && !initial) {
+      image.src = preview;
+      timer = window.setTimeout(showOriginal, 180);
+    } else {
+      showOriginal();
+    }
+
+    return () => {
+      clearTimeout(timer);
+      image.onerror = null;
+      image.removeAttribute("src");
+    };
+  }, [src, preview, initial, failed]);
+
+  if (failed) {
+    return (
+      <button
+        type="button"
+        className={classes.retry}
+        onClick={(event) => {
+          event.currentTarget.closest("figure")?.focus({ preventScroll: true });
+          setFailed(false);
+        }}
+      >
+        {language === "PL" ? "Wczytaj zdjęcie ponownie" : "Reload photo"}
+      </button>
+    );
+  }
+
+  return (
+    <img
+      ref={ref}
+      width="1920"
+      height="1080"
+      alt={alt}
+      style={{ backgroundImage: preview ? `url("${preview}")` : undefined }}
+    />
+  );
+}
 
 export default function PhotoModal({
   photos,
@@ -48,8 +126,12 @@ export default function PhotoModal({
       onDismiss={() => onDismiss(index)}
       onKeyDown={(event) => {
         onKeyDown(event);
-        if (event.defaultPrevented && event.target instanceof HTMLAnchorElement)
-          figure.current?.focus({ preventScroll: true });
+        if (
+          event.defaultPrevented &&
+          event.target instanceof Node &&
+          figure.current?.contains(event.target)
+        )
+          figure.current.focus({ preventScroll: true });
       }}
     >
       <div className={classes.viewer}>
@@ -60,23 +142,12 @@ export default function PhotoModal({
           aria-label={title}
           {...swipe}
         >
-          <img
+          <ViewerImage
             key={photo.src}
-            width="1920"
-            height="1080"
-            style={{
-              backgroundImage: fallback ? `url("${fallback}")` : undefined,
-            }}
             src={photo.src}
             alt={title}
-            onError={({ currentTarget }) => {
-              if (
-                fallback &&
-                currentTarget.getAttribute("src") === photo.src &&
-                currentTarget.src !== fallback
-              )
-                currentTarget.src = fallback;
-            }}
+            preview={fallback}
+            initial={index === startIndex}
           />
           <figcaption className={classes.caption}>
             <h2>{title}</h2>

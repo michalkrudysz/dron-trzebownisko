@@ -243,3 +243,36 @@ test("uses originals when responsive previews are unavailable", async ({
     expect(fallback).toBe(true);
   }
 });
+
+test("loads only the last original after a burst of navigation", async ({
+  page,
+}) => {
+  await page.clock.install();
+  await page.goto("/portfolio");
+  await page
+    .locator("main section")
+    .first()
+    .locator("button[aria-haspopup=dialog]")
+    .press("Enter");
+  const dialog = page.getByRole("dialog");
+  const image = dialog.locator("figure img");
+  await expect(image).toHaveJSProperty("naturalWidth", 1920);
+  await page.clock.pauseAt(
+    new Date(await page.evaluate(() => Date.now() + 200))
+  );
+  const requests: string[] = [];
+  page.on("request", (request) => {
+    if (request.url().endsWith(".png")) requests.push(request.url());
+  });
+  for (let n = 0; n < 8; n++) {
+    await page.keyboard.press("ArrowRight");
+    await page.clock.runFor(90);
+  }
+  await expect(dialog.locator("[aria-live]")).toHaveText("9 / 50");
+  await expect(image).toHaveAttribute("src", /baltic-sea-2021-3-.*\.webp$/);
+  expect(requests).toEqual([]);
+  await page.clock.runFor(120);
+  await expect(image).toHaveJSProperty("naturalWidth", 1920);
+  expect(requests).toHaveLength(1);
+  expect(requests[0]).toMatch(/baltic-sea-2021-3-.*\.png$/);
+});
