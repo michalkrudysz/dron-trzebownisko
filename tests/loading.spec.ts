@@ -225,10 +225,20 @@ test("waits for the currently selected responsive image after rotation", async (
   const portrait = { width: 390, height: 844 },
     landscape = { width: 844, height: 390 };
   await page.setViewportSize(portrait);
-  const variants = await holdRequests(page, /cyprus-2019-2-.*\.webp$/);
+  const last = await holdRequests(page, /zakrzowek-2019-2-.*\.webp$/);
   const originals = watchOriginals(page);
   await page.goto("/portfolio", { waitUntil: "domcontentloaded" });
-  await variants.requested;
+  await last.requested;
+  const featured = page.locator("main img[sizes]").first();
+  const thumbnail = await page
+    .locator("main ul li button img")
+    .first()
+    .evaluate(async (img) => {
+      if (!(img instanceof HTMLImageElement))
+        throw new Error("Missing thumbnail");
+      await img.decode();
+      return img.currentSrc;
+    });
   for (const viewport of [landscape, portrait, landscape]) {
     await page.setViewportSize(viewport);
     await page.evaluate(async () => {
@@ -236,9 +246,22 @@ test("waits for the currently selected responsive image after rotation", async (
       await new Promise(requestAnimationFrame);
     });
     await expectLoading(page);
+    await expect(featured).toHaveJSProperty("currentSrc", thumbnail);
   }
-  variants.release();
+
+  const larger = await holdRequests(page, /cyprus-2019-2-.*\.webp$/);
+  await page.setViewportSize({ width: 1280, height: 720 });
+  const selected = (await larger.requested).url();
+  expect(selected).not.toBe(thumbnail);
+  last.release();
+  await expect(page.locator("main ul li button img").last()).toHaveJSProperty(
+    "naturalWidth",
+    512
+  );
+  await expectLoading(page);
+  larger.release();
   await expectReady(page);
+  await expect(featured).toHaveJSProperty("currentSrc", selected);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Portfolio");
   expect(originals).toEqual([]);
 });
