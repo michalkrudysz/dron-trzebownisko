@@ -813,24 +813,69 @@ export const portfolioPhotos: readonly Photo[] = [
   },
   {
     src: tadeuszMazowieckiBridge2017,
-    alt: { PL: "Wyspa Yeronissos Cypr", EN: "Yeronissos Island Cyprus" },
+    alt: {
+      PL: "Most im. Tadeusza Mazowieckiego w Rzeszowie o zmierzchu z lotu ptaka",
+      EN: "Aerial view of Tadeusz Mazowiecki Bridge in Rzeszów at dusk",
+    },
     year: 2019,
-    info: { PL: "Andrzej był tutaj", EN: "Andrzej was here" },
-    sources: cyprusSources,
+    info: {
+      PL: "Na północy Rzeszowa droga z ulicy Załęskiej do Lubelskiej biegnie jednym mostem nad zbiornikiem elektrociepłowni, Wisłokiem i ulicą Wioślarską.",
+      EN: "In northern Rzeszów, a single bridge carries the road from Załęska Street to Lubelska Street over the power plant’s reservoir, the Wisłok River and Wioślarska Street.",
+    },
+    sources: [
+      {
+        label: "INKO Consulting",
+        url: "https://inkoconsulting.pl/realizacje/most-im-tadeusza-mazowieckiego-na-rzece-wislok/",
+      },
+      {
+        label: "Biuletyn Informacji Publicznej Miasta Rzeszowa",
+        url: "https://bip.erzeszow.pl/332-wspolne-projekty-gminnych-jednostek-budzetowych-dofinansowane-ze-zrodel-zewnetrznych/4238-program-operacyjny-rozwoj-polski-wschodniej-2007-2013/4537-poprawa-funkcjonowania-komunikacji-publicznej-w-centrum-rzeszowa-poprzez-ograniczenie-ruchu-tranzytowego-i-wprowadzenie-strefy-platnego-parkowania.html",
+      },
+    ],
   },
   {
     src: tadeuszMazowieckiBridge20172,
-    alt: { PL: "Wyspa Yeronissos Cypr", EN: "Yeronissos Island Cyprus" },
+    alt: {
+      PL: "Pylon i wanty Mostu im. Tadeusza Mazowieckiego w Rzeszowie o zmierzchu",
+      EN: "Pylon and stay cables of the Tadeusz Mazowiecki Bridge in Rzeszów at dusk",
+    },
     year: 2019,
-    info: { PL: "Andrzej był tutaj", EN: "Andrzej was here" },
-    sources: cyprusSources,
+    info: {
+      PL: "Z jednego pylonu rozchodzą się wachlarzowo 64 wanty podtrzymujące pomost. Razem mają 9,4 km długości.",
+      EN: "A total of 64 stay cables fan out from a single pylon to support the bridge deck. Together they measure 9.4 km.",
+    },
+    sources: [
+      {
+        label: "Polski Związek Inżynierów i Techników Budownictwa · PDF 36",
+        url: "https://budowaroku.pl/pdf/Budowa_Roku_2015_katalog.pdf#page=36",
+      },
+      {
+        label: "PORR",
+        url: "https://www.porr-group.com/pl/projekte/szczegoly/most-im-tadeusza-mazowieckiego-rzeszow",
+      },
+    ],
   },
   {
     src: tadeuszMazowieckiBridge2018,
-    alt: { PL: "Wyspa Yeronissos Cypr", EN: "Yeronissos Island Cyprus" },
+    alt: {
+      PL: "Światła Mostu im. Tadeusza Mazowieckiego w Rzeszowie odbite w wodzie",
+      EN: "Lights of the Tadeusz Mazowiecki Bridge in Rzeszów reflected in the water",
+    },
     year: 2019,
-    info: { PL: "Andrzej był tutaj", EN: "Andrzej was here" },
-    sources: cyprusSources,
+    info: {
+      PL: "Jasną linię, która odbija się w wodzie, tworzą skierowane w dół lampy LED wbudowane w balustrady mostu.",
+      EN: "Downward-facing LEDs built into the bridge railings create the bright line reflected in the water.",
+    },
+    sources: [
+      {
+        label: "Gazeta Wyborcza Rzeszów",
+        url: "https://rzeszow.wyborcza.pl/rzeszow/56,34962,18977970,rzeszow-ma-nowy-most-inwestycja-za-ponad-184-mln-zl-gotowa.html",
+      },
+      {
+        label: "Miejski Zarząd Dróg w Rzeszowie",
+        url: "https://mzd.erzeszow.pl/investment/most-mazowieckiego-od-ul-zaleskiej-do-ul-lubelskiej/",
+      },
+    ],
   },
   {
     src: mountains2018,
