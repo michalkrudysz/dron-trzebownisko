@@ -9,7 +9,7 @@ type ScanState = "closed" | "loading" | "ready" | "failed";
 
 export default function ReferenceBox({ reference }: { reference: Reference }) {
   const [scan, setScan] = useState<ScanState>("closed");
-  const fullScan = useRef<HTMLAnchorElement>(null);
+  const focusAfterRetry = useRef(false);
   const { language } = useLanguage();
   const polish = language === "PL";
   const { companyName, logo, referenceImage, descriptionPL, descriptionEN } =
@@ -37,22 +37,31 @@ export default function ReferenceBox({ reference }: { reference: Reference }) {
         <Dialog
           mount="modal-reference"
           label={companyName}
-          onDismiss={() => setScan("closed")}
+          onDismiss={() => {
+            focusAfterRetry.current = false;
+            setScan("closed");
+          }}
         >
           <a
-            ref={fullScan}
+            hidden={scan !== "ready"}
+            ref={(link) => {
+              if (link && scan === "ready" && focusAfterRetry.current) {
+                focusAfterRetry.current = false;
+                link.focus();
+              }
+            }}
             className={classes.document}
             href={referenceImage}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={
-              polish ? "Pełny skan w nowej karcie" : "Full scan in a new tab"
+              polish
+                ? "Otwórz dokument w nowej karcie"
+                : "Open document in a new tab"
             }
           >
-            <span>{polish ? "Pełny skan" : "Full scan"} ↗</span>
             {scan !== "failed" && (
               <img
-                hidden={scan === "loading"}
                 src={referenceImage}
                 alt={
                   polish
@@ -80,7 +89,7 @@ export default function ReferenceBox({ reference }: { reference: Reference }) {
                 type="button"
                 className={linkStyles.primary}
                 onClick={() => {
-                  fullScan.current?.focus();
+                  focusAfterRetry.current = true;
                   setScan("loading");
                 }}
               >

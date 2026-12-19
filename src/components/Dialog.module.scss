@@ -33,6 +33,16 @@
   }
 }
 
+:global(#modal-reference) .dialog::backdrop {
+  animation: dimPage 220ms ease-out;
+}
+
+@keyframes dimPage {
+  from {
+    opacity: 0;
+  }
+}
+
 .close {
   justify-self: end;
   width: var(--control-size);

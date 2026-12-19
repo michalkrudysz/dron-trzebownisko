@@ -158,17 +158,18 @@ test("keeps the document and its close button inside the viewport", async ({
   await expect(dialog).toHaveCount(0);
   await expect(reference).toBeFocused();
   await reference.click();
-  const fullScan = dialog.getByRole("link", { name: /Pełny skan/ });
-  await expect(fullScan).toHaveAttribute("href", /waran-reference/);
-  await expect(fullScan.getByText(/Pełny skan/)).toBeInViewport({
-    ratio: 1,
-  });
+  const documentLink = dialog.getByRole("link", { name: /Otwórz dokument/ });
+  await expect(documentLink).toHaveAttribute("href", /waran-reference/);
+  await expect(documentLink).toHaveAttribute("target", "_blank");
+  await expect(dialog).toHaveText("");
   await page.setViewportSize({ width: 320, height: 480 });
   await page.addStyleTag({ content: "html { font-size: 200% }" });
-  const label = await bounds(fullScan.locator("span"));
-  const scan = await bounds(fullScan.locator("img"));
-  expect(label.y + label.height).toBeLessThanOrEqual(scan.y);
-  expect(label.x + label.width).toBeLessThan((await bounds(close)).x);
+  await expect(documentLink).toBeInViewport({ ratio: 0.99 });
+  await expect
+    .poll(async () => (await bounds(documentLink.locator("img"))).y)
+    .toBeGreaterThanOrEqual(
+      (await bounds(close)).y + (await bounds(close)).height
+    );
   await dialog.click({ position: { x: 4, y: 150 } });
   await expect(dialog).toHaveCount(0);
 });
@@ -566,4 +567,54 @@ test("preserves quiz time and feedback while the mobile menu covers the question
   await expect(answer).toHaveAttribute("data-incorrect", "true");
   await page.clock.runFor(3000);
   await expect(page.getByRole("status")).toContainText("3 / 5");
+});
+
+test("brings references in from above once the scan is ready", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 600 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  await page.addStyleTag({
+    content: "main li, dialog a img { animation-play-state: paused; }",
+  });
+  await page.getByRole("button", { name: "Menu główne" }).click();
+  await page.getByRole("link", { name: "Referencje" }).click();
+  const card = page.getByRole("button", { name: /Waran Regały/ });
+  await expect(card).toBeVisible();
+  const rows = page.getByRole("listitem");
+  const delays = await rows.evaluateAll((items) =>
+    items.map((item) => item.getAnimations()[0]?.effect?.getTiming().delay)
+  );
+  expect(delays[1]).toBeGreaterThan(delays[0] ?? 0);
+
+  const dialog = page.getByRole("dialog");
+  await page.route(/waran-reference.*\.jpg$/, async (route) => {
+    await expect(dialog.getByRole("status")).toBeVisible();
+    await expect(dialog.getByRole("link")).toHaveCount(0);
+    await route.continue();
+  });
+  await card.press("Enter");
+  const scan = dialog.getByRole("img", { name: /Skan referencji/ });
+  await expect(scan).toBeVisible();
+  const frames = await scan.evaluate((image) => {
+    const [animation] = image.getAnimations();
+    if (!animation?.effect) throw new Error("Missing scan entrance");
+    const duration = Number(animation.effect.getTiming().duration);
+    return [0, 0.5, 1].map((fraction) => {
+      animation.currentTime = fraction * duration;
+      return image.getBoundingClientRect().top;
+    });
+  });
+  const [start, middle, end] = frames;
+  expect(middle).toBeGreaterThan(start ?? 0);
+  expect(end).toBeGreaterThan(middle ?? 0);
+  await page.keyboard.press("Escape");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await card.press("Enter");
+  await expect(scan).toBeVisible();
+  expect(await scan.evaluate((img) => img.getAnimations().length)).toBe(0);
+  expect(await rows.first().evaluate((li) => li.getAnimations().length)).toBe(
+    0
+  );
 });
