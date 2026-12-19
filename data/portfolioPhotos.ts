@@ -934,17 +934,48 @@ export const portfolioPhotos: readonly Photo[] = [
   },
   {
     src: sanIntoTheWisla2019,
-    alt: { PL: "Wyspa Yeronissos Cypr", EN: "Yeronissos Island Cyprus" },
+    alt: {
+      PL: "Ujście Sanu do Wisły z wyraźną granicą między nurtami",
+      EN: "A distinct line marks where the San flows into the Vistula",
+    },
     year: 2019,
-    info: { PL: "Andrzej był tutaj", EN: "Andrzej was here" },
-    sources: cyprusSources,
+    info: {
+      PL: "Przez stulecia ujście Sanu wędrowało w górę i w dół Wisły na odcinku około 10 km. W połowie XVII wieku obie rzeki łączyły się około 4 km poniżej Sandomierza.",
+      EN: "Over the centuries, the mouth of the San shifted up and down a roughly 10 km stretch of the Vistula. In the mid-17th century, the two rivers met about 4 km downstream from Sandomierz.",
+    },
+    sources: [
+      {
+        label:
+          "Instytut Geografii i Przestrzennego Zagospodarowania PAN · PDF 239",
+        url: "https://rcin.org.pl/Content/6265/PDF/WA51_16046_r2006-nr32_Dokumentacja-Geogr.pdf#page=239",
+      },
+    ],
   },
   {
     src: wislokIntoTheSan2019,
-    alt: { PL: "Wyspa Yeronissos Cypr", EN: "Yeronissos Island Cyprus" },
+    alt: {
+      PL: "Ujście Wisłoka do Sanu i pasy pól pod Dębnem",
+      EN: "The Wisłok joining the San amid strips of farmland near Dębno",
+    },
     year: 2019,
-    info: { PL: "Andrzej był tutaj", EN: "Andrzej was here" },
-    sources: cyprusSources,
+    info: {
+      PL: "Wąski cypel między rzekami nosi lokalną nazwę Szpic. W 2017 roku wzniesiono na nim drewnianą platformę widokową. Stoi na prawym brzegu Wisłoka i lewym brzegu Sanu.",
+      EN: "The narrow point of land between the rivers is known locally as Szpic. A wooden viewing platform was built there in 2017, on the right bank of the Wisłok and the left bank of the San.",
+    },
+    sources: [
+      {
+        label: "Urząd Gminy Tryńcza",
+        url: "https://tryncza.eu/?c=mdTresc-cmPokaz-257",
+      },
+      {
+        label: "Gmina Tryńcza · 2017",
+        url: "https://tryncza.eu/?c=mdAktualnosci-cmPokazTresc-69-2821",
+      },
+      {
+        label: "Instytut Historii PAN",
+        url: "https://www.slownik.ihpan.edu.pl/search.php?id=23982",
+      },
+    ],
   },
   {
     src: wislokIntoTheSan20192,
@@ -974,10 +1005,25 @@ export const portfolioPhotos: readonly Photo[] = [
   },
   {
     src: wislokIntoTheSan20193,
-    alt: { PL: "Wyspa Yeronissos Cypr", EN: "Yeronissos Island Cyprus" },
+    alt: {
+      PL: "Dwa kolory wody u ujścia Wisłoka do Sanu z lotu ptaka",
+      EN: "Aerial view of the two colours of water where the Wisłok meets the San",
+    },
     year: 2019,
-    info: { PL: "Andrzej był tutaj", EN: "Andrzej was here" },
-    sources: cyprusSources,
+    info: {
+      PL: "Na zdjęciu ciemniejsze wody Wisłoka spotykają się z jaśniejszymi wodami Sanu. Przy samym cyplu strefa mieszania wód jest wąska, a dalej z biegiem rzeki stopniowo się poszerza.",
+      EN: "In this photograph, the darker waters of the Wisłok meet the lighter waters of the San. The mixing zone is narrow at the tip of the spit and gradually widens downstream.",
+    },
+    sources: [
+      {
+        label: "Nature Geoscience",
+        url: "https://www.nature.com/articles/s41561-022-01091-1",
+      },
+      {
+        label: "Instytut Historii PAN",
+        url: "https://www.slownik.ihpan.edu.pl/search.php?id=23982",
+      },
+    ],
   },
   {
     src: zakrowek2019,
