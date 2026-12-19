@@ -77,11 +77,22 @@
     width: min(100%, clamp(24rem, 68%, 28rem));
     min-height: 10rem;
     min-width: 0;
-  }
-}
 
-.cards > li:nth-child(2) {
-  justify-self: end;
+    // Size all three rows for the tallest quote at the current text size.
+    // The remaining quotes share the first cell without adding more rows.
+    &:first-child,
+    &:nth-child(n + 4) {
+      grid-area: 1 / 1;
+    }
+
+    &:nth-child(n + 4) {
+      visibility: hidden;
+    }
+
+    &:nth-child(2) {
+      justify-self: end;
+    }
+  }
 }
 
 .footer {

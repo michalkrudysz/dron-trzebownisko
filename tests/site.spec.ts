@@ -10,7 +10,7 @@ test("persists the selected language and opens reference documents", async ({
 }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: /Cześć!/ })).toBeVisible();
-  const cards = page.locator('section button[aria-haspopup="dialog"]');
+  const cards = page.getByRole("main").getByRole("button");
   await expect(cards.locator("img")).toHaveCount(3);
   const names = await cards.locator("strong").allTextContents();
   expect(new Set(names).size).toBe(3);

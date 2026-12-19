@@ -14,15 +14,11 @@ import classes from "./HomePage.module.scss";
 
 const currentYear = new Date().getFullYear();
 
-function featuredReferences() {
-  return shuffle(REFERENCES).slice(0, 3);
-}
-
 export default function HomePage() {
   const { language } = useLanguage();
   const content = HOME_PAGE_CONTENT[language];
   const [description, closing] = content.description;
-  const [references, setReferences] = useState(featuredReferences);
+  const [references, setReferences] = useState(() => shuffle(REFERENCES));
   const [stopped, setStopped] = useState(false);
   const active = usePageStatus() === "ready";
   const cards = useRef<HTMLUListElement>(null);
@@ -39,7 +35,7 @@ export default function HomePage() {
         list.matches(":hover")
       )
         return;
-      setReferences(featuredReferences());
+      setReferences(shuffle(REFERENCES));
     }, 2500);
     return () => clearInterval(interval);
   }, [active, stopped]);
@@ -89,11 +85,6 @@ export default function HomePage() {
       <footer className={classes.footer}>
         ©&nbsp;2017–{currentYear} Michał&nbsp;Krudysz
       </footer>
-      <div hidden>
-        {REFERENCES.filter((item) => !references.includes(item)).map((item) => (
-          <img key={item.id} alt="" src={item.logo} />
-        ))}
-      </div>
     </>
   );
 }

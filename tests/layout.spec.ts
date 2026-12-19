@@ -120,7 +120,7 @@ test("centres the footer below all cards and keeps the welcome text readable", a
     expect(footer.y + footer.height).toBeGreaterThanOrEqual(height - 1);
     if (width >= 1100)
       expect(footer.y + footer.height).toBeLessThanOrEqual(height + 1);
-    const cards = page.locator("section img");
+    const cards = page.getByRole("listitem").locator("img");
     await expect(cards).toHaveCount(3);
     if (width >= 1100) {
       const first = await bounds(cards.first().locator("../.."));
@@ -226,13 +226,13 @@ test("loads reference scans on demand and respects reduced motion", async ({
     }
   });
   await page.goto("/");
-  const cards = page.locator("section strong");
+  const cards = page.getByRole("listitem").locator("strong");
   await expect(cards).toHaveCount(3);
   const original = await cards.allTextContents();
   await page.clock.runFor(10000);
   await expect(cards).toHaveText(original);
   expect(scans).toHaveLength(0);
-  await page.locator("section img").first().click();
+  await page.getByRole("listitem").first().getByRole("button").click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await expect.poll(() => scans.length).toBe(1);
   await page.keyboard.press("Escape");
@@ -251,16 +251,24 @@ test("rotates the home references automatically until a card is focused", async 
       return seed / 4294967296;
     };
   });
+  await page.setViewportSize({ width: 320, height: 568 });
   await page.goto("/");
-  const cards = page.locator("section strong");
+  await page.addStyleTag({ content: "html { font-size: 200% }" });
+  const cards = page.getByRole("listitem").locator("strong");
   await expect(cards).toHaveCount(3);
   await expect(page.getByRole("main").getByRole("button")).toHaveCount(3);
   await page.clock.pauseAt(
     new Date(await page.evaluate(() => Date.now() + 500))
   );
   const original = await cards.allTextContents();
+  const footer = page.locator("#root footer");
+  const initialY = (await bounds(footer)).y;
   await page.clock.runFor(2500);
   await expect(cards).not.toHaveText(original);
+  for (let i = 0; i < 10; i++) {
+    await page.clock.runFor(2500);
+    expect((await bounds(footer)).y).toBeCloseTo(initialY, 1);
+  }
   const updated = await cards.allTextContents();
   await page.locator("main button").first().focus();
   await page.keyboard.press("Shift+Tab");
