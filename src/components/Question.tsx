@@ -4,7 +4,7 @@ import type { QuizQuestion } from "../../data/questions";
 import QUIZ_CONTENT from "../../data/quizContent";
 import { useLanguage } from "../store/language/languageContext";
 import type { Result, Selection } from "../types/quiz";
-import { previewSources, quizPhotoSizes } from "../utils/previewSources";
+import { previewImage, quizPhotoSizes } from "../utils/previewSources";
 import { useQuizHeading } from "../utils/useQuizHeading";
 import Answers from "./Answers";
 import QuestionTimer from "./QuestionTimer";
@@ -76,8 +76,7 @@ export default function Question({
       <img
         className={classes.photo}
         sizes={quizPhotoSizes}
-        srcSet={previewSources(question.image)}
-        src={question.image}
+        {...previewImage(question.image)}
         alt={question.alt[language]}
         width="1920"
         height="1080"

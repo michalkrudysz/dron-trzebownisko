@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import type { Photo } from "../../data/photos";
 import { useLanguage } from "../store/language/languageContext";
-import { previewSources } from "../utils/previewSources";
+import { previewImage } from "../utils/previewSources";
 import PhotoModal from "./PhotoModal";
 import classes from "./PhotoGrid.module.scss";
 
@@ -31,6 +31,7 @@ export function PhotoButton({
         onClick={() => setPreview(image.current?.currentSrc ?? "")}
       >
         <img
+          key={photo.src}
           ref={image}
           loading={eager ? "eager" : "lazy"}
           sizes={
@@ -40,8 +41,7 @@ export function PhotoButton({
           }
           alt={photo.alt[language]}
           decoding="async"
-          srcSet={previewSources(photo.src)}
-          src={photo.src}
+          {...previewImage(photo.src)}
         />
       </button>
       {preview !== null && (

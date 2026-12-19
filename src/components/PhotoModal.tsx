@@ -47,12 +47,9 @@ export default function PhotoModal({
       label={title}
       onDismiss={() => onDismiss(index)}
       onKeyDown={(event) => {
-        if (
-          (event.key === "ArrowLeft" || event.key === "ArrowRight") &&
-          event.target instanceof HTMLAnchorElement
-        )
-          figure.current?.focus({ preventScroll: true });
         onKeyDown(event);
+        if (event.defaultPrevented && event.target instanceof HTMLAnchorElement)
+          figure.current?.focus({ preventScroll: true });
       }}
     >
       <div className={classes.viewer}>
@@ -73,7 +70,11 @@ export default function PhotoModal({
             src={photo.src}
             alt={title}
             onError={({ currentTarget }) => {
-              if (fallback && currentTarget.getAttribute("src") === photo.src)
+              if (
+                fallback &&
+                currentTarget.getAttribute("src") === photo.src &&
+                currentTarget.src !== fallback
+              )
                 currentTarget.src = fallback;
             }}
           />

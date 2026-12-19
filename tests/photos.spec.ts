@@ -194,3 +194,49 @@ test.describe("touch gallery", () => {
     await expect(hero.locator('[aria-live="polite"]')).toHaveText("2 / 50");
   });
 });
+
+test("shows the current slide while its preview is delayed and the original fails", async ({
+  page,
+}) => {
+  let resume: (() => void) | undefined;
+  const wait = new Promise<void>((resolve) => {
+    resume = resolve;
+  });
+  await page.route(/cyprus-2019-3-.*\.webp$/, async (route) => {
+    await wait;
+    await route.continue();
+  });
+  await page.route(/cyprus-2019-3-.*\.png$/, (route) => route.abort());
+  await page.goto("/portfolio");
+  const hero = page.locator("main section").first();
+  const open = hero.locator("button[aria-haspopup=dialog]");
+  await open.locator("img").evaluate(async (img) => {
+    if (img instanceof HTMLImageElement) await img.decode();
+  });
+  await open.press("ArrowRight");
+  await expect(open).toBeFocused();
+  await open.press("Enter");
+  const photo = page.getByRole("dialog").locator("figure img");
+  await expect(photo).toHaveAttribute("src", /cyprus-2019-3-.*\.webp$/);
+  resume?.();
+  await expect(photo).toHaveJSProperty("naturalWidth", 672);
+  await page.keyboard.press("Escape");
+  await expect(open).toBeFocused();
+});
+
+test("uses originals when responsive previews are unavailable", async ({
+  page,
+}) => {
+  await page.route("**/*.webp", (route) => route.abort());
+  for (const path of ["/portfolio", "/discover", "/quiz"]) {
+    await page.goto(path);
+    const photo = page.getByRole("main").getByRole("img").first();
+    await expect(photo).not.toHaveAttribute("srcset");
+    const fallback = await photo.evaluate(async (img) => {
+      if (!(img instanceof HTMLImageElement)) throw new Error("Missing photo");
+      await img.decode();
+      return img.src === img.currentSrc && img.naturalWidth > 0;
+    });
+    expect(fallback).toBe(true);
+  }
+});

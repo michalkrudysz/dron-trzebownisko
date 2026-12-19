@@ -481,13 +481,19 @@ test("loads small previews and opens the original only on request", async ({
     await page.route(original, (route) => route.abort(), { times: 1 });
     await preview.click();
     await expect(image).toHaveJSProperty("currentSrc", selected);
-    await expect(image).toHaveJSProperty("complete", true);
+    await expect
+      .poll(() =>
+        image.evaluate((img) =>
+          img instanceof HTMLImageElement ? img.naturalWidth : 0
+        )
+      )
+      .toBeGreaterThan(0);
     const fallback = await bounds(image);
     await page.keyboard.press("Escape");
 
     await preview.click();
     await expect(image).toHaveJSProperty("currentSrc", original);
-    await expect(image).toHaveJSProperty("complete", true);
+    await expect(image).toHaveJSProperty("naturalWidth", 1920);
     expect(await bounds(image)).toEqual(fallback);
     expect(requests.has(original)).toBe(true);
     await page.keyboard.press("Escape");

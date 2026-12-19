@@ -1,9 +1,17 @@
+import type { SyntheticEvent } from "react";
+
 const images = import.meta.glob<string>(
-  "../assets/{municipality-of-trzebownisko,portfolio}/**/*.png",
+  [
+    "../assets/{municipality-of-trzebownisko,portfolio}/**/*.png",
+    "!../assets/portfolio/round-footbridge-2018-2.png",
+  ],
   { eager: true, import: "default" }
 );
 const previews = import.meta.glob<string>(
-  "../assets/{municipality-of-trzebownisko,portfolio}/**/*.png",
+  [
+    "../assets/{municipality-of-trzebownisko,portfolio}/**/*.png",
+    "!../assets/portfolio/round-footbridge-2018-2.png",
+  ],
   {
     eager: true,
     import: "default",
@@ -17,6 +25,14 @@ const variants = new Map(
 
 export function previewSources(src: string) {
   return variants.get(src);
+}
+
+function loadOriginal({ currentTarget }: SyntheticEvent<HTMLImageElement>) {
+  currentTarget.removeAttribute("srcset");
+}
+
+export function previewImage(src: string) {
+  return { srcSet: previewSources(src), src, onError: loadOriginal };
 }
 
 export const quizPhotoSizes =

@@ -11,6 +11,7 @@ export function usePhotoNavigation(count: number, startIndex = 0) {
   }
 
   function onKeyDown(event: KeyboardEvent<HTMLElement>) {
+    if (count < 2 || event.defaultPrevented) return;
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)
       return;
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
@@ -32,7 +33,13 @@ export function usePhotoNavigation(count: number, startIndex = 0) {
     const from = start.current;
     start.current = null;
     const touch = event.changedTouches[0];
-    if (!from || touch?.identifier !== from.id || event.touches.length) return;
+    if (
+      count < 2 ||
+      !from ||
+      touch?.identifier !== from.id ||
+      event.touches.length
+    )
+      return;
     const dx = touch.clientX - from.x;
     const dy = touch.clientY - from.y;
     if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;

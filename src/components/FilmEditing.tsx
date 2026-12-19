@@ -1,6 +1,6 @@
 import { editingClips, editingCopy } from "../../data/portfolioContent";
 import { useLanguage } from "../store/language/languageContext";
-import { previewSources } from "../utils/previewSources";
+import { previewImage } from "../utils/previewSources";
 import timeline from "../assets/portfolio/screenshot-from-the-premiere-pro-project.png";
 import VideoPreview from "./VideoPreview";
 import classes from "./FilmEditing.module.scss";
@@ -24,8 +24,7 @@ export default function FilmEditing() {
               ? "Oś czasu montażu w Adobe Premiere Pro"
               : "Editing timeline in Adobe Premiere Pro"
           }
-          srcSet={previewSources(timeline)}
-          src={timeline}
+          {...previewImage(timeline)}
         />
         <div>
           <p>{content.description}</p>
