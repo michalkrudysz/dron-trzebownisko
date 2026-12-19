@@ -1,4 +1,5 @@
 import type { Photo } from "./photos";
+import type { Source } from "./source";
 import cyprus2019_2 from "../src/assets/portfolio/cyprus-2019-2.png";
 import cyprus2019_3 from "../src/assets/portfolio/cyprus-2019-3.png";
 import cyprus2019_4 from "../src/assets/portfolio/cyprus-2019-4.png";
@@ -52,6 +53,27 @@ import wislokIntoTheSan20193 from "../src/assets/portfolio/wislok-into-the-san-2
 import zakrowek2019 from "../src/assets/portfolio/zakrzowek-2019.png";
 import zakrowek20192 from "../src/assets/portfolio/zakrzowek-2019-2.png";
 
+const shipwreckHistory: Source = {
+  label: "Communal Board of Chlorakas",
+  url: "https://www.chloraka.org.cy/en-gb/dimitrios-ii-shipwreck/",
+};
+const castleHistory: Source = {
+  label: "Narodowy Instytut Dziedzictwa",
+  url: "https://zabytek.pl/pl/obiekty/rzeszow-zespol-zamkowy",
+};
+const footbridgeConstruction: Source = {
+  label: "Skanska",
+  url: "https://www.skanska.com/pl/pl/komunikaty-prasowe/2012/pierwsza-w-polsce-okrga-kadka-dla-pieszych-otwarta",
+};
+const glogowiecPlatform: Source = {
+  label: "Gmina Tryńcza · 2017",
+  url: "https://tryncza.eu/?c=mdAktualnosci-cmPokazTresc-69-2821",
+};
+const wislokGeography: Source = {
+  label: "Instytut Historii PAN",
+  url: "https://www.slownik.ihpan.edu.pl/search.php?id=23982",
+};
+
 export const portfolioPhotos: readonly Photo[] = [
   {
     src: cyprus2019_2,
@@ -82,12 +104,7 @@ export const portfolioPhotos: readonly Photo[] = [
       PL: "23 marca 1998 roku sztorm zepchnął frachtowiec na rafę kilkaset metrów od brzegu. Kadłub utknął między skałami. Całą załogę uratował śmigłowiec z brytyjskiej bazy.",
       EN: "On 23 March 1998, a storm drove the freighter onto a reef a few hundred metres offshore. The hull became wedged between the rocks. A helicopter from a British base rescued the entire crew.",
     },
-    sources: [
-      {
-        label: "Communal Board of Chlorakas",
-        url: "https://www.chloraka.org.cy/en-gb/dimitrios-ii-shipwreck/",
-      },
-    ],
+    sources: [shipwreckHistory],
   },
   {
     src: cyprus2019_4,
@@ -100,12 +117,7 @@ export const portfolioPhotos: readonly Photo[] = [
       PL: "Przez otwarte luki widać pustą ładownię. Po wypadku wyładowano z niej drewno, które statek wiózł z greckiej Chalkidy do Limassol.",
       EN: "The open hatches reveal an empty cargo hold. After the accident, crews unloaded the timber the ship was carrying from Chalkida in Greece to Limassol.",
     },
-    sources: [
-      {
-        label: "Communal Board of Chlorakas",
-        url: "https://www.chloraka.org.cy/en-gb/dimitrios-ii-shipwreck/",
-      },
-    ],
+    sources: [shipwreckHistory],
   },
   {
     src: balticSea2018,
@@ -540,10 +552,7 @@ export const portfolioPhotos: readonly Photo[] = [
       EN: "The lower section of the castle tower dates back to the 17th century. The upper section, with its clock faces, was added in the early 20th century.",
     },
     sources: [
-      {
-        label: "Narodowy Instytut Dziedzictwa",
-        url: "https://zabytek.pl/pl/obiekty/rzeszow-zespol-zamkowy",
-      },
+      castleHistory,
       {
         label: "Urząd Miasta Rzeszowa",
         url: "https://erzeszow.pl/1073-zabytki-rzeszowa/20788-zespoly-rezydencjonalne/20789-zamek-lubomirskich.html",
@@ -566,10 +575,7 @@ export const portfolioPhotos: readonly Photo[] = [
         label: "Urząd Miasta Rzeszowa",
         url: "https://erzeszow.pl/1073-zabytki-rzeszowa/20748-zamek-lubomirskich.html",
       },
-      {
-        label: "Narodowy Instytut Dziedzictwa",
-        url: "https://zabytek.pl/pl/obiekty/rzeszow-zespol-zamkowy",
-      },
+      castleHistory,
       {
         label: "Generalny Konserwator Zabytków · PDF 26",
         url: "https://konserwator.nid.pl/media/procedure_standard/wytyczne-gkz-dotyczce-fortyfikacji-od-po-xvi-do-2-po-xviii-tekst-wytycznych.pdf#page=26",
@@ -588,10 +594,7 @@ export const portfolioPhotos: readonly Photo[] = [
       EN: "During renovations between 1983 and 1993, the castle’s former chapel was rediscovered and restored on the second floor. It now serves as a courtroom.",
     },
     sources: [
-      {
-        label: "Narodowy Instytut Dziedzictwa",
-        url: "https://zabytek.pl/pl/obiekty/rzeszow-zespol-zamkowy",
-      },
+      castleHistory,
       {
         label: "Polskie Radio Rzeszów",
         url: "https://radio.rzeszow.pl/294630/ferie-w-rzeszowie-z-historia-w-tle-zwiedzanie-zamku-lubomirskich-przyciaga-tlumy/",
@@ -649,12 +652,7 @@ export const portfolioPhotos: readonly Photo[] = [
       PL: "Jedno okrążenie skrzyżowania środkiem kładki to około 110 m. Pierścień ma 39 m średnicy zewnętrznej, a pomost 4 m szerokości.",
       EN: "One lap around the junction along the centre of the walkway is about 110 metres. The ring has an outer diameter of 39 metres and the walkway is 4 metres wide.",
     },
-    sources: [
-      {
-        label: "Skanska",
-        url: "https://www.skanska.com/pl/pl/komunikaty-prasowe/2012/pierwsza-w-polsce-okrga-kadka-dla-pieszych-otwarta",
-      },
-    ],
+    sources: [footbridgeConstruction],
   },
   {
     src: roundFootbridge20182,
@@ -685,12 +683,7 @@ export const portfolioPhotos: readonly Photo[] = [
       PL: "Stalowy pierścień kładki waży 163 tony. Ekipie budowlanej wystarczyła jedna noc, żeby zamontować go nad Aleją Piłsudskiego.",
       EN: "The footbridge’s steel ring weighs 163 tonnes. It took the crew just one night to install it over Piłsudski Avenue.",
     },
-    sources: [
-      {
-        label: "Skanska",
-        url: "https://www.skanska.com/pl/pl/komunikaty-prasowe/2012/pierwsza-w-polsce-okrga-kadka-dla-pieszych-otwarta",
-      },
-    ],
+    sources: [footbridgeConstruction],
   },
   {
     src: roundFootbridge20184,
@@ -960,14 +953,8 @@ export const portfolioPhotos: readonly Photo[] = [
         label: "Urząd Gminy Tryńcza",
         url: "https://tryncza.eu/?c=mdTresc-cmPokaz-257",
       },
-      {
-        label: "Gmina Tryńcza · 2017",
-        url: "https://tryncza.eu/?c=mdAktualnosci-cmPokazTresc-69-2821",
-      },
-      {
-        label: "Instytut Historii PAN",
-        url: "https://www.slownik.ihpan.edu.pl/search.php?id=23982",
-      },
+      glogowiecPlatform,
+      wislokGeography,
     ],
   },
   {
@@ -990,10 +977,7 @@ export const portfolioPhotos: readonly Photo[] = [
         label: "Ministerstwo Środowiska · PDF 62",
         url: "https://www.gov.pl/attachment/654588a8-afea-4658-a5d3-6254db04e424#page=62",
       },
-      {
-        label: "Gmina Tryńcza · 2017",
-        url: "https://tryncza.eu/?c=mdAktualnosci-cmPokazTresc-69-2821",
-      },
+      glogowiecPlatform,
     ],
   },
   {
@@ -1012,10 +996,7 @@ export const portfolioPhotos: readonly Photo[] = [
         label: "Nature Geoscience",
         url: "https://www.nature.com/articles/s41561-022-01091-1",
       },
-      {
-        label: "Instytut Historii PAN",
-        url: "https://www.slownik.ihpan.edu.pl/search.php?id=23982",
-      },
+      wislokGeography,
     ],
   },
   {

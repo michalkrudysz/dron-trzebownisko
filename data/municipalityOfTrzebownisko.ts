@@ -63,6 +63,39 @@ export type MunicipalityLocation = {
   materials: readonly Photo[];
 };
 
+const lakaChurchHistory: Source = {
+  label: "Narodowy Instytut Dziedzictwa",
+  url: "https://zabytek.pl/pl/obiekty/laka-zespol-kosciola-parafialnego-pw-sw-onufrego",
+};
+const lakaEstateHistory: Source = {
+  label: "Powiat Rzeszowski",
+  url: "https://powiat.rzeszowski.pl/aktualnosci/laka-palac-folwark-i-slady-dawnej-rezydencji/",
+};
+const lukawiecParishHistory: Source = {
+  label: "Parafia św. Apostołów Piotra i Pawła w Łukawcu Dolnym",
+  url: "https://parafialukawiecdolny.pl/?page_id=35",
+};
+const orlikRules: Source = {
+  label: "Ośrodek Sportu i Rekreacji w Trzebownisku",
+  url: "https://basentrzebownisko.pl/orlik/",
+};
+const terliczkaReservoirStudy: Source = {
+  label: "BIP Miasta Rzeszowa · PDF 138",
+  url: "https://bip.erzeszow.pl/static/img/k02/FP/ROF/StaryBIP%20do%20przeniesienia/wody%2030%2007%202015/Studium%20programowo-przestrzenne%20w%20zakresie%20odprowadzania%20w%C3%B3d%20opadowych%20ROF_30_07_2017_cz.1.pdf#page=138",
+};
+const jasionkaHistory =
+  "https://trzebownisko.pl/wp-content/uploads/2024/12/Monografia-Jasionka-przez-wieki-2015.pdf";
+const heritageProgramme =
+  "https://trzebownisko.pl/wp-content/uploads/2024/12/Gminny-Program-Opieki-nad-Zabytkami-Gminy-Trzebownisko.pdf";
+const granaryHistory =
+  "https://trzebownisko.pl/wp-content/uploads/2024/12/Lacki-Spichlerz.pdf";
+const municipalHistory2026 =
+  "https://trzebownisko.pl/wp-content/uploads/2026/09/Trzebownisko-Odkrywamy-Dziedzictwo-Wydanie-rozszerzone.pdf";
+const municipalHistory =
+  "https://trzebownisko.pl/wp-content/uploads/2024/12/Trzebownisko-Odkrywamy-dziedzictwo.pdf";
+const trzebowniskoHistory =
+  "https://trzebownisko.pl/wp-content/uploads/2024/12/Monografia-Trzebownisko-ma-600-lat.pdf";
+
 const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
   {
     name: "Jasionka",
@@ -112,7 +145,7 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
           },
           {
             label: "Jasionka przez wieki · PDF 152–153",
-            url: "https://trzebownisko.pl/wp-content/uploads/2024/12/Monografia-Jasionka-przez-wieki-2015.pdf#page=152",
+            url: `${jasionkaHistory}#page=152`,
           },
         ],
       },
@@ -170,7 +203,7 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
         sources: [
           {
             label: "Jasionka przez wieki · PDF 78, 87",
-            url: "https://trzebownisko.pl/wp-content/uploads/2024/12/Monografia-Jasionka-przez-wieki-2015.pdf#page=78",
+            url: `${jasionkaHistory}#page=78`,
           },
         ],
       },
@@ -188,7 +221,7 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
         sources: [
           {
             label: "Jasionka przez wieki · PDF 79",
-            url: "https://trzebownisko.pl/wp-content/uploads/2024/12/Monografia-Jasionka-przez-wieki-2015.pdf#page=79",
+            url: `${jasionkaHistory}#page=79`,
           },
         ],
       },
@@ -201,10 +234,7 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
       PL: "Pałac, park i spichlerz w Łące były kiedyś częścią jednego majątku. Do dziś zachowały się też dawne stajnie i XVIII-wieczna brama wjazdowa. Z jeszcze wcześniejszego dworu Kostków przetrwały dwa poziomy piwnic.",
       EN: "The palace, park and granary in Łąka once formed part of a single estate. The stables and the 18th-century gate still stand. Two levels of cellars survive from an earlier manor that belonged to the Kostka family.",
     },
-    source: {
-      label: "Powiat Rzeszowski",
-      url: "https://powiat.rzeszowski.pl/aktualnosci/laka-palac-folwark-i-slady-dawnej-rezydencji/",
-    },
+    source: lakaEstateHistory,
     materials: [
       {
         src: lakaChurch2017,
@@ -222,10 +252,7 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
             label: "Parafia św. Onufrego w Łące",
             url: "https://parafialaka.pl/historia_parafii",
           },
-          {
-            label: "Narodowy Instytut Dziedzictwa",
-            url: "https://zabytek.pl/pl/obiekty/laka-zespol-kosciola-parafialnego-pw-sw-onufrego",
-          },
+          lakaChurchHistory,
         ],
       },
       {
@@ -239,12 +266,7 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
           PL: "Na trzeciej, najwyższej kondygnacji dzwonnicy są cztery łukowe otwory, po jednym na każdą stronę świata. Z tej perspektywy widać dwa z nich.",
           EN: "The bell tower’s third and highest level has four arched openings, one facing each cardinal direction. Two are visible from this angle.",
         },
-        sources: [
-          {
-            label: "Narodowy Instytut Dziedzictwa",
-            url: "https://zabytek.pl/pl/obiekty/laka-zespol-kosciola-parafialnego-pw-sw-onufrego",
-          },
-        ],
+        sources: [lakaChurchHistory],
       },
       {
         src: lakaChurch2017_3,
@@ -257,12 +279,7 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
           PL: "Na prawo od dzwonnicy, na drugim końcu muru, stoi niewielki budynek na planie kwadratu. Zaznaczono go już na mapie katastralnej Łąki z 1849 roku.",
           EN: "A small square building stands at the far end of the wall to the right of the bell tower. It already appears on the 1849 cadastral map of Łąka.",
         },
-        sources: [
-          {
-            label: "Narodowy Instytut Dziedzictwa",
-            url: "https://zabytek.pl/pl/obiekty/laka-zespol-kosciola-parafialnego-pw-sw-onufrego",
-          },
-        ],
+        sources: [lakaChurchHistory],
       },
       {
         src: church2019,
@@ -293,12 +310,7 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
           PL: "Niższy, srebrzysty dach kościoła w Łące kryje prezbiterium. Pod jego posadzką znajduje się krypta ze sklepieniem kolebkowym.",
           EN: "The lower, silvery roof of the church in Łąka covers the chancel. A barrel-vaulted crypt lies beneath the chancel floor.",
         },
-        sources: [
-          {
-            label: "Narodowy Instytut Dziedzictwa",
-            url: "https://zabytek.pl/pl/obiekty/laka-zespol-kosciola-parafialnego-pw-sw-onufrego",
-          },
-        ],
+        sources: [lakaChurchHistory],
       },
       {
         src: nursingHome2017,
@@ -314,7 +326,7 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
         sources: [
           {
             label: "Gmina Trzebownisko · PDF 40",
-            url: "https://trzebownisko.pl/wp-content/uploads/2024/12/Gminny-Program-Opieki-nad-Zabytkami-Gminy-Trzebownisko.pdf#page=40",
+            url: `${heritageProgramme}#page=40`,
           },
         ],
       },
@@ -332,12 +344,9 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
         sources: [
           {
             label: "Gmina Trzebownisko · PDF 39",
-            url: "https://trzebownisko.pl/wp-content/uploads/2024/12/Gminny-Program-Opieki-nad-Zabytkami-Gminy-Trzebownisko.pdf#page=39",
+            url: `${heritageProgramme}#page=39`,
           },
-          {
-            label: "Powiat Rzeszowski",
-            url: "https://powiat.rzeszowski.pl/aktualnosci/laka-palac-folwark-i-slady-dawnej-rezydencji/",
-          },
+          lakaEstateHistory,
         ],
       },
       {
@@ -354,7 +363,7 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
         sources: [
           {
             label: "Łącki spichlerz · PDF 40",
-            url: "https://trzebownisko.pl/wp-content/uploads/2024/12/Lacki-Spichlerz.pdf#page=40",
+            url: `${granaryHistory}#page=40`,
           },
         ],
       },
@@ -372,7 +381,7 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
         sources: [
           {
             label: "Łącki spichlerz · PDF 89",
-            url: "https://trzebownisko.pl/wp-content/uploads/2024/12/Lacki-Spichlerz.pdf#page=89",
+            url: `${granaryHistory}#page=89`,
           },
         ],
       },
@@ -390,7 +399,7 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
         sources: [
           {
             label: "Łącki spichlerz · PDF 9, 81",
-            url: "https://trzebownisko.pl/wp-content/uploads/2024/12/Lacki-Spichlerz.pdf#page=9",
+            url: `${granaryHistory}#page=9`,
           },
         ],
       },
@@ -442,7 +451,7 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
     source: {
       label:
         "R. Bereś, „Trzebownisko – odkrywamy dziedzictwo” (2026, PDF, 62 MB)",
-      url: "https://trzebownisko.pl/wp-content/uploads/2026/09/Trzebownisko-Odkrywamy-Dziedzictwo-Wydanie-rozszerzone.pdf#page=16",
+      url: `${municipalHistory2026}#page=16`,
     },
     materials: [
       {
@@ -478,12 +487,7 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
           PL: "Mieszkańcy Łukawca Dolnego mieli daleko do kościoła parafialnego w Łące. Gdy w październiku 1985 roku ruszyła budowa kościoła w ich części wsi, sami włączyli się w prace.",
           EN: "Residents of Łukawiec Dolny had a long way to travel to the parish church in Łąka. When work began on a church in their part of the village in October 1985, they helped build it themselves.",
         },
-        sources: [
-          {
-            label: "Parafia św. Apostołów Piotra i Pawła w Łukawcu Dolnym",
-            url: "https://parafialukawiecdolny.pl/?page_id=35",
-          },
-        ],
+        sources: [lukawiecParishHistory],
       },
       {
         src: lukawiecChurch2019,
@@ -497,10 +501,7 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
           EN: "For over a decade, the church in Łukawiec Dolny was part of Łąka parish. On 18 August 2001, Łukawiec Dolny gained a parish of its own.",
         },
         sources: [
-          {
-            label: "Parafia św. Apostołów Piotra i Pawła w Łukawcu Dolnym",
-            url: "https://parafialukawiecdolny.pl/?page_id=35",
-          },
+          lukawiecParishHistory,
           {
             label: "Diecezja Rzeszowska",
             url: "https://diecezja.rzeszow.pl/parafie/lukawiec-dolny/",
@@ -557,7 +558,7 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
         sources: [
           {
             label: "Gmina Trzebownisko · PDF 153",
-            url: "https://trzebownisko.pl/wp-content/uploads/2026/09/Trzebownisko-Odkrywamy-Dziedzictwo-Wydanie-rozszerzone.pdf#page=153",
+            url: `${municipalHistory2026}#page=153`,
           },
         ],
       },
@@ -587,10 +588,7 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
           EN: "The first Orlik sports complex in the municipality of Trzebownisko opened in Nowa Wieś in December 2009. The rink pictured here was set up on one of its courts.",
         },
         sources: [
-          {
-            label: "Ośrodek Sportu i Rekreacji w Trzebownisku",
-            url: "https://basentrzebownisko.pl/orlik/",
-          },
+          orlikRules,
           {
             label: "Nowa Wieś · PDF 115, 123",
             url: "https://trzebownisko.pl/wp-content/uploads/2024/12/Monografi-Nowa-Wies-2013.pdf#page=115",
@@ -608,12 +606,7 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
           PL: "Za bandami lodowiska widać dwa kosze. Ślizgawkę urządzono na boisku Orlika w Nowej Wsi, które mierzy 30 × 20 m i służy do gry w koszykówkę i siatkówkę.",
           EN: "Two basketball hoops stand just beyond the boards. The rink was set up on the 30 × 20 m court used for basketball and volleyball at the Orlik sports complex in Nowa Wieś.",
         },
-        sources: [
-          {
-            label: "Ośrodek Sportu i Rekreacji w Trzebownisku",
-            url: "https://basentrzebownisko.pl/orlik/",
-          },
-        ],
+        sources: [orlikRules],
       },
     ],
   },
@@ -627,7 +620,7 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
     source: {
       label:
         "R. Bereś, „Trzebownisko – odkrywamy dziedzictwo” (2026, PDF, 62 MB)",
-      url: "https://trzebownisko.pl/wp-content/uploads/2026/09/Trzebownisko-Odkrywamy-Dziedzictwo-Wydanie-rozszerzone.pdf#page=144",
+      url: `${municipalHistory2026}#page=144`,
     },
     materials: [
       {
@@ -644,7 +637,7 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
         sources: [
           {
             label: "Gmina Trzebownisko · PDF 31–32",
-            url: "https://trzebownisko.pl/wp-content/uploads/2024/12/Gminny-Program-Opieki-nad-Zabytkami-Gminy-Trzebownisko.pdf#page=32",
+            url: `${heritageProgramme}#page=32`,
           },
           {
             label: "Diecezja Rzeszowska",
@@ -684,7 +677,7 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
         sources: [
           {
             label: "Gmina Trzebownisko · PDF 133",
-            url: "https://trzebownisko.pl/wp-content/uploads/2026/09/Trzebownisko-Odkrywamy-Dziedzictwo-Wydanie-rozszerzone.pdf#page=133",
+            url: `${municipalHistory2026}#page=133`,
           },
         ],
       },
@@ -738,7 +731,7 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
           },
           {
             label: "Gmina Trzebownisko · PDF 132",
-            url: "https://trzebownisko.pl/wp-content/uploads/2024/12/Trzebownisko-Odkrywamy-dziedzictwo.pdf#page=132",
+            url: `${municipalHistory}#page=132`,
           },
         ],
       },
@@ -756,11 +749,11 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
         sources: [
           {
             label: "Gmina Trzebownisko · PDF 109",
-            url: "https://trzebownisko.pl/wp-content/uploads/2026/09/Trzebownisko-Odkrywamy-Dziedzictwo-Wydanie-rozszerzone.pdf#page=109",
+            url: `${municipalHistory2026}#page=109`,
           },
           {
             label: "Gmina Trzebownisko · PDF 42",
-            url: "https://trzebownisko.pl/wp-content/uploads/2026/09/Trzebownisko-Odkrywamy-Dziedzictwo-Wydanie-rozszerzone.pdf#page=42",
+            url: `${municipalHistory2026}#page=42`,
           },
         ],
       },
@@ -798,10 +791,7 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
           EN: "Excess water flows out of Terliczka Reservoir here. About 150 metres downstream, the Mrowla, also known as the Czarna, joins the Wisłok.",
         },
         sources: [
-          {
-            label: "BIP Miasta Rzeszowa · PDF 138",
-            url: "https://bip.erzeszow.pl/static/img/k02/FP/ROF/StaryBIP%20do%20przeniesienia/wody%2030%2007%202015/Studium%20programowo-przestrzenne%20w%20zakresie%20odprowadzania%20w%C3%B3d%20opadowych%20ROF_30_07_2017_cz.1.pdf#page=138",
-          },
+          terliczkaReservoirStudy,
           {
             label: "Gmina Trzebownisko · PDF 22",
             url: "https://trzebownisko.pl/wp-content/uploads/2025/12/PROJEKT-PROGNOZY-ODDZIALYWANIA-NA-SRODOWISKO.pdf#page=22",
@@ -819,12 +809,7 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
           PL: "Zapora czołowa zbiornika Terliczka ma trzy metry wysokości. Między betonowymi ścianami przelewu woda spływa szeroką, równą kurtyną.",
           EN: "The dam at Terliczka Reservoir is three metres high. Water falls in a broad, even curtain between the concrete walls of the spillway.",
         },
-        sources: [
-          {
-            label: "BIP Miasta Rzeszowa · PDF 138",
-            url: "https://bip.erzeszow.pl/static/img/k02/FP/ROF/StaryBIP%20do%20przeniesienia/wody%2030%2007%202015/Studium%20programowo-przestrzenne%20w%20zakresie%20odprowadzania%20w%C3%B3d%20opadowych%20ROF_30_07_2017_cz.1.pdf#page=138",
-          },
-        ],
+        sources: [terliczkaReservoirStudy],
       },
       {
         src: terliczkaWaterfall2017_3,
@@ -842,10 +827,7 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
             label: "Gmina Trzebownisko · PDF 72",
             url: "https://trzebownisko.pl/wp-content/uploads/2024/12/Program-Ochrony-Srodowiska-na-lata-2024-2027-dla-Gminy-Trzebownisko-z-perspektywa-na-lata-2028-2031.pdf#page=72",
           },
-          {
-            label: "BIP Miasta Rzeszowa · PDF 138",
-            url: "https://bip.erzeszow.pl/static/img/k02/FP/ROF/StaryBIP%20do%20przeniesienia/wody%2030%2007%202015/Studium%20programowo-przestrzenne%20w%20zakresie%20odprowadzania%20w%C3%B3d%20opadowych%20ROF_30_07_2017_cz.1.pdf#page=138",
-          },
+          terliczkaReservoirStudy,
         ],
       },
       {
@@ -862,7 +844,7 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
         sources: [
           {
             label: "Gmina Trzebownisko · PDF 379",
-            url: "https://trzebownisko.pl/wp-content/uploads/2024/12/Trzebownisko-Odkrywamy-dziedzictwo.pdf#page=379",
+            url: `${municipalHistory}#page=379`,
           },
         ],
       },
@@ -878,7 +860,7 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
     source: {
       label:
         "R. Bereś, „Trzebownisko – odkrywamy dziedzictwo” (2026, PDF, 62 MB)",
-      url: "https://trzebownisko.pl/wp-content/uploads/2026/09/Trzebownisko-Odkrywamy-Dziedzictwo-Wydanie-rozszerzone.pdf#page=55",
+      url: `${municipalHistory2026}#page=55`,
     },
     materials: [
       {
@@ -895,11 +877,11 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
         sources: [
           {
             label: "Trzebownisko ma 600 lat · PDF 125",
-            url: "https://trzebownisko.pl/wp-content/uploads/2024/12/Monografia-Trzebownisko-ma-600-lat.pdf#page=125",
+            url: `${trzebowniskoHistory}#page=125`,
           },
           {
             label: "Trzebownisko ma 600 lat · PDF 131",
-            url: "https://trzebownisko.pl/wp-content/uploads/2024/12/Monografia-Trzebownisko-ma-600-lat.pdf#page=131",
+            url: `${trzebowniskoHistory}#page=131`,
           },
         ],
       },
@@ -917,7 +899,7 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
         sources: [
           {
             label: "Trzebownisko ma 600 lat · PDF 108",
-            url: "https://trzebownisko.pl/wp-content/uploads/2024/12/Monografia-Trzebownisko-ma-600-lat.pdf#page=108",
+            url: `${trzebowniskoHistory}#page=108`,
           },
         ],
       },
@@ -935,7 +917,7 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
         sources: [
           {
             label: "Trzebownisko ma 600 lat · PDF 110",
-            url: "https://trzebownisko.pl/wp-content/uploads/2024/12/Monografia-Trzebownisko-ma-600-lat.pdf#page=110",
+            url: `${trzebowniskoHistory}#page=110`,
           },
         ],
       },
@@ -1021,7 +1003,7 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
           },
           {
             label: "Gmina Trzebownisko · PDF 44",
-            url: "https://trzebownisko.pl/wp-content/uploads/2024/12/Gminny-Program-Opieki-nad-Zabytkami-Gminy-Trzebownisko.pdf#page=44",
+            url: `${heritageProgramme}#page=44`,
           },
         ],
       },
