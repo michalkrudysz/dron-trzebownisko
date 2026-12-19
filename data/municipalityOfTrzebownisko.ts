@@ -448,7 +448,7 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
       {
         src: lukawiecChurch2017,
         alt: {
-          PL: "Fasada i wieża kościoła Miłosierdzia Bożego w Łukawcu",
+          PL: "Fasada i wieża Kościoła Miłosierdzia Bożego w Łukawcu",
           EN: "The façade and tower of Divine Mercy Church in Łukawiec",
         },
         year: 2017,
@@ -470,7 +470,7 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
       {
         src: lukawiecChurch2017_2,
         alt: {
-          PL: "Ceglana fasada kościoła św. Piotra i Pawła w Łukawcu Dolnym",
+          PL: "Ceglana fasada Kościoła św. Piotra i Pawła w Łukawcu Dolnym",
           EN: "The brick façade of Saints Peter and Paul Church in Łukawiec Dolny",
         },
         year: 2017,
@@ -510,7 +510,7 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
       {
         src: lukawiecChurch2019_2,
         alt: {
-          PL: "Fasada i wieża kościoła św. Piotra i Pawła w Łukawcu Dolnym",
+          PL: "Fasada i wieża Kościoła św. Piotra i Pawła w Łukawcu Dolnym",
           EN: "Façade and tower of the Church of Saints Peter and Paul in Łukawiec Dolny",
         },
         year: 2019,
@@ -712,7 +712,7 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
     name: "Terliczka",
     menuOrder: 6,
     description: {
-      PL: "Ponad dachami Terliczki widać wieżę kościoła Matki Bożej Fatimskiej. W 1992 roku opiekę nad nową parafią objęli kapucyni. Trzynaście lat później powstało tu sanktuarium św. Ojca Pio.",
+      PL: "Ponad dachami Terliczki widać wieżę Kościoła Matki Bożej Fatimskiej. W 1992 roku opiekę nad nową parafią objęli kapucyni. Trzynaście lat później powstało tu Sanktuarium św. Ojca Pio.",
       EN: "The tower of Our Lady of Fatima Church rises above the rooftops of Terliczka. Capuchin friars took charge of the new parish in 1992. Thirteen years later, the shrine of St Padre Pio was established here.",
     },
     source: {
@@ -728,7 +728,7 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
         },
         year: 2017,
         info: {
-          PL: "Dwa biegi schodów prowadzą do kościoła Matki Bożej Fatimskiej na piętrze. Na parterze mieści się kaplica św. Ojca Pio z jego relikwiami.",
+          PL: "Dwa biegi schodów prowadzą do Kościoła Matki Bożej Fatimskiej na piętrze. Na parterze mieści się Kaplica św. Ojca Pio z jego relikwiami.",
           EN: "Two flights of steps lead up to the church dedicated to Our Lady of Fatima. The chapel of St Padre Pio on the ground floor houses his relics.",
         },
         sources: [
@@ -884,7 +884,7 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
       {
         src: trzebowniskoChurch2017,
         alt: {
-          PL: "Fasada i wieża kościoła św. Wojciecha w Trzebownisku",
+          PL: "Fasada i wieża Kościoła św. Wojciecha w Trzebownisku",
           EN: "Façade and tower of St Adalbert’s Church in Trzebownisko",
         },
         year: 2017,
@@ -956,7 +956,7 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
       {
         src: wolkaPodlesnaChurch2017,
         alt: {
-          PL: "Fasada i wieża kościoła św. Jadwigi Królowej w Wólce Podleśnej",
+          PL: "Fasada i wieża Kościoła św. Jadwigi Królowej w Wólce Podleśnej",
           EN: "Façade and tower of the Church of St Jadwiga the Queen in Wólka Podleśna",
         },
         year: 2017,
