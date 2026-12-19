@@ -277,6 +277,30 @@ test("keeps the photo visible while scrolling the caption in landscape", async (
   await expect(modal).toHaveCount(0);
 });
 
+test("shows the start of the caption below a photo on short phones", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 480, height: 320 });
+  await page.goto("/portfolio");
+  await page.locator("main button[aria-haspopup=dialog]").first().click();
+  const dialog = page.getByRole("dialog");
+  const title = dialog.getByRole("heading", { level: 2 });
+  for (const size of [100, 200]) {
+    await page.addStyleTag({ content: `html { font-size: ${size}% }` });
+    await expect(dialog.locator("figure img")).toBeInViewport({ ratio: 0.99 });
+    const frame = await bounds(dialog.locator("figure"));
+    const text = await bounds(title);
+    const line = await title.evaluate((el) =>
+      parseFloat(getComputedStyle(el).lineHeight)
+    );
+    expect(text.y + line).toBeLessThanOrEqual(frame.y + frame.height);
+    await expectNoOverflow(page);
+  }
+  const last = dialog.getByRole("link").last();
+  await last.scrollIntoViewIfNeeded();
+  await expect(last).toBeInViewport({ ratio: 1 });
+});
+
 test("keeps the carousel between its gutters after rotation", async ({
   page,
 }) => {
