@@ -18,7 +18,6 @@ type QuestionProps = {
   question: QuizQuestion;
   number: number;
   total: number;
-  timed: boolean;
   onComplete: (result: Result) => void;
 };
 
@@ -26,7 +25,6 @@ export default function Question({
   question,
   number,
   total,
-  timed,
   onComplete,
 }: QuestionProps) {
   const { language } = useLanguage();
@@ -89,14 +87,10 @@ export default function Question({
             </span>
           )}
         </span>
-        {timed ? (
-          <QuestionTimer
-            stopped={selection !== null || paused}
-            onTimeout={skip}
-          />
-        ) : (
-          <span>{content.untimed}</span>
-        )}
+        <QuestionTimer
+          stopped={selection !== null || paused}
+          onTimeout={skip}
+        />
       </div>
       <img
         className={classes.photo}

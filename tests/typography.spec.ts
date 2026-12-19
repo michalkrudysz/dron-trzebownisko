@@ -109,7 +109,7 @@ for (const language of ["PL", "EN"]) {
         "/portfolio",
         "/references",
         "/discover",
-        "/quiz?timer=off",
+        "/quiz",
       ]) {
         await page.goto(path);
         await expect(page.getByRole("main")).toBeVisible();

@@ -4,7 +4,6 @@ import type { Result } from "../src/types/quiz";
 type QuizCopy = {
   question: string;
   timer: string;
-  untimed: string;
   selected: string;
   feedback: Record<Result, string>;
   summary: string;
@@ -18,7 +17,6 @@ const QUIZ_CONTENT = {
   PL: {
     question: "Pytanie",
     timer: "Pozostały czas",
-    untimed: "Bez limitu",
     selected: "Wybrano",
     feedback: {
       correct: "Dobrze!",
@@ -34,7 +32,6 @@ const QUIZ_CONTENT = {
   EN: {
     question: "Question",
     timer: "Time left",
-    untimed: "No time limit",
     selected: "Selected",
     feedback: {
       correct: "Correct!",

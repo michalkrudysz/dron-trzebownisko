@@ -1,5 +1,4 @@
 import { useCallback, useState } from "react";
-import { useSearchParams } from "react-router-dom";
 import QUESTIONS from "../../data/questions";
 import Question from "../components/Question";
 import QuizEnd from "../components/QuizEnd";
@@ -8,7 +7,6 @@ import { previewImage, quizPhotoSizes } from "../utils/previewSources";
 
 export default function Quiz() {
   const [results, setResults] = useState<Result[]>([]);
-  const [params] = useSearchParams();
   const question = QUESTIONS[results.length];
 
   const complete = useCallback((result: Result) => {
@@ -25,7 +23,6 @@ export default function Quiz() {
         question={question}
         number={results.length + 1}
         total={QUESTIONS.length}
-        timed={params.get("timer") !== "off"}
         onComplete={complete}
       />
       <div hidden>

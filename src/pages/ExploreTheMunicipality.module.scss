@@ -52,20 +52,11 @@
     padding-inline: 4vw;
   }
 
-  > a:first-of-type,
+  > a,
   .select {
     width: min(100%, 17rem);
     margin-top: auto;
   }
-}
-
-.untimed {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  margin-top: 0.25rem;
-  text-underline-offset: 0.2em;
-  color: var(--accent);
 }
 
 .action h2,

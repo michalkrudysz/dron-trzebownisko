@@ -6,7 +6,6 @@ type ExploreCopy = {
   quizTitle: string;
   quizDescription: string;
   quizButton: string;
-  untimed: string;
   findPlaceTitle: string;
   findPlaceDescription: string;
   allVillages: string;
@@ -23,7 +22,6 @@ const EXPLORE_MUNICIPALITY_CONTENT = {
     quizDescription:
       "Sprawdź, jak dobrze znasz Jasionkę. Masz 10 sekund na każde z pięciu pytań.",
     quizButton: "Rozpocznij",
-    untimed: "Graj bez limitu czasu",
     findPlaceTitle: "Znajdź miejsce",
     findPlaceDescription:
       "Wybierz miejscowość, by wyświetlić dostępne materiały.",
@@ -40,7 +38,6 @@ const EXPLORE_MUNICIPALITY_CONTENT = {
     quizDescription:
       "How well do you know Jasionka? You have 10 seconds for each of the five questions.",
     quizButton: "Start",
-    untimed: "Play without a time limit",
     findPlaceTitle: "Find a place",
     findPlaceDescription: "Select a village to view available materials.",
     allVillages: "All villages",

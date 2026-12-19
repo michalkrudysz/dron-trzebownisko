@@ -47,7 +47,7 @@ Every page ends with the same [responsive footer](src/components/_footer.scss). 
 
 Each route waits for its styles, fonts and decoded images, including the last gallery thumbnail. If a font fails, the browser uses the system font. All eight home logos and the five quiz images are ready before the rotation or timer starts. A slow connection exposes a reload link. If a page module fails or an image has no working fallback, visitors can retry. Full-resolution photos, scans and films load on request.
 
-Home shows three references at a time. They rotate automatically every 2.5 seconds. Hovering holds the current set. Focusing or pressing a card stops rotation for the rest of the visit to that page. The site respects the system preference for reduced motion. The quiz offers ten seconds per question at [the timed route](http://localhost:5173/quiz) and no time limit at [the untimed route](http://localhost:5173/quiz?timer=off). Opening the mobile menu pauses the countdown until the question is visible again.
+Home shows three references at a time. They rotate automatically every 2.5 seconds. Hovering holds the current set. Focusing or pressing a card stops rotation for the rest of the visit to that page. The site respects the system preference for reduced motion. The [quiz](http://localhost:5173/quiz) gives players ten seconds per question. Opening the mobile menu pauses the countdown until the question is visible again.
 
 ## TypeScript conventions
 

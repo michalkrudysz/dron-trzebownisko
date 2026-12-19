@@ -178,12 +178,7 @@ test("keeps the footer layout and softens its glow away from home", async ({
     await expect(footer).toHaveText(/^©\u00a02017–\d{4} Michał\u00a0Krudysz$/u);
     const home = await appearance();
     expect(home.opacity).toBe(width === 1366 ? "1" : "0.45");
-    for (const path of [
-      "/portfolio",
-      "/references",
-      "/discover",
-      "/quiz?timer=off",
-    ]) {
+    for (const path of ["/portfolio", "/references", "/discover", "/quiz"]) {
       await page.goto(path);
       await expect(main).toBeVisible();
       await expect(footer).toHaveCount(1);

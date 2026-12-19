@@ -48,7 +48,7 @@ test("keeps the document title and description in sync with navigation and langu
   await expect(page).toHaveTitle(
     "Explore the Municipality – Dron Trzebownisko"
   );
-  await page.getByRole("link", { name: "Play without a time limit" }).click();
+  await page.getByRole("link", { name: "Start", exact: true }).click();
   await expect(page).toHaveTitle("Jasionka quiz – Dron Trzebownisko");
   await expect(description).toHaveAttribute("content", /five questions/);
   await page.goto("/portfolio/");
@@ -313,17 +313,19 @@ test("keeps the quiz clock, order and score across both languages", async ({
   await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
 });
 
-test("offers an untimed quiz before the first question", async ({
+test("starts the quiz from a single link and supports keyboard play", async ({
   page,
   browserName,
 }) => {
   await page.clock.install();
   await page.goto("/discover");
-  await page.getByRole("link", { name: "Graj bez limitu czasu" }).click();
+  const start = page.locator('main a[href^="/quiz"]');
+  await expect(start).toHaveCount(1);
+  await expect(start).toHaveAccessibleName("Rozpocznij");
+  await expect(start).toHaveAttribute("href", "/quiz");
+  await start.click();
   await expect(page.getByRole("status")).toHaveText("Pytanie 1 / 5");
-  await expect(page.getByRole("progressbar")).toHaveCount(0);
-  await page.clock.fastForward(60000);
-  await expect(page.getByRole("status")).toHaveText("Pytanie 1 / 5");
+  await expect(page.getByRole("progressbar")).toHaveAttribute("value", "10000");
   await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
   // On macOS WebKit, Option-Tab includes buttons in the focus order.
   await page.keyboard.press(
