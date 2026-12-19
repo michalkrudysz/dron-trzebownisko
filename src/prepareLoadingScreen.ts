@@ -2,7 +2,7 @@
 // so the loader does not have to wait for the application bundle.
 export function prepareLoadingScreen() {
   document
-    .querySelector("#loading time")
+    .querySelector("#loading [data-years]")
     ?.append(`–${new Date().getFullYear()}`);
   try {
     if (localStorage.getItem("language") === "EN")
