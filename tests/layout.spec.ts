@@ -218,3 +218,52 @@ test("keeps the carousel between its gutters after rotation", async ({
     }
   }
 });
+
+test("plays every English clip with separate touch controls on a narrow phone", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto("/portfolio");
+  await page.getByRole("button", { name: "English" }).click();
+  const previews = page.getByRole("button", { name: /^Play / });
+  await expect(previews).toHaveCount(6);
+  await expectNoOverflow(page);
+
+  for (const preview of await previews.all()) {
+    await preview.scrollIntoViewIfNeeded();
+    await expect(preview).toBeInViewport({ ratio: 0.99 });
+    const box = await bounds(preview);
+    expect(box.width).toBeGreaterThan(250);
+    await preview.click();
+    const modal = page.getByRole("dialog");
+    const video = modal.locator("video");
+    await expect(video).toHaveJSProperty("paused", false);
+    await expect
+      .poll(() =>
+        video.evaluate((el) =>
+          el instanceof HTMLVideoElement ? el.duration : 0
+        )
+      )
+      .toBeGreaterThan(0);
+    const slider = modal.getByRole("slider");
+    await slider.click();
+    await expect
+      .poll(() =>
+        video.evaluate((el) =>
+          el instanceof HTMLVideoElement ? el.currentTime / el.duration : 0
+        )
+      )
+      .toBeGreaterThan(0.35);
+    await expect(video).toHaveJSProperty("paused", false);
+    await modal.getByRole("button", { name: "Close" }).click();
+  }
+  await page.setViewportSize({ width: 844, height: 390 });
+  await previews.first().click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.locator("video")).toBeInViewport({ ratio: 0.99 });
+  await expect(dialog.getByRole("slider")).toBeInViewport({ ratio: 1 });
+  for (const control of await dialog.getByRole("button").all()) {
+    await expect(control).toBeInViewport({ ratio: 1 });
+    await control.click({ trial: true });
+  }
+});

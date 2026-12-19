@@ -1,152 +1,133 @@
-import { createPortal } from "react-dom";
-import {
-  useState,
-  useRef,
-  forwardRef,
-  type MouseEvent,
-  useEffect,
-} from "react";
-import { getMountElement } from "../utils/getMountElement";
-import { useModal, type ModalHandle } from "./useModal";
+import { useLayoutEffect, useRef, useState } from "react";
+import { useLanguage } from "../store/language/languageContext";
+import Dialog from "./Dialog";
 import classes from "./VideoModal.module.scss";
-import buttonClose from "../assets/close-reference.png";
-import buttonPlay from "../assets/play.png";
-import rightArrowPlayer from "../assets/right-arrow-player.png";
-import leftArrowPlayer from "../assets/left-arrow-player.png";
-import pause from "../assets/pause.png";
+import playIcon from "../assets/play.png";
+import pauseIcon from "../assets/pause.png";
+import forwardIcon from "../assets/right-arrow-player.png";
+import backwardIcon from "../assets/left-arrow-player.png";
 
 type VideoModalProps = {
-  videoData: string | undefined;
+  title: string;
+  src: string;
+  onDismiss: () => void;
 };
 
 function formatTime(seconds: number) {
-  const result = new Date(seconds * 1000).toISOString().slice(11, 19);
-  return result.startsWith("00:") ? result.slice(3) : result;
+  const minutes = Math.floor(seconds / 60);
+  const rest = Math.floor(seconds % 60);
+  return `${String(minutes).padStart(2, "0")}:${String(rest).padStart(2, "0")}`;
 }
 
-const VideoModal = forwardRef<ModalHandle, VideoModalProps>(function VideoModal(
-  { videoData },
-  ref
-) {
-  const { isOpen, closeModal } = useModal(ref);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const [currentTime, setCurrentTime] = useState(0);
+export default function VideoModal({ title, src, onDismiss }: VideoModalProps) {
+  const { language } = useLanguage();
+  const polish = language === "PL";
+  const video = useRef<HTMLVideoElement>(null);
+  const playButton = useRef<HTMLButtonElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [duration, setDuration] = useState(0);
+  const [time, setTime] = useState(0);
 
-  function togglePlayPause() {
-    const video = videoRef.current;
-    if (!video) return;
-
-    if (video.paused) {
-      video.play().catch(() => setIsPlaying(false));
-    } else {
-      video.pause();
-      setIsPlaying(false);
-    }
-  }
-
-  function skipSeconds(offset: -10 | 10) {
-    const video = videoRef.current;
-    if (video) video.currentTime += offset;
-  }
-
-  function handleProgressBarClick(event: MouseEvent<HTMLDivElement>) {
-    const video = videoRef.current;
-    if (!video || !Number.isFinite(video.duration)) return;
-
-    const { left, width } = event.currentTarget.getBoundingClientRect();
-    if (width > 0) {
-      video.currentTime = ((event.clientX - left) / width) * video.duration;
-    }
-  }
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!isOpen || !video) return;
-
-    video.play().catch(() => setIsPlaying(false));
-    const interval = setInterval(() => {
-      if (Number.isFinite(video.duration) && video.duration > 0) {
-        setProgress((video.currentTime / video.duration) * 100);
-      }
-      setCurrentTime(video.currentTime);
-    }, 100);
-
-    return () => clearInterval(interval);
-  }, [isOpen]);
-
-  useEffect(() => {
-    function handleKeydown(event: KeyboardEvent) {
-      if (event.code === "Space") {
-        event.preventDefault();
-        togglePlayPause();
-      }
-    }
-
-    document.addEventListener("keydown", handleKeydown);
-    return () => document.removeEventListener("keydown", handleKeydown);
+  useLayoutEffect(() => {
+    playButton.current?.focus();
   }, []);
 
-  if (!isOpen) {
-    return null;
+  function togglePlayback() {
+    const player = video.current;
+    if (!player) return;
+    if (player.paused) {
+      void player.play().catch(() => {
+        setPlaying(false);
+      });
+    } else {
+      player.pause();
+    }
   }
 
-  return createPortal(
-    <>
-      <div
-        className={classes["progress-container"]}
-        onClick={handleProgressBarClick}
-      >
-        <div className={classes["current-time"]}>{formatTime(currentTime)}</div>
-        <div
-          className={classes["progress-bar"]}
-          style={{ width: `${progress}%` }}
-        ></div>
-      </div>
-      <img
-        className={classes["button-close"]}
-        onClick={closeModal}
-        src={buttonClose}
-        alt="close"
-      />
-      <div className={classes.controls}>
-        <button onClick={() => skipSeconds(-10)}>
-          <img src={leftArrowPlayer} alt="backward" />
-        </button>
-        <button onClick={togglePlayPause}>
-          {isPlaying ? (
-            <img src={pause} alt="pause" />
-          ) : (
-            <img src={buttonPlay} alt="play" />
-          )}
-        </button>
-        <button onClick={() => skipSeconds(10)}>
-          <img src={rightArrowPlayer} alt="forward" />
-        </button>
-      </div>
-      <div className={classes.modal} onClick={togglePlayPause}>
-        <div className={classes["modal-content"]}>
-          <video
-            ref={videoRef}
-            className={classes.video}
-            onPlay={() => setIsPlaying(true)}
-            controls={false}
-            autoPlay
-          >
-            <source
-              onClick={(e) => e.stopPropagation()}
-              src={videoData}
-              type="video/mp4"
+  function seek(to: number) {
+    const player = video.current;
+    if (!player || !duration) return;
+    player.currentTime = Math.max(0, Math.min(to, duration));
+    setTime(player.currentTime);
+  }
+
+  function skip(seconds: -10 | 10) {
+    if (video.current) seek(video.current.currentTime + seconds);
+  }
+
+  const playLabel = playing
+    ? polish
+      ? "Pauza"
+      : "Pause"
+    : polish
+      ? "Odtwórz"
+      : "Play";
+
+  return (
+    <Dialog mount="video-modal" label={title} onDismiss={onDismiss}>
+      <div className={classes.player}>
+        <video
+          aria-label={title}
+          ref={video}
+          src={src}
+          autoPlay
+          playsInline
+          onClick={togglePlayback}
+          onPlay={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
+          onEnded={() => setPlaying(false)}
+          onDurationChange={({ currentTarget }) => {
+            if (Number.isFinite(currentTarget.duration))
+              setDuration(currentTarget.duration);
+          }}
+          onTimeUpdate={({ currentTarget }) =>
+            setTime(currentTarget.currentTime)
+          }
+        />
+        <div className={classes.controls}>
+          <div className={classes.buttons}>
+            <button
+              type="button"
+              aria-label={polish ? "Cofnij o 10 sekund" : "Back 10 seconds"}
+              onClick={() => skip(-10)}
+            >
+              <img src={backwardIcon} alt="backward" />
+            </button>
+            <button
+              type="button"
+              ref={playButton}
+              aria-label={playLabel}
+              onClick={togglePlayback}
+            >
+              <img
+                src={playing ? pauseIcon : playIcon}
+                alt={playing ? "pause" : "play"}
+              />
+            </button>
+            <button
+              type="button"
+              aria-label={polish ? "Przewiń o 10 sekund" : "Forward 10 seconds"}
+              onClick={() => skip(10)}
+            >
+              <img src={forwardIcon} alt="forward" />
+            </button>
+          </div>
+          <div className={classes.timeline}>
+            <span>{formatTime(time)}</span>
+            <input
+              type="range"
+              min={0}
+              max={duration}
+              step={0.1}
+              value={time}
+              aria-label={polish ? "Pozycja filmu" : "Video position"}
+              aria-valuetext={formatTime(time)}
+              onChange={(event) => seek(event.currentTarget.valueAsNumber)}
             />
-          </video>
+            <span>{formatTime(duration)}</span>
+          </div>
         </div>
       </div>
-
-      <div className={classes.shadow}></div>
-    </>,
-    getMountElement("video-modal")
+    </Dialog>
   );
-});
-
-export default VideoModal;
+}

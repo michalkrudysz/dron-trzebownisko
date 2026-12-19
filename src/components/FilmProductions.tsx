@@ -1,27 +1,27 @@
-import type { ProductionsSection } from "../../data/portfolioContent";
-import classes from "./FilmProductions.module.scss";
-import Film from "./Film";
+import { productions, productionTitle } from "../../data/portfolioContent";
 import { useLanguage } from "../store/language/languageContext";
+import VideoPreview from "./VideoPreview";
+import classes from "./FilmProductions.module.scss";
 
-type FilmProductionsProps = {
-  content: ProductionsSection;
-};
-
-export default function FilmProductions({ content }: FilmProductionsProps) {
+export default function FilmProductions() {
   const { language } = useLanguage();
 
-  const substance = content[language];
-
   return (
-    <>
-      <div className={classes.top}>
-        <h1 className={classes.title}>{substance.title}</h1>
-      </div>
-      <div className={classes["film-productions"]}>
-        {substance.materials.map((material, index) => (
-          <Film key={index} material={material} isReversed={index % 2 !== 0} />
-        ))}
-      </div>
-    </>
+    <section>
+      <h2>{productionTitle[language]}</h2>
+      {productions.map((video) => (
+        <article className={classes.production} key={video.src}>
+          <div>
+            <h3>{video.title[language]}</h3>
+            <p>{video.description[language]}</p>
+            <p className={classes.year}>
+              {language === "PL" ? "Rok produkcji" : "Year of production"}:{" "}
+              {video.year}
+            </p>
+          </div>
+          <VideoPreview video={video} />
+        </article>
+      ))}
+    </section>
   );
 }

@@ -86,7 +86,10 @@ test("wraps around the portfolio carousel and opens the selected photo", async (
 
 test("plays, pauses, seeks and resumes a production", async ({ page }) => {
   await page.goto("/portfolio");
-  await page.getByAltText("Film korporacyjny", { exact: true }).click();
+  const preview = page.getByRole("button", {
+    name: "Odtwórz Film korporacyjny",
+  });
+  await preview.click();
   const modal = page.locator("#video-modal");
   const video = modal.locator("video");
   const currentTime = () =>
@@ -114,12 +117,16 @@ test("plays, pauses, seeks and resumes a production", async ({ page }) => {
     }
   });
   await expect(video).toHaveJSProperty("ended", true);
-  await expect(modal.getByAltText("pause")).toBeVisible();
+  await expect(modal.getByAltText("play")).toBeVisible();
   await page.keyboard.press("Space");
   await expect(video).toHaveJSProperty("paused", false);
   await expect.poll(currentTime).toBeLessThan(5);
   await modal.getByAltText("close").click();
+  await expect(modal).toBeEmpty();
+  await expect(preview).toBeFocused();
   await page.keyboard.press("Space");
+  await expect(video).toBeVisible();
+  await page.keyboard.press("Escape");
   await expect(modal).toBeEmpty();
 });
 

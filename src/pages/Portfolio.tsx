@@ -1,4 +1,5 @@
-import PORTFOLIO_CONTENT from "../../data/portfolioContent";
+import { introduction } from "../../data/portfolioContent";
+import { portfolioPhotos } from "../../data/portfolioPhotos";
 import PhotoCarousel from "../components/PhotoCarousel";
 import FilmEditing from "../components/FilmEditing";
 import FilmProductions from "../components/FilmProductions";
@@ -15,15 +16,14 @@ const skills = [
 
 export default function Portfolio() {
   const { language } = useLanguage();
-  const [intro, gallery, editing, productions] = PORTFOLIO_CONTENT;
 
   return (
     <div className={classes.page}>
       <section className={classes.introduction}>
-        <PhotoCarousel photos={gallery.materials} />
+        <PhotoCarousel photos={portfolioPhotos} />
         <div className={classes.profile}>
           <h1>Portfolio</h1>
-          <p>{intro[language].content}</p>
+          <p>{introduction[language]}</p>
           <ul className={classes.skills}>
             {skills.map(({ name, percentage, color }) => (
               <li key={name}>
@@ -45,13 +45,11 @@ export default function Portfolio() {
           </ul>
         </div>
       </section>
-      <FilmEditing content={editing} />
-      <FilmProductions content={productions} />
+      <FilmEditing />
+      <FilmProductions />
       <section>
-        <h2 className={classes.title}>
-          {language === "PL" ? "Zdjęcia warte uwagi" : "Featured photos"}
-        </h2>
-        <PhotoGrid photos={gallery.materials} />
+        <h2>{language === "PL" ? "Zdjęcia warte uwagi" : "Featured photos"}</h2>
+        <PhotoGrid photos={portfolioPhotos} />
       </section>
     </div>
   );

@@ -58,8 +58,8 @@
   }
 }
 
-.title {
-  margin-block: var(--section-gap) 1.5rem;
+.page > section > h2 {
+  margin-bottom: 1.5rem;
   text-align: center;
   font-size: clamp(1.5rem, 3vw, 2.125rem);
 }
