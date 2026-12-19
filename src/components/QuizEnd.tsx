@@ -21,6 +21,10 @@ export default function QuizEnd({ results, onRetry }: QuizEndProps) {
   const { language } = useLanguage();
   const content = QUIZ_CONTENT[language];
   const heading = useQuizHeading();
+  const percentage = new Intl.NumberFormat(language, {
+    style: "percent",
+    minimumFractionDigits: 2,
+  });
 
   return (
     <section className={classes.summary}>
@@ -30,12 +34,11 @@ export default function QuizEnd({ results, onRetry }: QuizEndProps) {
       <dl>
         {categories.map((category) => {
           const count = results.filter((result) => result === category).length;
-          const percentage = ((100 * count) / results.length).toFixed(2);
           return (
             <div key={category}>
               <dt>{content.labels[category]}</dt>
               <dd>
-                {count} ({percentage}%)
+                {count} ({percentage.format(count / results.length)})
               </dd>
             </div>
           );

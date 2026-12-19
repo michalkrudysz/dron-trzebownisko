@@ -225,9 +225,9 @@ test("scores correct, incorrect and timed-out answers and restarts the quiz", as
   }
 
   await expect(page.getByRole("definition")).toHaveText([
-    "1 (20.00%)",
-    "3 (60.00%)",
-    "1 (20.00%)",
+    "1 (20,00%)",
+    "3 (60,00%)",
+    "1 (20,00%)",
   ]);
   await page.getByRole("button", { name: "Powtórz test" }).click();
   await page.clock.resume();
@@ -295,7 +295,7 @@ test("keeps the quiz clock, order and score across both languages", async ({
     await page.clock.runFor(3000);
   }
   const score = page.getByRole("definition").first();
-  await expect(score).toHaveText("5 (100.00%)");
+  await expect(score).toHaveText("5 (100,00%)");
   await english.click();
   await expect(score).toHaveText("5 (100.00%)");
   await page.getByText("Answers and sources").click();
