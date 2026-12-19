@@ -131,12 +131,14 @@ test("walks through visible villages, wraps and stays within the selected villag
   await expect(counter).toHaveText("6 / 6");
   await dialog.getByRole("link").last().press("ArrowRight");
   await expect(counter).toHaveText("1 / 6");
+  await expect(dialog.locator("figure")).toBeFocused();
   await expect(dialog.getByRole("link")).toHaveAttribute(
     "href",
     /gospodarkapodkarpacka/
   );
   await page.keyboard.press("ArrowLeft");
   await expect(counter).toHaveText("6 / 6");
+  await expect(dialog.locator("figure")).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(photos.first()).toBeFocused();
   await expect(photos).toHaveCount(6);
@@ -190,9 +192,20 @@ test.describe("touch gallery", () => {
     await page.setViewportSize({ width: 480, height: 320 });
     await dialog.getByRole("link").last().scrollIntoViewIfNeeded();
     expect(await figure.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
+    // A flick can deliver its last scroll delta one frame after the next tap.
+    await figure.evaluate((slide) => {
+      slide
+        .closest("dialog")
+        ?.addEventListener(
+          "click",
+          () => requestAnimationFrame(() => slide.scrollBy(0, 14)),
+          { once: true }
+        );
+    });
     await next.tap();
     await expect(count).toHaveText("2 / 50");
-    await expect(figure).toHaveJSProperty("scrollTop", 0);
+    await page.evaluate(() => new Promise(requestAnimationFrame));
+    expect(await figure.evaluate((el) => el.scrollTop)).toBe(0);
     await next.tap();
     await expect(count).toHaveText("3 / 50");
     await dialog.getByRole("button", { name: "Close" }).tap();

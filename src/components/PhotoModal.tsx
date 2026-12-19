@@ -108,7 +108,10 @@ export default function PhotoModal({
   const figure = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
-    figure.current?.scrollTo(0, 0);
+    // Replacing a slide also removes a focused caption link. Keep keyboard
+    // navigation inside the dialog without stealing focus from its controls.
+    if (document.activeElement === document.body)
+      figure.current?.focus({ preventScroll: true });
   }, [index]);
 
   const photo = photos[index];
@@ -123,18 +126,12 @@ export default function PhotoModal({
       mount="photo"
       label={title}
       onDismiss={() => onDismiss(index)}
-      onKeyDown={(event) => {
-        onKeyDown(event);
-        if (
-          event.defaultPrevented &&
-          event.target instanceof Node &&
-          figure.current?.contains(event.target)
-        )
-          figure.current.focus({ preventScroll: true });
-      }}
+      onKeyDown={onKeyDown}
     >
       <div className={classes.viewer}>
+        {/* Each scroll container owns the momentum of its own touch gesture. */}
         <figure
+          key={photo.src}
           ref={figure}
           className={classes.photo}
           tabIndex={0}
@@ -142,7 +139,6 @@ export default function PhotoModal({
           {...swipe}
         >
           <ViewerImage
-            key={photo.src}
             src={photo.src}
             alt={title}
             preview={fallback}
