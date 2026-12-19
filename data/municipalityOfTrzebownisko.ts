@@ -883,30 +883,61 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
     materials: [
       {
         src: trzebowniskoChurch2017,
-        alt: { PL: "zdjęcie portu lotniczego", EN: "photo of the airport" },
+        alt: {
+          PL: "Fasada i wieża kościoła św. Wojciecha w Trzebownisku",
+          EN: "Façade and tower of St Adalbert’s Church in Trzebownisko",
+        },
         year: 2017,
         info: {
-          PL: "Port lotniczy Rzeszów-Jasionka był pierwszym w Polsce, który wprowadził bezkontaktowe bramki bezpieczeństwa.",
-          EN: "Rzeszów-Jasionka Airport was the first in Poland to introduce contactless security gates.",
+          PL: "W listopadzie 1969 roku w Trzebownisku poświęcono trzy dzwony o imionach Wojciech, Maria i Jan. Podczas rozbudowy kościoła przeniesiono je do wieży nad głównym wejściem.",
+          EN: "In November 1969, three bells named Wojciech, Maria and Jan were blessed in Trzebownisko. When the church was extended, the bells were moved to the tower above the main entrance.",
         },
+        sources: [
+          {
+            label: "Trzebownisko ma 600 lat · PDF 125",
+            url: "https://trzebownisko.pl/wp-content/uploads/2024/12/Monografia-Trzebownisko-ma-600-lat.pdf#page=125",
+          },
+          {
+            label: "Trzebownisko ma 600 lat · PDF 131",
+            url: "https://trzebownisko.pl/wp-content/uploads/2024/12/Monografia-Trzebownisko-ma-600-lat.pdf#page=131",
+          },
+        ],
       },
       {
         src: trzebowniskoSchool2017,
-        alt: { PL: "zdjęcie portu lotniczego", EN: "photo of the airport" },
+        alt: {
+          PL: "Fasada i dziedziniec szkoły podstawowej w Trzebownisku",
+          EN: "The façade and courtyard of Trzebownisko Primary School",
+        },
         year: 2017,
         info: {
-          PL: "Port lotniczy Rzeszów-Jasionka był pierwszym w Polsce, który wprowadził bezkontaktowe bramki bezpieczeństwa.",
-          EN: "Rzeszów-Jasionka Airport was the first in Poland to introduce contactless security gates.",
+          PL: "Świetlica szkolna w Trzebownisku, otwarta w 1949 roku, raz w miesiącu zamieniała się w kino. Z Rzeszowa przyjeżdżała ekipa, która wyświetlała dzieciom filmy.",
+          EN: "The school’s common room opened in 1949 and doubled as a cinema once a month. A team from Rzeszów came to Trzebownisko to screen films for the children.",
         },
+        sources: [
+          {
+            label: "Trzebownisko ma 600 lat · PDF 108",
+            url: "https://trzebownisko.pl/wp-content/uploads/2024/12/Monografia-Trzebownisko-ma-600-lat.pdf#page=108",
+          },
+        ],
       },
       {
         src: trzebowniskoSchool2017_2,
-        alt: { PL: "zdjęcie portu lotniczego", EN: "photo of the airport" },
+        alt: {
+          PL: "Dwa korty tenisowe przed szkołą w Trzebownisku",
+          EN: "Two tennis courts in front of the school in Trzebownisko",
+        },
         year: 2017,
         info: {
-          PL: "Port lotniczy Rzeszów-Jasionka był pierwszym w Polsce, który wprowadził bezkontaktowe bramki bezpieczeństwa.",
-          EN: "Rzeszów-Jasionka Airport was the first in Poland to introduce contactless security gates.",
+          PL: "Już w 2013 roku gimnazjaliści z Trzebowniska mieli do dyspozycji zestaw do nauki robotyki. Na parterze tego samego budynku mieściło się publiczne przedszkole.",
+          EN: "By 2013, students at Trzebownisko’s lower secondary school already had a robotics kit for their classes. A public preschool occupied the ground floor of the same building.",
         },
+        sources: [
+          {
+            label: "Trzebownisko ma 600 lat · PDF 110",
+            url: "https://trzebownisko.pl/wp-content/uploads/2024/12/Monografia-Trzebownisko-ma-600-lat.pdf#page=110",
+          },
+        ],
       },
     ],
   },
@@ -924,21 +955,39 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
     materials: [
       {
         src: wolkaPodlesnaChurch2017,
-        alt: { PL: "zdjęcie portu lotniczego", EN: "photo of the airport" },
+        alt: {
+          PL: "Fasada i wieża kościoła św. Jadwigi Królowej w Wólce Podleśnej",
+          EN: "Façade and tower of the Church of St Jadwiga the Queen in Wólka Podleśna",
+        },
         year: 2017,
         info: {
-          PL: "Port lotniczy Rzeszów-Jasionka był pierwszym w Polsce, który wprowadził bezkontaktowe bramki bezpieczeństwa.",
-          EN: "Rzeszów-Jasionka Airport was the first in Poland to introduce contactless security gates.",
+          PL: "Zimą na przełomie 1982 i 1983 roku w nowym kościele w Wólce Podleśnej odprawiano już msze, choć budynek nie miał jeszcze okien. Przed przeciągami chroniła wiernych folia rozpięta w otworach okiennych.",
+          EN: "Mass was already being celebrated in the new church in Wólka Podleśna in the winter of 1982–83, before the windows were installed. Plastic sheeting stretched across the openings kept out the draughts.",
         },
+        sources: [
+          {
+            label: "Parafia św. Jadwigi Królowej w Wólce Podleśnej",
+            url: "https://parafia-jadwiga.pl/historia-parafii/2/",
+          },
+        ],
       },
       {
         src: wolkaPodlesnaFootballStadium2017,
-        alt: { PL: "zdjęcie portu lotniczego", EN: "photo of the airport" },
+        alt: {
+          PL: "Pawilon LKS Leśna i boiska w Wólce Podleśnej z lotu ptaka",
+          EN: "Aerial view of the LKS Leśna clubhouse and pitches in Wólka Podleśna",
+        },
         year: 2017,
         info: {
-          PL: "Port lotniczy Rzeszów-Jasionka był pierwszym w Polsce, który wprowadził bezkontaktowe bramki bezpieczeństwa.",
-          EN: "Rzeszów-Jasionka Airport was the first in Poland to introduce contactless security gates.",
+          PL: "W lipcu 2017 roku piłkarze Leśnej uczcili otwarcie nowego pawilonu zwycięstwem na własnym boisku. W finale Pucharu Wójta Gminy Trzebownisko pokonali drużynę z Jasionki.",
+          EN: "In July 2017, Leśna celebrated the opening of their new clubhouse with a home win. They beat Jasionka in the final of the Trzebownisko Mayor’s Cup.",
         },
+        sources: [
+          {
+            label: "Przygoda z piłką · PDF 26, 43",
+            url: "https://trzebownisko.pl/wp-content/uploads/2026/11/Przygoda-z-pilka-e-publikacja.pdf#page=26",
+          },
+        ],
       },
     ],
   },
@@ -956,21 +1005,43 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
     materials: [
       {
         src: zaczernieSchool2018,
-        alt: { PL: "zdjęcie portu lotniczego", EN: "photo of the airport" },
+        alt: {
+          PL: "Szkoła w Zaczerniu z dziedzińcem i bieżnią w tle",
+          EN: "The school in Zaczernie with its courtyard and running track beyond",
+        },
         year: 2017,
         info: {
-          PL: "Port lotniczy Rzeszów-Jasionka był pierwszym w Polsce, który wprowadził bezkontaktowe bramki bezpieczeństwa.",
-          EN: "Rzeszów-Jasionka Airport was the first in Poland to introduce contactless security gates.",
+          PL: "Już w 1623 roku w Zaczerniu działała szkoła parafialna. Widoczny na zdjęciu budynek z czerwonym dachem otwarto w 1996 roku.",
+          EN: "Zaczernie had a parish school as early as 1623. The red-roofed school building in the photo opened in 1996.",
         },
+        sources: [
+          {
+            label: "Rocznik Kolbuszowski",
+            url: "https://rocznikkolbuszowski.pl/?p=3140",
+          },
+          {
+            label: "Gmina Trzebownisko · PDF 44",
+            url: "https://trzebownisko.pl/wp-content/uploads/2024/12/Gminny-Program-Opieki-nad-Zabytkami-Gminy-Trzebownisko.pdf#page=44",
+          },
+        ],
       },
       {
         src: zaczernieSchool2018_2,
-        alt: { PL: "zdjęcie portu lotniczego", EN: "photo of the airport" },
+        alt: {
+          PL: "Czterotorowa bieżnia i boiska przy szkole w Zaczerniu z lotu ptaka",
+          EN: "Aerial view of the four-lane track and sports courts at Zaczernie school",
+        },
         year: 2017,
         info: {
-          PL: "Port lotniczy Rzeszów-Jasionka był pierwszym w Polsce, który wprowadził bezkontaktowe bramki bezpieczeństwa.",
-          EN: "Rzeszów-Jasionka Airport was the first in Poland to introduce contactless security gates.",
+          PL: "Od strony domów tory sięgają poza oba łuki bieżni. W projekcie przewidziano 200 metrów na jedno okrążenie i 100 metrów na prostej.",
+          EN: "On the side nearest the houses, the lanes extend beyond both bends. The design called for a 200-metre lap and a 100-metre straight.",
         },
+        sources: [
+          {
+            label: "Gmina Trzebownisko · OnePlace",
+            url: "https://oneplace.marketplanet.pl/en/zapytania-ofertowe-przetargi/-/rfp/view/386290/budowa-boiska-szkolnego-boisko-wewnatrz-biezni-bieznia-okrezna-4-torowa-dl-200m-rzutnia-do-pchniecia-kula-bieznia-prosta-o",
+          },
+        ],
       },
     ],
   },
