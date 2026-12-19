@@ -18,7 +18,7 @@ const QUIZ_CONTENT = {
   PL: {
     question: "Pytanie",
     timer: "Pozostały czas",
-    untimed: "Bez limitu czasu",
+    untimed: "Bez limitu",
     selected: "Wybrano",
     feedback: {
       correct: "Dobrze!",

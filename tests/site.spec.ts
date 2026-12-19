@@ -276,6 +276,17 @@ test("offers an untimed quiz before the first question", async ({ page }) => {
   await page.keyboard.press("Enter");
   await page.clock.runFor(3000);
   await expect(page.getByRole("status")).toHaveText("Pytanie 2 / 5");
+
+  await page.setViewportSize({ width: 480, height: 320 });
+  await page.evaluate(() => document.fonts.ready);
+  for (let question = 2; question < 5; question++) {
+    await page.getByRole("main").getByRole("button").first().click();
+    await page.clock.runFor(3000);
+  }
+  await expect(page.getByRole("status")).toHaveText("Pytanie 5 / 5");
+  await expect(page.getByRole("heading", { level: 1 })).toBeInViewport({
+    ratio: 1,
+  });
 });
 
 test("gives every village its own bilingual introduction and source", async ({
