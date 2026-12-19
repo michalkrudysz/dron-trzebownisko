@@ -987,8 +987,8 @@ export const portfolioPhotos: readonly Photo[] = [
         url: "https://www.gov.pl/web/nadlesnictwo-rymanow/ochrona-przyrody",
       },
       {
-        label: "Miasto i Gmina Sieniawa · PDF 49",
-        url: "https://bip.sieniawa.pl/downloadFile/2314#page=49",
+        label: "Ministerstwo Środowiska · PDF 62",
+        url: "https://www.gov.pl/attachment/654588a8-afea-4658-a5d3-6254db04e424#page=62",
       },
       {
         label: "Gmina Tryńcza · 2017",
