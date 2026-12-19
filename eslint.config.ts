@@ -53,6 +53,7 @@ export default defineConfig(
         "error",
         { "ts-expect-error": true },
       ],
+      "@typescript-eslint/prefer-as-const": "off",
       "@typescript-eslint/consistent-type-assertions": [
         "error",
         { assertionStyle: "never" },

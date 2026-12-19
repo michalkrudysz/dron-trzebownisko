@@ -40,7 +40,7 @@ export const introduction = {
   EN: `My passion for documenting unforgettable moments, both while traveling and in everyday life, has resulted in the creation of an extensive collection. This portfolio is also a space where I present my experience in creating coverage of events, corporate films, commercials, or investment documentation. Thanks to cooperation with various companies, especially in creating wedding films, I have accumulated a film editing portfolio counting dozens of completed projects.`,
 } satisfies Localized<string>;
 
-export const editingCopy = {
+export const editingCopy: Localized<EditingCopy> = {
   PL: {
     title: `Postprodukcja wideo`,
     description: `W procesie postprodukcji wideo rolę odgrywa nie tylko materiał
@@ -59,12 +59,12 @@ export const editingCopy = {
         momentów.`,
       `Dobór muzyki i efektów dźwiękowych, które harmonizują z obrazem i
         wzbogacają narrację.`,
-      `Kolor korekcja, dostosowując tonację i nastrój obrazu do klimatu
-        historii oraz preferencji klienta.`,
+      `Korekcja barwna dopasowująca tonację i nastrój obrazu do opowieści
+        oraz preferencji klienta.`,
       `Przejrzyste struktury folderów, nazwy sekwencji i oznaczenia
         kolorystyczne na osi czasu, ułatwiające zarządzanie projektem i
         współpracę.`,
-      `Szczególna uwaga na jakość audio-wizualną, w tym stabilizację
+      `Szczególna uwaga na jakość audiowizualną, w tym stabilizację
         obrazu, eliminację pustych klatek, płynne przejścia audio oraz
         redukcję szumów.`,
     ],
@@ -86,9 +86,9 @@ export const editingCopy = {
     ],
     info: `Unfortunately, I cannot publicly share materials created for clients. However, I would like to present two music videos that have been published on the YouTube platform.`,
   },
-} satisfies Localized<EditingCopy>;
+};
 
-export const editingClips = [
+export const editingClips: readonly [Video, Video] = [
   {
     poster: idaICezary,
     src: idaICezaryVideo,
@@ -101,7 +101,7 @@ export const editingClips = [
     aspectRatio: "64 / 27",
     title: { PL: "Marzena i Szczepan", EN: "Marzena and Szczepan" },
   },
-] satisfies readonly [Video, Video];
+];
 
 export const productionTitle = {
   PL: `Własne produkcje`,
