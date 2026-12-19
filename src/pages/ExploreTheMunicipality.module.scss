@@ -48,6 +48,10 @@
     text-wrap: balance;
   }
 
+  @container (width < 18rem) {
+    padding-inline: 4vw;
+  }
+
   > a:first-of-type,
   .select {
     width: min(100%, 17rem);

@@ -1,5 +1,5 @@
 .dialog {
-  --inset: clamp(0.5rem, 2vmin, 1.5rem);
+  --inset: clamp(8px, 2vmin, 1.5rem);
   --top: max(var(--inset), env(safe-area-inset-top));
   --bottom: max(var(--inset), env(safe-area-inset-bottom));
   --control-size: clamp(44px, 2.75rem, 52px);
