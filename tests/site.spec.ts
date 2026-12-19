@@ -73,6 +73,25 @@ test("filters locations, opens a photo and resets the filter on navigation", asy
   await expect(locations).toHaveCount(9);
 });
 
+test("announces village search and keyboard guidance in the selected language", async ({
+  page,
+}) => {
+  await page.goto("/discover");
+  const input = page.getByRole("combobox");
+  const log = page.getByRole("log");
+  await input.fill("Jas");
+  await expect(log).toContainText("Liczba wyników to 1.");
+  await expect(log).toContainText("Enter zatwierdza wybór");
+  const option = page.getByRole("option", { name: "Jasionka" });
+  await expect(option).toHaveCSS("outline-style", "solid");
+  await input.press("Enter");
+  await expect(page.getByRole("heading", { name: "Jasionka" })).toBeVisible();
+  await page.getByRole("button", { name: "English" }).click();
+  await input.fill("Wol");
+  await expect(log).toContainText("1 result available");
+  await expect(log).not.toContainText("wyników");
+});
+
 test("wraps around the portfolio carousel and opens the selected photo", async ({
   page,
 }) => {

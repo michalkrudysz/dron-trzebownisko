@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import Select, { type SelectInstance } from "react-select";
+import Select, { type Props, type SelectInstance } from "react-select";
 import locations, {
   type MunicipalityLocation,
 } from "../../data/municipalityOfTrzebownisko";
@@ -15,6 +15,34 @@ import classes from "./ExploreTheMunicipality.module.scss";
 const allPhotos = locations.flatMap((location) => location.materials);
 const options = [...locations].sort((a, b) => a.menuOrder - b.menuOrder);
 const locationName = (location: MunicipalityLocation) => location.name;
+
+const polishAnnouncements = {
+  screenReaderStatus: ({ count }) => `Liczba wyników to ${count}.`,
+  ariaLiveMessages: {
+    guidance: ({ context, isInitialFocus }) => {
+      if (context === "menu")
+        return "Przeglądaj strzałkami. Enter zatwierdza wybór, Escape zamyka listę.";
+      return isInitialFocus
+        ? "Wpisz nazwę miejscowości lub otwórz listę strzałką w dół."
+        : "";
+    },
+    onChange: ({ action, label, labels }) => {
+      if (action === "clear") return "Wyczyszczono wybór miejscowości.";
+      const selected = label || labels[0];
+      return selected ? `Wybrana miejscowość to ${selected}.` : "";
+    },
+    // On Apple devices react-select announces the position itself in place
+    // of aria-activedescendant.
+    onFocus: ({ focused, label, options, isSelected, isAppleDevice }) =>
+      isAppleDevice
+        ? `${label}${isSelected ? ", zaznaczona" : ""}, ${options.indexOf(focused) + 1} z ${options.length}. `
+        : "",
+    onFilter: ({ resultsMessage }) => `${resultsMessage} `,
+  },
+} satisfies Pick<
+  Props<MunicipalityLocation, false>,
+  "ariaLiveMessages" | "screenReaderStatus"
+>;
 
 export default function ExploreTheMunicipality() {
   const [selected, setSelected] = useState<MunicipalityLocation | null>(null);
@@ -57,6 +85,7 @@ export default function ExploreTheMunicipality() {
           <Select<MunicipalityLocation>
             ref={search}
             aria-labelledby="location-search"
+            {...(language === "PL" ? polishAnnouncements : {})}
             className={classes.select ?? ""}
             classNamePrefix="village"
             unstyled

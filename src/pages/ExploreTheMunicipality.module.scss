@@ -154,6 +154,8 @@
 
   :global(.village__option--is-focused) {
     background: #244b7d;
+    outline: 2px solid #9ccdff;
+    outline-offset: -2px;
   }
 
   :global(.village__option--is-selected) {
