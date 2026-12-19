@@ -7,10 +7,6 @@ type HomeCopy = {
   buttons: {
     portfolio: string;
     discover: string;
-    pauseText: string;
-    resumeText: string;
-    pause: string;
-    resume: string;
   };
 };
 
@@ -23,10 +19,6 @@ const HOME_PAGE_CONTENT = {
     buttons: {
       portfolio: "Portfolio",
       discover: "Odkryj gminę",
-      pauseText: "Pauza",
-      resumeText: "Wznów",
-      pause: "Pauza w przewijaniu referencji",
-      resume: "Wznów zmianę referencji",
     },
   },
   EN: {
@@ -37,10 +29,6 @@ const HOME_PAGE_CONTENT = {
     buttons: {
       portfolio: "Portfolio",
       discover: "Explore the Municipality",
-      pauseText: "Pause",
-      resumeText: "Resume",
-      pause: "Pause rotating references",
-      resume: "Resume rotating references",
     },
   },
 } satisfies Localized<HomeCopy>;

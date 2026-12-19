@@ -39,7 +39,7 @@ To preview a production build separately, run `npm run build` followed by `npm r
 | [data](data) | Typed copy, media imports, sources and quiz questions |
 | [tests](tests) | Playwright scenarios for the production bundle |
 
-Home shows three references at a time. Rotation pauses on interaction and starts disabled for visitors who prefer reduced motion. Visitors can also pause it manually. The quiz offers ten seconds per question at [the timed route](http://localhost:5173/quiz) and no time limit at [the untimed route](http://localhost:5173/quiz?timer=off).
+Home shows three references at a time. They rotate automatically every 2.5 seconds. Hovering holds the current set. Focusing or pressing a card stops rotation for the rest of the visit to that page. The site respects the system preference for reduced motion. The quiz offers ten seconds per question at [the timed route](http://localhost:5173/quiz) and no time limit at [the untimed route](http://localhost:5173/quiz?timer=off).
 
 ## TypeScript conventions
 

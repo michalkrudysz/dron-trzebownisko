@@ -177,6 +177,7 @@ test("loads reference scans on demand and respects reduced motion", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.clock.install();
   const scans: string[] = [];
   page.on("request", (request) => {
     if (
@@ -187,18 +188,46 @@ test("loads reference scans on demand and respects reduced motion", async ({
     }
   });
   await page.goto("/");
-  const resume = page.getByRole("button", { name: "Wznów zmianę referencji" });
-  await expect(resume).toBeVisible();
+  const cards = page.locator("section strong");
+  await expect(cards).toHaveCount(3);
+  const original = await cards.allTextContents();
+  await page.clock.runFor(10000);
+  await expect(cards).toHaveText(original);
   expect(scans).toHaveLength(0);
-  await resume.click();
-  await expect(
-    page.getByRole("button", { name: "Pauza w przewijaniu referencji" })
-  ).toBeVisible();
   await page.locator("section img").first().click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await expect.poll(() => scans.length).toBe(1);
   await page.keyboard.press("Escape");
-  await expect(resume).toBeVisible();
+  await expect(cards).toHaveText(original);
+});
+
+test("rotates the home references automatically until a card is focused", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.clock.install();
+  await page.addInitScript(() => {
+    let seed = 147;
+    Math.random = () => {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+  });
+  await page.goto("/");
+  const cards = page.locator("section strong");
+  await expect(cards).toHaveCount(3);
+  await expect(page.locator("main button")).toHaveCount(3);
+  await page.clock.pauseAt(
+    new Date(await page.evaluate(() => Date.now() + 500))
+  );
+  const original = await cards.allTextContents();
+  await page.clock.runFor(2500);
+  await expect(cards).not.toHaveText(original);
+  const updated = await cards.allTextContents();
+  await page.locator("main button").first().focus();
+  await page.keyboard.press("Shift+Tab");
+  await page.clock.runFor(10000);
+  await expect(cards).toHaveText(updated);
 });
 
 test("keeps a village filter through the menu and clears it without a reload", async ({

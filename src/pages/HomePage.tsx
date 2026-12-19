@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import NAVIGATION_CONTENT from "../../data/navigationContent";
 import HOME_PAGE_CONTENT from "../../data/homePageContent";
@@ -20,23 +20,25 @@ export default function HomePage() {
   const { language } = useLanguage();
   const content = HOME_PAGE_CONTENT[language];
   const [references, setReferences] = useState(featuredReferences);
-  const [rotating, setRotating] = useState(
-    () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
+  const [stopped, setStopped] = useState(false);
+  const cards = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
-    if (!rotating) return;
+    if (stopped) return;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const interval = setInterval(() => {
+      const list = cards.current;
+      if (
+        document.hidden ||
+        reducedMotion.matches ||
+        !list?.offsetWidth ||
+        list.matches(":hover")
+      )
+        return;
       setReferences(featuredReferences());
-    }, 10000);
-    return () => {
-      clearInterval(interval);
-    };
-  }, [rotating]);
-
-  const rotationLabel = rotating
-    ? content.buttons.pause
-    : content.buttons.resume;
+    }, 2500);
+    return () => clearInterval(interval);
+  }, [stopped]);
 
   return (
     <>
@@ -57,40 +59,15 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-          <div className={classes.showcase}>
-            <div className={classes.controls}>
-              <h2>{NAVIGATION_CONTENT[language].references}</h2>
-              <button
-                type="button"
-                className={classes.rotation}
-                onClick={() => setRotating((active) => !active)}
-                aria-label={rotationLabel}
-                title={rotationLabel}
-              >
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 16 16"
-                  aria-hidden="true"
-                  fill="currentColor"
-                >
-                  <path
-                    d={
-                      rotating ? "M3 2h3v12H3zm7 0h3v12h-3z" : "M3 1l11 7-11 7z"
-                    }
-                  />
-                </svg>
-                <span>
-                  {rotating
-                    ? content.buttons.pauseText
-                    : content.buttons.resumeText}
-                </span>
-              </button>
-            </div>
+          <div>
+            <h2 className={classes.referencesTitle}>
+              {NAVIGATION_CONTENT[language].references}
+            </h2>
             <ul
+              ref={cards}
               className={classes.cards}
-              onFocus={() => setRotating(false)}
-              onPointerDown={() => setRotating(false)}
+              onFocus={() => setStopped(true)}
+              onPointerDown={() => setStopped(true)}
             >
               {references.map((reference) => (
                 <li key={reference.id}>
