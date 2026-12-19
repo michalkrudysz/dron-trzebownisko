@@ -21,7 +21,11 @@ export default defineConfig(
   },
   {
     files: ["**/*.{ts,tsx,cts,mts}"],
-    extends: [js.configs.recommended, tseslint.configs.recommendedTypeChecked],
+    extends: [
+      js.configs.recommended,
+      tseslint.configs.strictTypeChecked,
+      tseslint.configs.stylisticTypeChecked,
+    ],
     languageOptions: {
       parserOptions: {
         projectService: true,
@@ -29,19 +33,42 @@ export default defineConfig(
       },
     },
     rules: {
-      "@typescript-eslint/array-type": "error",
+      "@typescript-eslint/array-type": ["error", { default: "array" }],
+      "@typescript-eslint/no-confusing-void-expression": [
+        "error",
+        { ignoreArrowShorthand: true },
+      ],
+      "@typescript-eslint/restrict-template-expressions": [
+        "error",
+        {
+          allowAny: false,
+          allowBoolean: false,
+          allowNullish: false,
+          allowNumber: true,
+          allowRegExp: false,
+        },
+      ],
+      "@typescript-eslint/switch-exhaustiveness-check": "error",
       "@typescript-eslint/ban-ts-comment": [
         "error",
         { "ts-expect-error": true },
+      ],
+      "@typescript-eslint/consistent-type-assertions": [
+        "error",
+        { assertionStyle: "never" },
       ],
       "@typescript-eslint/consistent-type-definitions": ["error", "type"],
       "@typescript-eslint/consistent-type-imports": "error",
       "@typescript-eslint/no-non-null-assertion": "error",
       "no-restricted-syntax": [
         "error",
-        "TSAsExpression",
-        "TSTypeAssertion",
         "[definite=true]",
+        {
+          selector:
+            ":matches(TSAsExpression, TSTypeAssertion)[typeAnnotation.typeName.name='const']",
+          message:
+            "Use a union, a tuple or satisfies instead of a const assertion.",
+        },
       ],
     },
   },
