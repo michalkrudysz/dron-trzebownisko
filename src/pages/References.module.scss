@@ -1,88 +1,55 @@
-.headline {
-  margin-top: 2.5em;
+.page {
+  display: grid;
+  width: var(--page-width);
+  max-width: 46rem;
+  margin: clamp(1.5rem, 4vw, 3rem) auto var(--section-gap);
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+}
 
-  .container {
-    display: flex;
-    justify-content: center;
+.heading {
+  text-align: center;
+  align-self: center;
 
-    .left {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
+  h1 {
+    font-size: clamp(1.8rem, 4vw, 2.875rem);
+    color: var(--accent);
+  }
 
-      h1 {
-        font-size: 2.4em;
-        font-weight: 800;
-        letter-spacing: 0.02em;
-        background-color: #5c9df2;
-        padding: 1em 2em;
-      }
-
-      p {
-        font-size: 1.05em;
-        font-weight: 400;
-        padding: 1.5em 3em 0;
-      }
-    }
-
-    .right {
-      width: 40%;
-      padding: 2em 3em;
-      margin-left: 2em;
-      margin-right: 1em;
-      background-color: #1e22298a;
-      border-top: 1px solid #5c9df2;
-      border-right: 1px solid #5c9df2;
-
-      h2 {
-        font-size: 1.05em;
-        font-weight: 300;
-        letter-spacing: 0.02em;
-      }
-    }
+  p {
+    color: var(--muted);
+    max-width: 28rem;
+    margin: 0.75rem auto 0;
+    text-wrap: balance;
   }
 }
 
 .references {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1.5em;
-  margin: 3em 0 1.5em;
-  padding: 0 8em;
-
-  li {
-    all: unset;
-  }
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.5rem);
+  list-style: none;
 }
 
-@media (max-width: 1515px) {
-  .headline {
-    margin-top: 2em;
-    .container {
-      .left {
-        h1 {
-          font-size: 1.8em;
-        }
-        p {
-          font-size: 0.9em;
-          padding: 0.7em 3em 0;
-        }
-      }
-      .right {
-        padding: 1.3em 2.5em;
-        h2 {
-          font-size: 1em;
-        }
-      }
-    }
+.story {
+  padding: clamp(1rem, 2vw, 1.75rem);
+  background: var(--panel);
+  border-left: 2px solid var(--accent);
+  color: #d3dae4;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+@container (width >= 54rem) {
+  .page {
+    max-width: 70rem;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   }
+
+  .story {
+    grid-area: 1 / 2;
+  }
+
   .references {
-    width: 100%;
-    gap: 1em;
-    margin: 2em 0 1em;
-    padding: 0 3em;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

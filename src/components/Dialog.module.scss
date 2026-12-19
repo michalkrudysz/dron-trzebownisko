@@ -1,0 +1,49 @@
+.dialog {
+  --inset: clamp(0.5rem, 2vmin, 1.5rem);
+  --top: max(var(--inset), env(safe-area-inset-top));
+  --bottom: max(var(--inset), env(safe-area-inset-bottom));
+  --available: calc(100dvh - var(--top) - var(--bottom) - 3.25rem);
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  border: none;
+  padding: var(--top) max(var(--inset), env(safe-area-inset-right))
+    var(--bottom) max(var(--inset), env(safe-area-inset-left));
+  background: transparent;
+  color: #fff;
+  overscroll-behavior: contain;
+
+  &[open] {
+    display: grid;
+    grid-template-rows: 2.75rem minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+    gap: 0.5rem;
+  }
+
+  &::backdrop {
+    background: rgb(0 3 10 / 92%);
+  }
+}
+
+.close {
+  justify-self: end;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--blue);
+  display: grid;
+  place-items: center;
+
+  img {
+    width: 100%;
+    filter: brightness(0) invert(1);
+  }
+}
+
+:global(html):has(.dialog[open]) {
+  overflow: hidden;
+}

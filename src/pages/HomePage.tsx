@@ -1,56 +1,54 @@
-import { paths } from "../paths";
-import { useEffect, useRef, useState, useCallback } from "react";
-import { useLanguage } from "../store/language/languageContext";
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import NAVIGATION_CONTENT from "../../data/navigationContent";
 import HOME_PAGE_CONTENT from "../../data/homePageContent";
 import REFERENCES from "../../data/references";
-import classes from "./HomePage.module.scss";
-import { Link } from "react-router-dom";
+import { paths } from "../paths";
+import { useLanguage } from "../store/language/languageContext";
+import { shuffle } from "../utils/shuffle";
 import ReferenceBox from "../components/ReferenceBox";
-import type { ModalHandle } from "../components/useModal";
-import ModalReference from "../components/ModalReference";
 import linkStyles from "../components/NavLink.module.scss";
-import { getRandomIndexes } from "../utils/getRandomIndexes";
-import { handleModalReference } from "../utils/handleModalReference";
+import classes from "./HomePage.module.scss";
 
-const referenceCount = 3;
 const currentYear = new Date().getFullYear();
+
+function featuredReferences() {
+  return shuffle(REFERENCES).slice(0, 3);
+}
 
 export default function HomePage() {
   const { language } = useLanguage();
-  const [indexes, setIndexes] = useState(() =>
-    getRandomIndexes(REFERENCES.length, referenceCount)
+  const content = HOME_PAGE_CONTENT[language];
+  const [references, setReferences] = useState(featuredReferences);
+  const [rotating, setRotating] = useState(
+    () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches
   );
-  const [referenceImage, setReferenceImage] = useState<string | null>(null);
-  const modalReferenceRef = useRef<ModalHandle>(null);
-
-  const refreshIndexes = useCallback(() => {
-    setIndexes(getRandomIndexes(REFERENCES.length, referenceCount));
-  }, []);
 
   useEffect(() => {
-    const intervalId = setInterval(refreshIndexes, 2500);
-    return () => clearInterval(intervalId);
-  }, [refreshIndexes]);
+    if (!rotating) return;
+    const interval = setInterval(() => {
+      setReferences(featuredReferences());
+    }, 10000);
+    return () => {
+      clearInterval(interval);
+    };
+  }, [rotating]);
 
-  const content = HOME_PAGE_CONTENT[language];
-
-  const handleReferenceClick = (imageSrc: string) => {
-    handleModalReference(setReferenceImage, modalReferenceRef, imageSrc);
-  };
+  const rotationLabel = rotating
+    ? content.buttons.pause
+    : content.buttons.resume;
 
   return (
     <>
-      <div className={classes["home-page"]}>
+      <div className={classes.home}>
         <section className={classes.section}>
-          <div className={classes["left-container"]}>
-            <h1 className={classes.h1}>
-              <span className={classes["highlighted-text"]}>
-                {content.greeting.split(" ")[0]}
-              </span>{" "}
-              {content.greeting.split(" ").slice(1).join(" ")}
+          <div>
+            <h1 className={classes.title}>
+              <span className={classes.greeting}>{content.greeting}</span>{" "}
+              {content.introduction}
             </h1>
-            <p className={classes.h2}>{content.description}</p>
-            <div className={classes["button-container"]}>
+            <p className={classes.description}>{content.description}</p>
+            <div className={classes.buttons}>
               <Link to={paths.portfolio} className={linkStyles.link}>
                 {content.buttons.portfolio}
               </Link>
@@ -59,28 +57,53 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-          <div className={classes["right-container"]}>
-            <ModalReference image={referenceImage} ref={modalReferenceRef} />
-            {indexes.map((index, position) => {
-              const reference = REFERENCES[index];
-              if (!reference) return null;
-
-              return (
-                <div
-                  key={reference.id}
-                  onClick={() => handleReferenceClick(reference.referenceImage)}
-                  className={position === 1 ? classes.second : undefined}
+          <div className={classes.showcase}>
+            <div className={classes.controls}>
+              <h2>{NAVIGATION_CONTENT[language].references}</h2>
+              <button
+                type="button"
+                className={classes.rotation}
+                onClick={() => setRotating((active) => !active)}
+                aria-label={rotationLabel}
+                title={rotationLabel}
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  aria-hidden="true"
+                  fill="currentColor"
                 >
-                  <ReferenceBox {...reference} />
-                </div>
-              );
-            })}
+                  <path
+                    d={
+                      rotating ? "M3 2h3v12H3zm7 0h3v12h-3z" : "M3 1l11 7-11 7z"
+                    }
+                  />
+                </svg>
+                <span>
+                  {rotating
+                    ? content.buttons.pauseText
+                    : content.buttons.resumeText}
+                </span>
+              </button>
+            </div>
+            <ul
+              className={classes.cards}
+              onFocus={() => setRotating(false)}
+              onPointerDown={() => setRotating(false)}
+            >
+              {references.map((reference) => (
+                <li key={reference.id}>
+                  <ReferenceBox reference={reference} />
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       </div>
-      <footer
-        className={classes.footer}
-      >{`© 2017 - ${currentYear} Michał Krudysz`}</footer>
+      <footer className={classes.footer}>
+        © 2017 - {currentYear} Michał Krudysz
+      </footer>
     </>
   );
 }

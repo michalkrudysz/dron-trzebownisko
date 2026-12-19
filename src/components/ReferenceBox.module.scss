@@ -1,4 +1,4 @@
-.reference-box {
+.card {
   display: grid;
   grid-template-columns: clamp(3rem, 4vw, 3.75rem) minmax(0, 1fr);
   align-items: center;
@@ -31,7 +31,7 @@
   box-shadow: 0 0 1rem #1768ce99;
 }
 
-.reference-header {
+.company {
   display: block;
   font-size: 1.0625rem;
   font-weight: 700;
@@ -40,7 +40,7 @@
   margin-bottom: 0.35rem;
 }
 
-.reference-text {
+.quote {
   display: block;
   font-size: 0.96875rem;
   line-height: 1.45;
@@ -50,17 +50,31 @@
 }
 
 @media (width <= 30rem) {
-  .reference-box {
+  .card {
     grid-template-columns: 2.75rem minmax(0, 1fr);
     gap: 0.75rem;
   }
-  .reference-content {
+  .content {
     display: contents;
   }
-  .reference-header {
+  .company {
     margin: 0;
   }
-  .reference-text {
+  .quote {
     grid-column: 1 / -1;
+  }
+}
+
+.document {
+  display: block;
+  max-width: 100%;
+  cursor: zoom-in;
+
+  img {
+    display: block;
+    max-width: 100%;
+    max-height: var(--available);
+    margin-inline: auto;
+    border-radius: 0.375rem;
   }
 }

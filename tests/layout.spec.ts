@@ -87,3 +87,60 @@ test("centres the footer below all cards and keeps the welcome text readable", a
     expect(footer.y).toBeGreaterThanOrEqual(lastBottom);
   }
 });
+
+test("keeps the document and its close button inside the viewport", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 820, height: 1180 });
+  await page.goto("/references");
+  const reference = page.getByRole("button", { name: /Waran Regały/ });
+  await reference.click();
+  const dialog = page.getByRole("dialog", { name: "Waran Regały" });
+  const close = dialog.getByRole("button", { name: "Zamknij" });
+  await expect(close).toBeFocused();
+  for (const [width, height] of [
+    [820, 1180],
+    [440, 956],
+    [320, 568],
+    [667, 375],
+  ] satisfies [number, number][]) {
+    await page.setViewportSize({ width, height });
+    await expect(close).toBeInViewport({ ratio: 1 });
+    await expect(dialog.getByAltText("reference")).toBeInViewport({ ratio: 1 });
+    await close.click({ trial: true });
+  }
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(reference).toBeFocused();
+  await reference.click();
+  await dialog.click({ position: { x: 8, y: 8 } });
+  await expect(dialog).toHaveCount(0);
+});
+
+test("loads reference scans on demand and respects reduced motion", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const scans: string[] = [];
+  page.on("request", (request) => {
+    if (
+      request.url().includes("-reference") &&
+      request.url().endsWith(".jpg")
+    ) {
+      scans.push(request.url());
+    }
+  });
+  await page.goto("/");
+  const resume = page.getByRole("button", { name: "Wznów zmianę referencji" });
+  await expect(resume).toBeVisible();
+  expect(scans).toHaveLength(0);
+  await resume.click();
+  await expect(
+    page.getByRole("button", { name: "Pauza w przewijaniu referencji" })
+  ).toBeVisible();
+  await page.locator("section img").first().click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect.poll(() => scans.length).toBe(1);
+  await page.keyboard.press("Escape");
+  await expect(resume).toBeVisible();
+});
