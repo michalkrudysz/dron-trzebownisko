@@ -10,9 +10,9 @@ import classes from "./Portfolio.module.scss";
 
 const skills = [
   { name: "Adobe Premiere Pro", percentage: 95, color: "#0455bf" },
-  { name: "Adobe Photoshop", percentage: 70, color: "#3084f2" },
-  { name: "Adobe Audition", percentage: 50, color: "#5096f2" },
-  { name: "Adobe After Effects", percentage: 30, color: "#7eb0f2" },
+  { name: "Adobe Photoshop", percentage: 70, color: "#1768ce" },
+  { name: "Adobe Audition", percentage: 50, color: "#2475d8" },
+  { name: "Adobe After Effects", percentage: 30, color: "#2b7fdc" },
 ];
 
 export default function Portfolio() {
