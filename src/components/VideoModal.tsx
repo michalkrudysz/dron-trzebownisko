@@ -42,6 +42,7 @@ const VideoModal = forwardRef<ModalHandle, VideoModalProps>(function VideoModal(
       video.play().catch(() => setIsPlaying(false));
     } else {
       video.pause();
+      setIsPlaying(false);
     }
   }
 
@@ -130,7 +131,6 @@ const VideoModal = forwardRef<ModalHandle, VideoModalProps>(function VideoModal(
             ref={videoRef}
             className={classes.video}
             onPlay={() => setIsPlaying(true)}
-            onPause={() => setIsPlaying(false)}
             controls={false}
             autoPlay
           >
