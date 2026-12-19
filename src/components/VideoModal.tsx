@@ -1,4 +1,10 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { useLanguage } from "../store/language/languageContext";
 import type { Video } from "../../data/portfolioContent";
 import Dialog from "./Dialog";
@@ -40,8 +46,27 @@ export default function VideoModal({
   const [duration, setDuration] = useState(0);
   const [time, setTime] = useState(0);
 
+  const start = useCallback((player: HTMLVideoElement) => {
+    void player.play().catch(() => {
+      if (video.current === player && player.paused && !player.error)
+        setPlayback("paused");
+    });
+  }, []);
+
   useLayoutEffect(() => {
     playButton.current?.focus();
+    if (video.current?.paused) start(video.current);
+  }, [failed, start]);
+
+  useEffect(() => {
+    const player = video.current;
+    return () => {
+      // Removing a video from the page alone can leave its stream running.
+      if (player && !player.isConnected) {
+        player.removeAttribute("src");
+        player.load();
+      }
+    };
   }, [failed]);
 
   function togglePlayback() {
@@ -49,9 +74,7 @@ export default function VideoModal({
     if (!player) return;
     playButton.current?.focus({ preventScroll: true });
     if (player.paused) {
-      void player.play().catch(() => {
-        if (video.current === player && !player.error) setPlayback("paused");
-      });
+      start(player);
     } else {
       player.pause();
     }
@@ -102,13 +125,9 @@ export default function VideoModal({
               ref={video}
               src={clip.src}
               poster={poster}
-              autoPlay
               playsInline
               onClick={togglePlayback}
               onPlay={() => setPlayback("buffering")}
-              onCanPlay={({ currentTarget }) => {
-                if (currentTarget.paused) setPlayback("paused");
-              }}
               onPlaying={() => setPlayback("playing")}
               onWaiting={({ currentTarget }) => {
                 if (!currentTarget.paused) setPlayback("buffering");

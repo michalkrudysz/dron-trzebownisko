@@ -240,3 +240,30 @@ test("retries a failed video in the same dialog and restores playback controls",
   await page.keyboard.press("Escape");
   await expect(preview).toBeFocused();
 });
+
+test("releases a pending film when its viewer closes", async ({ page }) => {
+  await page.goto("/portfolio");
+  const film = await holdRequests(page, /\.mp4$/);
+  await page.getByRole("button", { name: "Odtwórz Ida i Cezary" }).click();
+  await film.requested;
+  const player = await page
+    .locator("dialog video")
+    .evaluateHandle((element) => {
+      if (!(element instanceof HTMLVideoElement))
+        throw new Error("Missing video");
+      return element;
+    });
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect
+    .poll(() =>
+      player.evaluate(
+        (element) =>
+          !element.hasAttribute("src") &&
+          element.networkState === element.NETWORK_EMPTY
+      )
+    )
+    .toBe(true);
+  film.release();
+  await player.dispose();
+});

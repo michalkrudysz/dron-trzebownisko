@@ -112,14 +112,16 @@ test("plays, pauses, seeks and resumes a production", async ({ page }) => {
     });
 
   await expect(video).toHaveJSProperty("paused", false);
-  await expect.poll(currentTime).toBeGreaterThan(0);
+  await expect.poll(currentTime).toBeGreaterThan(0.35);
   await page.keyboard.press("Space");
   await expect(video).toHaveJSProperty("paused", true);
   const start = await currentTime();
   await modal.getByRole("button", { name: "Przewiń o 10 sekund" }).click();
+  await expect(video).toHaveJSProperty("seeking", false);
   await expect.poll(currentTime).toBeCloseTo(start + 10);
   await modal.getByRole("button", { name: "Cofnij o 10 sekund" }).click();
-  expect(await currentTime()).toBeCloseTo(start);
+  await expect(video).toHaveJSProperty("seeking", false);
+  await expect.poll(currentTime).toBeCloseTo(start);
   await modal.getByRole("button", { name: "Odtwórz" }).click();
   await expect(video).toHaveJSProperty("paused", false);
   await video.evaluate((element) => {
