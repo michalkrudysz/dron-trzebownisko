@@ -21,6 +21,7 @@ function featuredReferences() {
 export default function HomePage() {
   const { language } = useLanguage();
   const content = HOME_PAGE_CONTENT[language];
+  const [description, closing] = content.description;
   const [references, setReferences] = useState(featuredReferences);
   const [stopped, setStopped] = useState(false);
   const active = usePageStatus() === "ready";
@@ -55,7 +56,7 @@ export default function HomePage() {
               {typeset(content.introduction)}
             </h1>
             <p className={classes.description}>
-              {typeset(content.description)}
+              {typeset(description)} <span>{typeset(closing)}</span>
             </p>
             <div className={classes.buttons}>
               <Link to={paths.portfolio} className={linkStyles.link}>

@@ -40,6 +40,13 @@
   line-height: 1.6;
   font-weight: 400;
   text-wrap: balance;
+
+  // Keep the closing phrase together while it fits at the reader’s text size.
+  span {
+    display: inline-block;
+    max-inline-size: 100%;
+    vertical-align: bottom;
+  }
 }
 
 @container (width < 12rem) {
