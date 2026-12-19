@@ -181,3 +181,62 @@ test("waits for the currently selected responsive image after rotation", async (
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Portfolio");
   expect(originals).toEqual([]);
 });
+
+test("reserves each film's frame while the poster is visible", async ({
+  page,
+}) => {
+  await page.goto("/portfolio");
+  for (const clip of [
+    "Ida i Cezary",
+    "Marzena i Szczepan",
+    "Film korporacyjny",
+  ]) {
+    const preview = page.getByRole("button", { name: "Odtwórz " + clip });
+    const poster = await preview
+      .locator("img")
+      .evaluate((image) =>
+        image instanceof HTMLImageElement ? image.currentSrc : ""
+      );
+    const pattern = /\.mp4$/;
+    const film = await holdRequests(page, pattern);
+    await preview.click();
+    await film.requested;
+    const dialog = page.getByRole("dialog");
+    const video = dialog.locator("video");
+    await expect(dialog.getByRole("status")).toHaveText("Ładowanie filmu…");
+    await expect(video).toHaveJSProperty("poster", poster);
+    const slider = dialog.getByRole("slider");
+    const position = await slider.boundingBox();
+    film.release();
+    await expect(video).toHaveJSProperty("paused", false);
+    await expect(dialog.getByRole("status")).toHaveCount(0);
+    expect(await slider.boundingBox()).toEqual(position);
+    await page.keyboard.press("Escape");
+    await expect(preview).toBeFocused();
+    await page.unroute(pattern);
+  }
+});
+
+test("retries a failed video in the same dialog and restores playback controls", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/portfolio");
+  await page.getByRole("button", { name: "English" }).click();
+  const pattern = /\.mp4$/;
+  await page.route(pattern, (route) => route.abort());
+  const preview = page.getByRole("button", { name: "Play Corporate film" });
+  await preview.click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("alert")).toHaveText(
+    "The video could not be loaded."
+  );
+  const retry = dialog.getByRole("button", { name: "Try again" });
+  await expect(retry).toBeFocused();
+  await page.unroute(pattern);
+  await page.keyboard.press("Enter");
+  await expect(dialog.locator("video")).toHaveJSProperty("paused", false);
+  await expect(dialog.getByRole("button", { name: "Pause" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(preview).toBeFocused();
+});

@@ -217,7 +217,7 @@ test("rotates the home references automatically until a card is focused", async 
   await page.goto("/");
   const cards = page.locator("section strong");
   await expect(cards).toHaveCount(3);
-  await expect(page.locator("main button")).toHaveCount(3);
+  await expect(page.getByRole("main").getByRole("button")).toHaveCount(3);
   await page.clock.pauseAt(
     new Date(await page.evaluate(() => Date.now() + 500))
   );
@@ -328,53 +328,56 @@ test("keeps the carousel between its gutters after rotation", async ({
   }
 });
 
-test("plays every English clip with separate touch controls on a narrow phone", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 320, height: 568 });
-  await page.goto("/portfolio");
-  await page.getByRole("button", { name: "English" }).click();
-  const previews = page.getByRole("button", { name: /^Play / });
-  await expect(previews).toHaveCount(6);
-  await expectNoOverflow(page);
+test.describe("touch video", () => {
+  test.use({ hasTouch: true });
+  test("plays every English clip with separate touch controls on a narrow phone", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    await page.goto("/portfolio");
+    await page.getByRole("button", { name: "English" }).tap();
+    const previews = page.getByRole("button", { name: /^Play / });
+    await expect(previews).toHaveCount(6);
+    await expectNoOverflow(page);
 
-  for (const preview of await previews.all()) {
-    await preview.scrollIntoViewIfNeeded();
-    await expect(preview).toBeInViewport({ ratio: 0.99 });
-    const box = await bounds(preview);
-    expect(box.width).toBeGreaterThan(250);
-    await preview.click();
-    const modal = page.getByRole("dialog");
-    const video = modal.locator("video");
-    await expect(video).toHaveJSProperty("paused", false);
-    await expect
-      .poll(() =>
-        video.evaluate((el) =>
-          el instanceof HTMLVideoElement ? el.duration : 0
+    for (const preview of await previews.all()) {
+      await preview.scrollIntoViewIfNeeded();
+      await expect(preview).toBeInViewport({ ratio: 0.99 });
+      const box = await bounds(preview);
+      expect(box.width).toBeGreaterThan(250);
+      await preview.tap();
+      const modal = page.getByRole("dialog");
+      const video = modal.locator("video");
+      await expect(video).toHaveJSProperty("paused", false);
+      await expect
+        .poll(() =>
+          video.evaluate((el) =>
+            el instanceof HTMLVideoElement ? el.duration : 0
+          )
         )
-      )
-      .toBeGreaterThan(0);
-    const slider = modal.getByRole("slider");
-    await slider.click();
-    await expect
-      .poll(() =>
-        video.evaluate((el) =>
-          el instanceof HTMLVideoElement ? el.currentTime / el.duration : 0
+        .toBeGreaterThan(0);
+      const slider = modal.getByRole("slider");
+      await slider.tap();
+      await expect
+        .poll(() =>
+          video.evaluate((el) =>
+            el instanceof HTMLVideoElement ? el.currentTime / el.duration : 0
+          )
         )
-      )
-      .toBeGreaterThan(0.35);
-    await expect(video).toHaveJSProperty("paused", false);
-    await modal.getByRole("button", { name: "Close" }).click();
-  }
-  await page.setViewportSize({ width: 844, height: 390 });
-  await previews.first().click();
-  const dialog = page.getByRole("dialog");
-  await expect(dialog.locator("video")).toBeInViewport({ ratio: 0.99 });
-  await expect(dialog.getByRole("slider")).toBeInViewport({ ratio: 1 });
-  for (const control of await dialog.getByRole("button").all()) {
-    await expect(control).toBeInViewport({ ratio: 1 });
-    await control.click({ trial: true });
-  }
+        .toBeGreaterThan(0.35);
+      await expect(video).toHaveJSProperty("paused", false);
+      await modal.getByRole("button", { name: "Close" }).tap();
+    }
+    await page.setViewportSize({ width: 844, height: 390 });
+    await previews.first().tap();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog.locator("video")).toBeInViewport({ ratio: 0.99 });
+    await expect(dialog.getByRole("slider")).toBeInViewport({ ratio: 1 });
+    for (const control of await dialog.getByRole("button").all()) {
+      await expect(control).toBeInViewport({ ratio: 1 });
+      await control.tap({ trial: true });
+    }
+  });
 });
 
 test("fits the player into narrow and short windows with double-size text", async ({
@@ -512,13 +515,17 @@ test("allows a failed reference scan to be retried without leaving the dialog", 
       await expect(dialog.getByRole("status")).toHaveText("Ładowanie skanu…");
       await route.abort();
     },
-    { times: 1 }
+    { times: 2 }
   );
   const card = page.getByRole("button", { name: /Waran Regały/ });
   await card.click();
   await expect(dialog.getByRole("alert")).toBeVisible();
   await page.setViewportSize({ width: 568, height: 320 });
-  await dialog.getByRole("button", { name: "Spróbuj ponownie" }).press("Enter");
+  const retry = dialog.getByRole("button", { name: "Spróbuj ponownie" });
+  await expect(retry).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(retry).toBeFocused();
+  await page.keyboard.press("Enter");
   await expect(
     dialog.getByRole("img", { name: /Waran Regały/ })
   ).toBeInViewport();

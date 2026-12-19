@@ -1,15 +1,19 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { useLanguage } from "../store/language/languageContext";
+import type { Video } from "../../data/portfolioContent";
 import Dialog from "./Dialog";
+import MediaError from "./MediaError";
 import classes from "./VideoModal.module.scss";
 import playIcon from "../assets/play.png";
 import pauseIcon from "../assets/pause.png";
 import forwardIcon from "../assets/right-arrow-player.png";
 import backwardIcon from "../assets/left-arrow-player.png";
 
+type Playback = "loading" | "buffering" | "playing" | "paused" | "failed";
+
 type VideoModalProps = {
-  title: string;
-  src: string;
+  clip: Video;
+  poster: string;
   onDismiss: () => void;
 };
 
@@ -19,25 +23,34 @@ function formatTime(seconds: number) {
   return `${String(minutes).padStart(2, "0")}:${String(rest).padStart(2, "0")}`;
 }
 
-export default function VideoModal({ title, src, onDismiss }: VideoModalProps) {
+export default function VideoModal({
+  clip,
+  poster,
+  onDismiss,
+}: VideoModalProps) {
   const { language } = useLanguage();
   const polish = language === "PL";
   const video = useRef<HTMLVideoElement>(null);
   const playButton = useRef<HTMLButtonElement>(null);
-  const [playing, setPlaying] = useState(false);
+  const title = clip.title[language];
+  const [playback, setPlayback] = useState<Playback>("loading");
+  const playing = playback === "playing" || playback === "buffering";
+  const waiting = playback === "loading" || playback === "buffering";
+  const failed = playback === "failed";
   const [duration, setDuration] = useState(0);
   const [time, setTime] = useState(0);
 
   useLayoutEffect(() => {
     playButton.current?.focus();
-  }, []);
+  }, [failed]);
 
   function togglePlayback() {
     const player = video.current;
     if (!player) return;
+    playButton.current?.focus({ preventScroll: true });
     if (player.paused) {
       void player.play().catch(() => {
-        setPlaying(false);
+        if (video.current === player && !player.error) setPlayback("paused");
       });
     } else {
       player.pause();
@@ -65,66 +78,103 @@ export default function VideoModal({ title, src, onDismiss }: VideoModalProps) {
 
   return (
     <Dialog mount="video-modal" label={title} onDismiss={onDismiss}>
-      <div className={classes.player}>
-        <video
-          aria-label={title}
-          ref={video}
-          src={src}
-          autoPlay
-          playsInline
-          onClick={togglePlayback}
-          onPlay={() => setPlaying(true)}
-          onPause={() => setPlaying(false)}
-          onEnded={() => setPlaying(false)}
-          onDurationChange={({ currentTarget }) => {
-            if (Number.isFinite(currentTarget.duration))
-              setDuration(currentTarget.duration);
-          }}
-          onTimeUpdate={({ currentTarget }) =>
-            setTime(currentTarget.currentTime)
+      {failed ? (
+        <MediaError
+          message={
+            polish
+              ? "Nie udało się wczytać filmu."
+              : "The video could not be loaded."
           }
+          onRetry={() => {
+            setDuration(0);
+            setTime(0);
+            setPlayback("loading");
+          }}
         />
-        <div className={classes.controls}>
-          <div className={classes.buttons}>
-            <button
-              type="button"
-              aria-label={polish ? "Cofnij o 10 sekund" : "Back 10 seconds"}
-              onClick={() => skip(-10)}
-            >
-              <img src={backwardIcon} alt="" />
-            </button>
-            <button
-              type="button"
-              ref={playButton}
-              aria-label={playLabel}
+      ) : (
+        <div className={classes.player}>
+          <div
+            className={classes.frame}
+            style={{ aspectRatio: clip.aspectRatio }}
+          >
+            <video
+              aria-label={title}
+              ref={video}
+              src={clip.src}
+              poster={poster}
+              autoPlay
+              playsInline
               onClick={togglePlayback}
-            >
-              <img src={playing ? pauseIcon : playIcon} alt="" />
-            </button>
-            <button
-              type="button"
-              aria-label={polish ? "Przewiń o 10 sekund" : "Forward 10 seconds"}
-              onClick={() => skip(10)}
-            >
-              <img src={forwardIcon} alt="" />
-            </button>
-          </div>
-          <div className={classes.timeline}>
-            <span>{formatTime(time)}</span>
-            <input
-              type="range"
-              min={0}
-              max={duration}
-              step={0.1}
-              value={time}
-              aria-label={polish ? "Pozycja filmu" : "Video position"}
-              aria-valuetext={formatTime(time)}
-              onChange={(event) => seek(event.currentTarget.valueAsNumber)}
+              onPlay={() => setPlayback("buffering")}
+              onCanPlay={({ currentTarget }) => {
+                if (currentTarget.paused) setPlayback("paused");
+              }}
+              onPlaying={() => setPlayback("playing")}
+              onWaiting={({ currentTarget }) => {
+                if (!currentTarget.paused) setPlayback("buffering");
+              }}
+              onPause={({ currentTarget }) => {
+                if (!currentTarget.error) setPlayback("paused");
+              }}
+              onError={() => setPlayback("failed")}
+              onDurationChange={({ currentTarget }) => {
+                if (Number.isFinite(currentTarget.duration))
+                  setDuration(currentTarget.duration);
+              }}
+              onTimeUpdate={({ currentTarget }) =>
+                setTime(currentTarget.currentTime)
+              }
             />
-            <span>{formatTime(duration)}</span>
+            {waiting && (
+              <span role="status" className={classes.waiting}>
+                {polish ? "Ładowanie filmu…" : "Loading video…"}
+              </span>
+            )}
+          </div>
+          <div className={classes.controls}>
+            <div className={classes.buttons}>
+              <button
+                type="button"
+                aria-label={polish ? "Cofnij o 10 sekund" : "Back 10 seconds"}
+                onClick={() => skip(-10)}
+              >
+                <img src={backwardIcon} alt="" />
+              </button>
+              <button
+                type="button"
+                ref={playButton}
+                aria-label={playLabel}
+                onClick={togglePlayback}
+              >
+                <img src={playing ? pauseIcon : playIcon} alt="" />
+              </button>
+              <button
+                type="button"
+                aria-label={
+                  polish ? "Przewiń o 10 sekund" : "Forward 10 seconds"
+                }
+                onClick={() => skip(10)}
+              >
+                <img src={forwardIcon} alt="" />
+              </button>
+            </div>
+            <div className={classes.timeline}>
+              <span>{formatTime(time)}</span>
+              <input
+                type="range"
+                min={0}
+                max={duration}
+                step={0.1}
+                value={time}
+                aria-label={polish ? "Pozycja filmu" : "Video position"}
+                aria-valuetext={formatTime(time)}
+                onChange={(event) => seek(event.currentTarget.valueAsNumber)}
+              />
+              <span>{formatTime(duration)}</span>
+            </div>
           </div>
         </div>
-      </div>
+      )}
     </Dialog>
   );
 }

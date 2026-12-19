@@ -7,13 +7,41 @@
   background: #000;
   border-radius: 0.75rem;
   overflow: auto;
+}
 
+.frame {
+  position: relative;
+  width: 100%;
+  min-height: min(96px, 25dvh);
   video {
+    position: absolute;
+    inset: 0;
     display: block;
     cursor: pointer;
     width: 100%;
-    min-height: min(96px, 25dvh);
+    height: 100%;
     object-fit: contain;
+  }
+}
+
+.waiting {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: rgb(0 3 10 / 65%);
+  font-weight: 600;
+  text-align: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .waiting {
+    animation: fadeIn 160ms ease-out;
+  }
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
   }
 }
 

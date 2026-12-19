@@ -13,7 +13,12 @@ import ultramaratonVideo from "../src/assets/portfolio/ultramaraton.mp4";
 import spot from "../src/assets/portfolio/spot-photo.png";
 import spotVideo from "../src/assets/portfolio/spot.mp4";
 
-export type Video = { poster: string; src: string; title: Localized<string> };
+export type Video = {
+  aspectRatio: "16 / 9" | "20 / 9" | "64 / 27";
+  poster: string;
+  src: string;
+  title: Localized<string>;
+};
 type Production = Video & { description: Localized<string>; year: number };
 type EditingCopy = {
   title: string;
@@ -87,11 +92,13 @@ export const editingClips = [
   {
     poster: idaICezary,
     src: idaICezaryVideo,
+    aspectRatio: "20 / 9",
     title: { PL: "Ida i Cezary", EN: "Ida and Cezary" },
   },
   {
     poster: marzenaISzczepanPhoto,
     src: marzenaISzczepanVideo,
+    aspectRatio: "64 / 27",
     title: { PL: "Marzena i Szczepan", EN: "Marzena and Szczepan" },
   },
 ] satisfies readonly [Video, Video];
@@ -105,6 +112,7 @@ export const productions: readonly Production[] = [
   {
     poster: waran,
     src: waranVideo,
+    aspectRatio: "16 / 9",
     title: { PL: `Film korporacyjny`, EN: `Corporate film` },
     description: {
       PL: `Film korporacyjny WARAN to profesjonalna produkcja wizualna stworzona na zamówienie firmy zajmującej się rozwiązaniami technologicznymi. Materiał w dynamiczny sposób prezentuje działalność, wartości i osiągnięcia przedsiębiorstwa, podkreślając innowacyjność i profesjonalizm marki. Zastosowano nowoczesne techniki montażu i efekty wizualne, które wzmacniają przekaz i budują wizerunek firmy jako lidera w swojej branży.`,
@@ -115,6 +123,7 @@ export const productions: readonly Production[] = [
   {
     poster: showreel,
     src: showreelVideo,
+    aspectRatio: "16 / 9",
     title: { PL: `Showreel`, EN: `Showreel` },
     description: {
       PL: `Showreel to dynamiczna kompilacja najlepszych ujęć z moich produkcji filmowych i fotograficznych. Materiał przedstawia różnorodność tematyczną i techniczną realizowanych projektów - od zapierających dech w piersiach krajobrazów, przez ujęcia z drona, po profesjonalne produkcje komercyjne. Showreel demonstruje umiejętności techniczne, kreatywne podejście do kompozycji obrazu oraz wyczucie estetyczne.`,
@@ -125,6 +134,7 @@ export const productions: readonly Production[] = [
   {
     poster: ultramaraton,
     src: ultramaratonVideo,
+    aspectRatio: "16 / 9",
     title: { PL: `Ultramaraton`, EN: `Ultramarathon` },
     description: {
       PL: `Film dokumentujący niezwykłe zmagania biegaczy podczas ekstremalnego ultramaratonu górskiego. Produkcja w wyjątkowy sposób ukazuje nie tylko piękne krajobrazy tras biegowych, ale przede wszystkim emocje, determinację i siłę charakteru uczestników. Dynamiczny montaż, inspirująca muzyka i unikalne ujęcia z drona tworzą poruszający obraz ludzkiej wytrwałości w konfrontacji z własnymi ograniczeniami.`,
@@ -135,6 +145,7 @@ export const productions: readonly Production[] = [
   {
     poster: spot,
     src: spotVideo,
+    aspectRatio: "16 / 9",
     title: { PL: `Spot reklamowy`, EN: `Commercial spot` },
     description: {
       PL: `Krótki, dynamiczny spot reklamowy stworzony dla lokalnej firmy. Produkcja łączy efektowne ujęcia produktów, profesjonalną narrację i przemyślany montaż, tworząc angażujący przekaz reklamowy. Zastosowanie nowoczesnych technik filmowych, w tym ujęć z drona i zaawansowanej korekcji kolorów, pozwoliło uzyskać materiał o wysokiej jakości wizualnej, skutecznie przyciągający uwagę potencjalnych klientów.`,

@@ -2,7 +2,8 @@ import { useRef, useState } from "react";
 import type { Reference } from "../../data/references";
 import { useLanguage } from "../store/language/languageContext";
 import Dialog from "./Dialog";
-import linkStyles from "./NavLink.module.scss";
+import MediaError from "./MediaError";
+import dialogStyles from "./Dialog.module.scss";
 import classes from "./ReferenceBox.module.scss";
 
 type ScanState = "closed" | "loading" | "ready" | "failed";
@@ -21,7 +22,10 @@ export default function ReferenceBox({ reference }: { reference: Reference }) {
         type="button"
         className={classes.card}
         aria-haspopup="dialog"
-        onClick={() => setScan("loading")}
+        onClick={(event) => {
+          event.currentTarget.focus({ preventScroll: true });
+          setScan("loading");
+        }}
       >
         <span className={classes.avatar}>
           <img src={logo} alt="" />
@@ -74,28 +78,22 @@ export default function ReferenceBox({ reference }: { reference: Reference }) {
             )}
           </a>
           {scan === "loading" && (
-            <p role="status" className={classes.feedback}>
+            <p role="status" className={dialogStyles.feedback}>
               {polish ? "Ładowanie skanu…" : "Loading scan…"}
             </p>
           )}
           {scan === "failed" && (
-            <div className={classes.feedback}>
-              <p role="alert">
-                {polish
+            <MediaError
+              message={
+                polish
                   ? "Nie udało się wczytać skanu."
-                  : "The scan could not be loaded."}
-              </p>
-              <button
-                type="button"
-                className={linkStyles.primary}
-                onClick={() => {
-                  focusAfterRetry.current = true;
-                  setScan("loading");
-                }}
-              >
-                {polish ? "Spróbuj ponownie" : "Try again"}
-              </button>
-            </div>
+                  : "The scan could not be loaded."
+              }
+              onRetry={() => {
+                focusAfterRetry.current = true;
+                setScan("loading");
+              }}
+            />
           )}
         </Dialog>
       )}
