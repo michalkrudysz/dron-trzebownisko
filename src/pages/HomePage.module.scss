@@ -142,6 +142,27 @@
   }
 }
 
+@container (width > 61rem) {
+  @media (height <= 44rem) {
+    .home {
+      padding-block: clamp(0.25rem, 20svh - 6.5rem, 0.75rem);
+    }
+    .cards {
+      --card-padding: clamp(7px, 10svh - 3.5rem, 0.875rem) 0.875rem;
+      --quote-leading: 1.35;
+      gap: clamp(0.5rem, 8svh - 2.25rem, 0.75rem);
+
+      > li {
+        min-height: clamp(8rem, 30svh - 3.25rem, 10rem);
+        width: min(100%, clamp(25rem, 70%, 29rem));
+      }
+    }
+    .footer {
+      padding-block: 0.5rem max(0.75rem, env(safe-area-inset-bottom));
+    }
+  }
+}
+
 @media (height <= 30rem) and (width <= 61rem) {
   .title {
     font-size: 2rem;

@@ -101,6 +101,10 @@ test("centres the footer below all cards and keeps the welcome text readable", a
   for (const [width, height] of [
     [1148, 992],
     [1280, 720],
+    [1518, 700],
+    [1366, 625],
+    [1280, 600],
+    [1280, 540],
     [844, 390],
     [431, 932],
     [320, 568],
@@ -110,7 +114,7 @@ test("centres the footer below all cards and keeps the welcome text readable", a
     const footer = await bounds(page.locator("#root footer"));
     expect(Math.abs(footer.x + footer.width / 2 - width / 2)).toBeLessThan(1);
     expect(footer.y + footer.height).toBeGreaterThanOrEqual(height - 1);
-    if (width === 1148)
+    if (width >= 1100)
       expect(footer.y + footer.height).toBeLessThanOrEqual(height + 1);
     const cards = page.locator("section img");
     await expect(cards).toHaveCount(3);
@@ -129,6 +133,35 @@ test("centres the footer below all cards and keeps the welcome text readable", a
     }
     expect(footer.y).toBeGreaterThanOrEqual(lastBottom);
   }
+});
+
+test("keeps the blue glow visible after the home entrance animation", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1366, height: 625 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const footer = page.locator("#root footer");
+  await expect(footer).toBeInViewport({ ratio: 1 });
+  await page.locator("#root").evaluate(async (root) => {
+    await Promise.all(
+      root.getAnimations().map((animation) => animation.finished)
+    );
+  });
+  // A negative stacking level used to put the glow behind the page background.
+  const pixel = await page.screenshot({
+    clip: { x: 683, y: 622, width: 1, height: 1 },
+  });
+  const blue = await page.evaluate(async (png) => {
+    const image = new Image();
+    image.src = "data:image/png;base64," + png;
+    await image.decode();
+    const context = document.createElement("canvas").getContext("2d");
+    if (!context) throw new Error("Missing canvas context");
+    context.drawImage(image, 0, 0);
+    return context.getImageData(0, 0, 1, 1).data[2];
+  }, pixel.toString("base64"));
+  expect(blue).toBeGreaterThan(100);
 });
 
 test("keeps the document and its close button inside the viewport", async ({
