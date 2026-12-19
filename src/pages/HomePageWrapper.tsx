@@ -1,15 +1,15 @@
-import * as React from "react";
+import { Suspense, useEffect, useState } from "react";
 import Loading from "./Loading";
 import HomePage from "./HomePage";
 import cacheImages from "../utils/imageLoader";
 import REFERENCES from "../../data/references";
 
 const HomePageWrapper = () => {
-  const [isReady, setIsReady] = React.useState(false);
+  const [isReady, setIsReady] = useState(false);
 
-  React.useEffect(() => {
+  useEffect(() => {
     async function preloadImages() {
-      const imageSrcs = REFERENCES.reduce((acc, ref) => {
+      const imageSrcs = REFERENCES.reduce<string[]>((acc, ref) => {
         if (ref.logo) acc.push(ref.logo);
         if (ref.referenceImage) acc.push(ref.referenceImage);
         return acc;
@@ -23,7 +23,7 @@ const HomePageWrapper = () => {
       }
     }
 
-    preloadImages();
+    void preloadImages();
   }, []);
 
   if (!isReady) {
@@ -31,9 +31,9 @@ const HomePageWrapper = () => {
   }
 
   return (
-    <React.Suspense fallback={<Loading />}>
+    <Suspense fallback={<Loading />}>
       <HomePage />
-    </React.Suspense>
+    </Suspense>
   );
 };
 

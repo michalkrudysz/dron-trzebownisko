@@ -5,23 +5,25 @@ import REFERENCES from "../../data/references";
 import classes from "./HomePage.module.scss";
 import { Link } from "react-router-dom";
 import ReferenceBox from "../components/ReferenceBox";
+import type { ModalHandle } from "../components/useModal";
 import ModalReference from "../components/ModalReference";
 import linkStyles from "../components/NavLink.module.scss";
 import { getRandomIndexes } from "../utils/getRandomIndexes";
 import { handleModalReference } from "../utils/handleModalReference";
 
+const positions = [classes.first, classes.second, classes.third];
 const currentYear = new Date().getFullYear();
 
 export default function HomePage() {
   const { language } = useLanguage();
   const [indexes, setIndexes] = useState(() =>
-    getRandomIndexes(REFERENCES.length, 3)
+    getRandomIndexes(REFERENCES.length, positions.length)
   );
-  const [referenceImage, setReferenceImage] = useState(null);
-  const modalReferenceRef = useRef();
+  const [referenceImage, setReferenceImage] = useState<string | null>(null);
+  const modalReferenceRef = useRef<ModalHandle>(null);
 
   const refreshIndexes = useCallback(() => {
-    setIndexes(getRandomIndexes(REFERENCES.length, 3));
+    setIndexes(getRandomIndexes(REFERENCES.length, positions.length));
   }, []);
 
   useEffect(() => {
@@ -29,14 +31,10 @@ export default function HomePage() {
     return () => clearInterval(intervalId);
   }, [refreshIndexes]);
 
-  const content = HOME_PAGE_CONTENT[language] || HOME_PAGE_CONTENT.PL;
+  const content = HOME_PAGE_CONTENT[language];
 
-  const handleReferenceClick = (reference) => {
-    handleModalReference(
-      setReferenceImage,
-      modalReferenceRef,
-      reference.referenceImage
-    );
+  const handleReferenceClick = (imageSrc: string) => {
+    handleModalReference(setReferenceImage, modalReferenceRef, imageSrc);
   };
 
   return (
@@ -65,17 +63,20 @@ export default function HomePage() {
           </div>
           <div className={classes["right-container"]}>
             <ModalReference image={referenceImage} ref={modalReferenceRef} />
-            {indexes.map((index) => (
-              <div
-                key={REFERENCES[index].id}
-                onClick={() => handleReferenceClick(REFERENCES[index])}
-                className={
-                  classes[["first", "second", "third"][indexes.indexOf(index)]]
-                }
-              >
-                <ReferenceBox {...REFERENCES[index]} />
-              </div>
-            ))}
+            {indexes.map((index, position) => {
+              const reference = REFERENCES[index];
+              if (!reference) return null;
+
+              return (
+                <div
+                  key={reference.id}
+                  onClick={() => handleReferenceClick(reference.referenceImage)}
+                  className={positions[position]}
+                >
+                  <ReferenceBox {...reference} />
+                </div>
+              );
+            })}
           </div>
         </section>
       </div>

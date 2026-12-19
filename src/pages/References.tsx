@@ -4,23 +4,20 @@ import { useLanguage } from "../store/language/languageContext";
 import ReferenceBox from "../components/ReferenceBox";
 import REFERENCES from "../../data/references";
 import REFERENCES_CONTENT from "../../data/referencesContent";
+import type { ModalHandle } from "../components/useModal";
+import { handleModalReference } from "../utils/handleModalReference";
 import ModalReference from "../components/ModalReference";
 
 export default function References() {
-  const [referenceImage, setReferenceImage] = useState(null);
-  const modalReferenceRef = useRef();
+  const [referenceImage, setReferenceImage] = useState<string | null>(null);
+  const modalReferenceRef = useRef<ModalHandle>(null);
   const { language } = useLanguage();
 
-  const handleModalReference = (imageSrc) => {
-    setReferenceImage(imageSrc);
-    if (modalReferenceRef.current) {
-      modalReferenceRef.current.openModal();
-    }
+  const handleReferenceClick = (imageSrc: string) => {
+    handleModalReference(setReferenceImage, modalReferenceRef, imageSrc);
   };
 
-  const contentByLanguage =
-    REFERENCES_CONTENT[language] || REFERENCES_CONTENT.PL;
-  const { left, leftInfo, rightDescription } = contentByLanguage;
+  const { left, leftInfo, rightDescription } = REFERENCES_CONTENT[language];
 
   return (
     <>
@@ -40,15 +37,9 @@ export default function References() {
         {REFERENCES.map((reference) => (
           <li
             key={reference.id}
-            onClick={() => handleModalReference(reference.referenceImage)}
+            onClick={() => handleReferenceClick(reference.referenceImage)}
           >
-            <ReferenceBox
-              id={reference.id}
-              logo={reference.logo}
-              companyName={reference.companyName}
-              descriptionPL={reference.descriptionPL}
-              descriptionEN={reference.descriptionEN}
-            />
+            <ReferenceBox {...reference} />
           </li>
         ))}
       </ul>

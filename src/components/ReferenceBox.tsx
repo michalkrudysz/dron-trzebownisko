@@ -1,16 +1,16 @@
+import type { Reference } from "../../data/references";
 import classes from "./ReferenceBox.module.scss";
 import { useLanguage } from "../store/language/languageContext";
+
+type ReferenceBoxProps = Omit<Reference, "id" | "referenceImage">;
 
 export default function ReferenceBox({
   logo,
   companyName,
   descriptionPL,
   descriptionEN,
-}) {
+}: ReferenceBoxProps) {
   const { language } = useLanguage();
-  const getDescription = (language) => {
-    return language === "PL" ? descriptionPL : descriptionEN;
-  };
 
   return (
     <div className={classes["reference-box"]}>
@@ -20,7 +20,7 @@ export default function ReferenceBox({
       <div className={classes["reference-content"]}>
         <div className={classes["reference-header"]}>{companyName}</div>
         <div className={classes["reference-text"]}>
-          {getDescription(language)}
+          {language === "PL" ? descriptionPL : descriptionEN}
         </div>
       </div>
     </div>

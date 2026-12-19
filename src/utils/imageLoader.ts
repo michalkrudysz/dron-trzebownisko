@@ -1,7 +1,7 @@
-export default async function cacheImages(srcArray) {
+export default async function cacheImages(srcArray: readonly string[]) {
   const promises = srcArray.map(
     (src) =>
-      new Promise((resolve, reject) => {
+      new Promise<void>((resolve, reject) => {
         const img = new Image();
         img.src = src;
         img.onload = () => resolve();
@@ -10,5 +10,5 @@ export default async function cacheImages(srcArray) {
   );
 
   await Promise.all(promises);
-  return new Promise((resolve) => setTimeout(resolve, 100));
+  return new Promise<void>((resolve) => setTimeout(resolve, 100));
 }
