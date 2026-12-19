@@ -338,8 +338,9 @@ test("loads reference scans on demand and respects reduced motion", async ({
   await expect(cards).toHaveText(original);
 });
 
-test("steps the home references through one queue until a card is focused", async ({
+test("steps the home references through one queue and holds them under keyboard focus", async ({
   page,
+  browserName,
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.clock.install();
@@ -406,12 +407,38 @@ test("steps the home references through one queue until a card is focused", asyn
     });
   }
 
-  await page.locator("main button").first().focus();
-  await page.keyboard.press("Shift+Tab");
+  // An open reference leaves the carousel turning behind it, and closing it
+  // does not stop the carousel either.
+  const shown = async () =>
+    (await items.locator("strong").allTextContents()).slice(0, 3);
+  await page.locator("main button").first().click();
+  const close = page
+    .getByRole("dialog")
+    .getByRole("button", { name: "Zamknij" });
+  await expect(close).toBeVisible();
+  await page.clock.runFor(5000);
+  await expect.poll(shown).toEqual(inView(++steps));
+  await close.click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.mouse.move(0, 0);
+  await page.clock.runFor(5000);
+  await expect(cards).toHaveText(inView(++steps));
+
+  // Keyboard focus on a card holds the turn for as long as it stays there.
+  await page.locator("main a").last().focus();
+  const tab =
+    browserName === "webkit" && process.platform === "darwin"
+      ? "Alt+Tab"
+      : "Tab";
+  await page.keyboard.press(tab);
+  await expect(page.locator("main button").first()).toBeFocused();
   await page.clock.runFor(15000);
   // Another step would start within a frame.
   await page.waitForTimeout(250);
   await expect(cards).toHaveText(inView(steps));
+  await page.keyboard.press(`Shift+${tab}`);
+  await page.clock.runFor(5000);
+  await expect(cards).toHaveText(inView(steps + 1));
 });
 
 test("turns four home references in a circle on a tall desktop window", async ({

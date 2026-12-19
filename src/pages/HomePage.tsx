@@ -27,7 +27,6 @@ export default function HomePage() {
   const content = HOME_PAGE_CONTENT[language];
   const [description, closing] = content.description;
   const [references, setReferences] = useState(REFERENCES);
-  const [stopped, setStopped] = useState(false);
   // The stylesheet decides how many cards a window shows: three, or four in
   // a tall two-column window. With four the carousel closes into a circle:
   // the last place before a turn and the first place after it share one
@@ -38,20 +37,30 @@ export default function HomePage() {
   const circle = inView > 3;
   const active = usePageStatus() === "ready";
   const cards = useRef<HTMLUListElement>(null);
+  // Whether the cards were last used with the keyboard. A browser may also
+  // mark focus as visible when it returns from a reference closed by pointer.
+  const keyboard = useRef(false);
 
   useEffect(() => {
-    if (stopped || !active) return;
+    if (!active) return;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const pointer = window.matchMedia("(hover: hover)");
     const interval = setInterval(() => {
       const list = cards.current;
+      // An open reference covers the cards. They keep changing places behind
+      // it, without the moving pictures that would be drawn over it.
+      const covered = document.querySelector(":modal") !== null;
       if (
         document.hidden ||
         reducedMotion.matches ||
         !list?.offsetWidth ||
-        list.matches(":hover")
+        // A pointer over the cards or keyboard focus on one holds the turn.
+        (!covered &&
+          ((pointer.matches && list.matches(":hover")) ||
+            (keyboard.current && list.contains(document.activeElement))))
       )
         return;
-      if (!("startViewTransition" in document)) {
+      if (!("startViewTransition" in document) || covered) {
         setReferences(advance);
         return;
       }
@@ -97,7 +106,7 @@ export default function HomePage() {
       style.removeProperty("--reference-step-x");
       style.removeProperty("--reference-step-y");
     };
-  }, [active, stopped]);
+  }, [active]);
 
   // Names the cards that take part in a turn. Three cards in view turn with
   // the next one, which waits under the first.
@@ -144,8 +153,8 @@ export default function HomePage() {
           <ul
             ref={cards}
             className={classes.cards}
-            onFocus={() => setStopped(true)}
-            onPointerDown={() => setStopped(true)}
+            onKeyUp={() => (keyboard.current = true)}
+            onPointerDown={() => (keyboard.current = false)}
           >
             {references.map((reference, place) => (
               <li key={reference.id} style={turnStyle(reference.id, place)}>
