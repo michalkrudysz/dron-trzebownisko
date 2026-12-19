@@ -1,23 +1,14 @@
+import type { Localized } from "./language";
+
 type Source = {
-  nameSource: string;
-  url: string;
+  label: string;
+  url: `http${"" | "s"}://${string}`;
 };
 
-type PhotoDetails = {
-  altEN: string;
-  dateOfPhoto: number;
-  curiosityPL: string;
-  curiosityEN: string;
-};
-
-export type MunicipalityPhoto = PhotoDetails & {
-  img: string;
-  alt: string;
+export type Photo = {
+  src: string;
+  alt: Localized<string>;
+  year: number;
+  info: Localized<string>;
   sources?: readonly Source[];
-};
-
-export type PortfolioPhoto = PhotoDetails & {
-  imgUrl: string;
-  altPL: string;
-  sources: readonly Source[];
 };

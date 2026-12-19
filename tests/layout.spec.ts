@@ -149,3 +149,72 @@ test("loads reference scans on demand and respects reduced motion", async ({
   await page.keyboard.press("Escape");
   await expect(resume).toBeVisible();
 });
+
+test("keeps a village filter through the menu and clears it without a reload", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto("/discover");
+  const search = page.getByRole("combobox");
+  await search.fill("Wolka");
+  await page.getByRole("option", { name: "Wólka Podleśna" }).click();
+  const village = page.getByRole("heading", { name: "Wólka Podleśna" });
+  await expect(village).toBeVisible();
+  await expect(page.locator("ol > li")).toHaveCount(1);
+  await expectNoOverflow(page);
+  await page.getByAltText("Open menu").click();
+  await page.keyboard.press("Escape");
+  await expect(village).toBeVisible();
+  await search.press("Backspace");
+  await expect(page.locator("ol > li")).toHaveCount(9);
+  await search.click();
+  await expect(page.getByRole("listbox")).toBeVisible();
+  await page.setViewportSize({ width: 844, height: 390 });
+  await expect(page.getByRole("listbox")).toBeHidden();
+  await expectNoOverflow(page);
+});
+
+test("keeps the photo visible while scrolling the caption in landscape", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 568, height: 320 });
+  await page.goto("/discover");
+  await page.locator("ol > li").first().getByRole("button").nth(4).click();
+  const modal = page.getByRole("dialog");
+  const image = modal.locator("figure img");
+  await expect(image).toBeInViewport({ ratio: 0.99 });
+  await modal.getByRole("link").first().scrollIntoViewIfNeeded();
+  await expect(image).toBeInViewport({ ratio: 0.99 });
+  await expect(modal.getByRole("button", { name: "Zamknij" })).toBeInViewport({
+    ratio: 1,
+  });
+  await page.keyboard.press("Escape");
+  await expect(modal).toHaveCount(0);
+});
+
+test("keeps the carousel between its gutters after rotation", async ({
+  page,
+}) => {
+  await page.goto("/portfolio");
+  for (const [width, height] of [
+    [320, 568],
+    [431, 932],
+    [768, 1024],
+    [844, 390],
+    [1148, 992],
+  ] satisfies [number, number][]) {
+    await page.setViewportSize({ width, height });
+    const preview = page
+      .locator("section")
+      .first()
+      .locator("button[aria-haspopup=dialog]");
+    await expect(preview).toBeInViewport({ ratio: 0.99 });
+    const left = page.getByRole("button", { name: "Poprzednie zdjęcie" });
+    const right = page.getByRole("button", { name: "Następne zdjęcie" });
+    for (const button of [left, right]) {
+      await expect(button).toBeInViewport({ ratio: 1 });
+      const box = await bounds(button);
+      expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
+    }
+  }
+});

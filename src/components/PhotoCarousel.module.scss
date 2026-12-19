@@ -1,0 +1,53 @@
+.carousel {
+  position: relative;
+  min-width: 0;
+  padding-block: clamp(1.25rem, 4vw, 2.5rem) 0.625rem;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 8%;
+    z-index: -1;
+    border: 2px solid #00adfe;
+    border-radius: 0.625rem;
+    pointer-events: none;
+  }
+
+  > button {
+    box-shadow: 0 0.75rem 1.5rem #0009;
+  }
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.5rem, 2vw, 1.5rem);
+  margin-top: 0.625rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 2.875rem;
+    height: 2.875rem;
+    border-radius: 50%;
+
+    &:hover {
+      background: var(--panel);
+    }
+  }
+
+  img {
+    width: 1.65rem;
+  }
+}
+
+@media (height <= 30rem) and (width < 58rem) {
+  .carousel {
+    width: min(100%, max(15rem, calc((100svh - 12rem) * 16 / 9)));
+    margin-inline: auto;
+    padding-top: 1rem;
+  }
+}

@@ -1,133 +1,128 @@
-.top {
-  .header {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-top: 2.5em;
+.page {
+  width: var(--page-width);
+  max-width: 72rem;
+  margin: clamp(1rem, 3vw, 2.5rem) auto var(--section-gap);
+}
 
-    h1 {
-      letter-spacing: 0.03em;
-    }
+.eyebrow,
+.title,
+.introduction {
+  text-align: center;
+  text-wrap: balance;
+}
 
-    h3 {
-      font-size: 1.1em;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #586274e5;
-    }
+.eyebrow {
+  color: var(--accent);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.title {
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+  margin-top: 0.4rem;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+  margin-block: clamp(1.5rem, 3vw, 2.5rem) var(--section-gap);
+}
+
+.action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(1.125rem, 3vw, 2rem);
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background-color: var(--panel);
+  text-align: center;
+
+  p {
+    max-width: 35ch;
+    margin-block: 0.65rem 1.25rem;
+    font-size: clamp(1rem, 1.5vw, 1.125rem);
+    text-wrap: balance;
   }
 
-  .blocks {
-    display: flex;
-    justify-content: center;
-    gap: 2em;
-    margin-top: 1em;
-
-    .block {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      width: 38em;
-      padding: 1em;
-      background-color: #12151ae5;
-      border: 2px solid #1a1e25e5;
-
-      .title {
-        font-size: 2.2em;
-        font-weight: 800;
-        color: #3084f2;
-        height: 30%;
-      }
-
-      .description {
-        font-size: 1.4em;
-        text-align: center;
-        color: #f2f2f2;
-        padding: 0 2em;
-        margin: 0.2em 2em 0.7em;
-        height: 70%;
-      }
-
-      .button {
-        all: unset;
-        width: 40%;
-        padding: 0.5em 0;
-        text-align: center;
-        font-weight: 400;
-        border: 1px solid #5096f2;
-        cursor: pointer;
-        transition: background-color 0.3s ease-in;
-
-        &:hover {
-          background-color: #5096f2;
-        }
-      }
-
-      .custom-select {
-        width: 40%;
-      }
-    }
+  > a,
+  .select {
+    width: min(100%, 17rem);
+    margin-top: auto;
   }
+}
+
+.action h2,
+.introduction h2 {
+  font-size: clamp(1.45rem, 2.5vw, 1.875rem);
+  color: var(--accent);
+}
+
+.introduction p {
+  margin: 0.5rem auto 1.75rem;
+  color: var(--muted);
 }
 
 .locations {
-  display: flex;
-  flex-direction: column;
-  margin-top: 0.8em;
+  list-style: none;
 
-  .locations-header {
-    font-size: 1.8em;
-    font-weight: 500;
-    text-align: center;
-    color: #5c9df2;
-  }
-
-  .locations-description {
-    text-align: center;
-    margin-bottom: 1em;
-  }
-
-  .locations-list {
-    display: flex;
-    flex-direction: column;
-
-    ol {
-      all: unset;
-
-      li {
-        all: unset;
-      }
-    }
+  > li + li {
+    padding-top: var(--section-gap);
+    border-top: 1px solid var(--border);
+    margin-top: var(--section-gap);
   }
 }
-@media (max-width: 1515px) {
-  .top {
-    .header {
-      h1 {
-        font-size: 1.3em;
-      }
-      h3 {
-        font-size: 1.05em;
-      }
-    }
-    .blocks {
-      .block {
-        .title {
-          font-size: 1.9em;
-        }
-        .description {
-          font-size: 1.25em;
-        }
-      }
+
+.select {
+  text-align: left;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+
+  :global(.village__control) {
+    cursor: pointer;
+    min-height: 2.875rem;
+    border-radius: 0.375rem;
+    border: 1px solid var(--accent);
+
+    &:focus-within {
+      outline: 2px solid #9ccdff;
+      outline-offset: 3px;
     }
   }
-  .locations {
-    .locations-header {
-      font-size: 1.6em;
-    }
-    .locations-description {
-      font-size: 0.95em;
-    }
+
+  :global(.village__value-container) {
+    padding-left: 0.75rem;
+  }
+
+  :global(.village__indicator) {
+    justify-content: center;
+    align-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  :global(.village__menu) {
+    margin-block: 0.375rem;
+    background: #101e30;
+    border: 1px solid var(--accent);
+    border-radius: 0.375rem;
+    overflow: hidden;
+  }
+
+  :global(.village__option),
+  :global(.village__menu-notice) {
+    cursor: pointer;
+    padding: 0.625rem 0.875rem;
+  }
+
+  :global(.village__option--is-focused) {
+    background: #244b7d;
+  }
+
+  :global(.village__option--is-selected) {
+    background: var(--blue);
   }
 }
