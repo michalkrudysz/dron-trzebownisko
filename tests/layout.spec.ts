@@ -29,12 +29,16 @@ test("keeps the language and mobile navigation usable after resizing", async ({
   await expect(toggle).toBeFocused();
   await expect(nav).toBeHidden();
   await toggle.click();
+  const portfolio = nav.getByRole("link", { name: "Portfolio" });
+  await portfolio.focus();
+  await expect(portfolio).toBeFocused();
   await page.setViewportSize({ width: 1148, height: 992 });
   await expect(toggle).toBeHidden();
   await expect(
     page.locator("button[aria-controls=navigation]")
   ).toHaveAttribute("aria-expanded", "false");
   await expect(nav).toHaveCount(1);
+  await expect(portfolio).toBeFocused();
   await expect(page.getByRole("heading", { name: /Hello!/ })).toBeVisible();
 
   await page.setViewportSize({ width: 844, height: 390 });

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { Link, NavLink } from "react-router-dom";
 import NAVIGATION_CONTENT from "../../data/navigationContent";
 import { paths } from "../paths";
@@ -26,9 +26,11 @@ export default function Header({ isOpen, setIsOpen }: HeaderProps) {
   const { language, toggleLanguage } = useLanguage();
   const content = NAVIGATION_CONTENT[language];
   const toggle = useRef<HTMLButtonElement>(null);
+  const navigation = useRef<HTMLElement>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!isOpen) return;
+    navigation.current?.scrollTo(0, 0);
 
     function closeOnEscape(event: KeyboardEvent) {
       if (event.key === "Escape") {
@@ -79,11 +81,7 @@ export default function Header({ isOpen, setIsOpen }: HeaderProps) {
       >
         <img src={isOpen ? closeMenuIcon : menu} alt="" />
       </button>
-      <nav
-        key={isOpen ? "open" : "closed"}
-        id="navigation"
-        className={classes.menu}
-      >
+      <nav ref={navigation} id="navigation" className={classes.menu}>
         {pages.map((page) => (
           <NavLink
             key={page}
