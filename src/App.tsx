@@ -33,10 +33,15 @@ const router = createBrowserRouter([
   },
 ]);
 
+const currentYear = new Date().getFullYear();
+
 function App() {
   return (
     <LanguageProvider>
       <RouterProvider router={router} />
+      <footer className="site-footer">
+        ©&nbsp;2017–{currentYear} Michał&nbsp;Krudysz
+      </footer>
     </LanguageProvider>
   );
 }

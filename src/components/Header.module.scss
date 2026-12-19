@@ -64,7 +64,8 @@
       grid-template-rows: auto minmax(0, 1fr);
       overflow: clip;
 
-      + main {
+      + main,
+      ~ footer {
         display: none;
       }
     }

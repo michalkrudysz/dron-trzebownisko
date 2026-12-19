@@ -1,4 +1,4 @@
-@use "../media";
+@use "../components/footer";
 
 html:has(#root[inert]) {
   overflow: hidden;
@@ -15,23 +15,17 @@ html:has(#root[inert]) {
   display: flex;
   flex-direction: column;
   align-items: center;
+  container-type: inline-size;
   box-sizing: border-box;
   overflow: auto;
   overscroll-behavior: contain;
   outline-offset: -3px;
-  padding: 1rem var(--gutter, 5vw) max(1rem, env(safe-area-inset-bottom));
-  background:
-    radial-gradient(ellipse 75% 22% at 50% 108%, #10549e, transparent), #000;
+  background: #000;
   font:
     500 1.125rem/1.55 "Barlow",
     system-ui,
     sans-serif;
   text-align: center;
-
-  footer {
-    color: #e5f1ff;
-    font-size: 0.9375rem;
-  }
 
   a {
     display: grid;
@@ -42,18 +36,13 @@ html:has(#root[inert]) {
     // This delay controls availability and does not animate movement.
     animation: offerReload 0s 8s backwards !important;
   }
-
-  @include media.phone {
-    background:
-      radial-gradient(ellipse 75% 14% at 50% 105%, #072445, transparent), #000;
-  }
 }
 
 .loading-content {
   display: grid;
   justify-items: center;
   margin: auto;
-  padding-block: 1rem;
+  padding: 1rem var(--gutter, 5vw);
   gap: 1rem;
 }
 

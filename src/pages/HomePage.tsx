@@ -12,8 +12,6 @@ import ReferenceBox from "../components/ReferenceBox";
 import linkStyles from "../components/NavLink.module.scss";
 import classes from "./HomePage.module.scss";
 
-const currentYear = new Date().getFullYear();
-
 export default function HomePage() {
   const { language } = useLanguage();
   const content = HOME_PAGE_CONTENT[language];
@@ -41,50 +39,45 @@ export default function HomePage() {
   }, [active, stopped]);
 
   return (
-    <>
-      <div className={classes.home}>
-        <section className={classes.section}>
-          <div>
-            <h1 className={classes.title}>
-              <span className={classes.greeting}>
-                {typeset(content.greeting)}
-              </span>{" "}
-              {typeset(content.introduction)}
-            </h1>
-            <p className={classes.description}>
-              {typeset(description)} <span>{typeset(closing)}</span>
-            </p>
-            <div className={classes.buttons}>
-              <Link to={paths.portfolio} className={linkStyles.link}>
-                {typeset(content.buttons.portfolio)}
-              </Link>
-              <Link to={paths.discover} className={linkStyles.primary}>
-                {typeset(content.buttons.discover)}
-              </Link>
-            </div>
+    <div className={classes.home}>
+      <section className={classes.section}>
+        <div>
+          <h1 className={classes.title}>
+            <span className={classes.greeting}>
+              {typeset(content.greeting)}
+            </span>{" "}
+            {typeset(content.introduction)}
+          </h1>
+          <p className={classes.description}>
+            {typeset(description)} <span>{typeset(closing)}</span>
+          </p>
+          <div className={classes.buttons}>
+            <Link to={paths.portfolio} className={linkStyles.link}>
+              {typeset(content.buttons.portfolio)}
+            </Link>
+            <Link to={paths.discover} className={linkStyles.primary}>
+              {typeset(content.buttons.discover)}
+            </Link>
           </div>
-          <div>
-            <h2 className={classes.referencesTitle}>
-              {typeset(NAVIGATION_CONTENT[language].references)}
-            </h2>
-            <ul
-              ref={cards}
-              className={classes.cards}
-              onFocus={() => setStopped(true)}
-              onPointerDown={() => setStopped(true)}
-            >
-              {references.map((reference) => (
-                <li key={reference.id}>
-                  <ReferenceBox reference={reference} />
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      </div>
-      <footer className={classes.footer}>
-        ©&nbsp;2017–{currentYear} Michał&nbsp;Krudysz
-      </footer>
-    </>
+        </div>
+        <div>
+          <h2 className={classes.referencesTitle}>
+            {typeset(NAVIGATION_CONTENT[language].references)}
+          </h2>
+          <ul
+            ref={cards}
+            className={classes.cards}
+            onFocus={() => setStopped(true)}
+            onPointerDown={() => setStopped(true)}
+          >
+            {references.map((reference) => (
+              <li key={reference.id}>
+                <ReferenceBox reference={reference} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </div>
   );
 }

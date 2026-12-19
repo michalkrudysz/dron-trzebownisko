@@ -71,6 +71,7 @@ test("slides the mobile menu in from the right without shifting the header", asy
   await menu.click();
   const navigation = page.getByRole("navigation");
   await expect(page.locator("main")).toBeHidden();
+  await expect(page.locator("#root footer")).toBeHidden();
   expect(await bounds(menu)).toEqual(original);
   const slide = await navigation.evaluate((nav) => {
     const [animation] = nav.getAnimations();
@@ -141,6 +142,63 @@ test("centres the footer below all cards and keeps the welcome text readable", a
       lastBottom = card.y + card.height;
     }
     expect(footer.y).toBeGreaterThanOrEqual(lastBottom);
+  }
+});
+
+test("uses the same footer after the content of every page", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const footer = page.getByRole("contentinfo");
+  const main = page.getByRole("main");
+  const appearance = () =>
+    footer.evaluate((element) => {
+      const text = getComputedStyle(element);
+      const glow = getComputedStyle(element, "::before");
+      return {
+        label: element.textContent,
+        font: text.font,
+        color: text.color,
+        padding: text.padding,
+        spacing: text.letterSpacing,
+        gradient: glow.backgroundImage,
+        height: glow.height,
+        opacity: glow.opacity,
+      };
+    });
+
+  for (const [width, height] of [
+    [1366, 625],
+    [390, 844],
+    [844, 390],
+  ] satisfies [number, number][]) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    await expect(main).toBeVisible();
+    await expect(footer).toHaveText(/^©\u00a02017–\d{4} Michał\u00a0Krudysz$/u);
+    const home = await appearance();
+    expect(home.opacity).toBe(width === 1366 ? "1" : "0.45");
+    for (const path of [
+      "/portfolio",
+      "/references",
+      "/discover",
+      "/quiz?timer=off",
+    ]) {
+      await page.goto(path);
+      await expect(main).toBeVisible();
+      await expect(footer).toHaveCount(1);
+      expect(await appearance()).toEqual(home);
+      await footer.evaluate((element) =>
+        element.scrollIntoView({ block: "end" })
+      );
+      const content = await bounds(main);
+      const box = await bounds(footer);
+      expect(box.y).toBeGreaterThanOrEqual(0);
+      expect(box.y).toBeGreaterThanOrEqual(content.y + content.height - 1);
+      // The document scrolls to whole pixels, while line boxes are fractional.
+      expect(Math.abs(box.y + box.height - height)).toBeLessThanOrEqual(1);
+      await expectNoOverflow(page);
+    }
   }
 });
 
