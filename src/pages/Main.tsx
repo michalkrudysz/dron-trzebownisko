@@ -63,8 +63,17 @@ function Page({ hasShownPage }: { hasShownPage: { current: boolean } }) {
 }
 
 export default function Main() {
-  const { key } = useLocation();
+  const { key, pathname } = useLocation();
   const hasShownPage = useRef(false);
+
+  // The static loader and the footer both need the destination's glow
+  // even while Suspense is waiting for its page module.
+  useLayoutEffect(() => {
+    document.documentElement.toggleAttribute(
+      "data-home",
+      pathname === paths.home
+    );
+  }, [pathname]);
 
   return (
     <Suspense key={key} fallback={null}>

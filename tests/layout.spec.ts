@@ -145,7 +145,7 @@ test("centres the footer below all cards and keeps the welcome text readable", a
   }
 });
 
-test("uses the same footer after the content of every page", async ({
+test("keeps the footer layout and softens its glow away from home", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -187,7 +187,10 @@ test("uses the same footer after the content of every page", async ({
       await page.goto(path);
       await expect(main).toBeVisible();
       await expect(footer).toHaveCount(1);
-      expect(await appearance()).toEqual(home);
+      expect(await appearance()).toEqual({
+        ...home,
+        opacity: String(Number(home.opacity) / 2),
+      });
       await footer.evaluate((element) =>
         element.scrollIntoView({ block: "end" })
       );

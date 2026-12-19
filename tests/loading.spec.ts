@@ -18,6 +18,12 @@ async function expectLoading(page: Page) {
   await expect(page.locator("#root :focus")).toHaveCount(0);
 }
 
+function footerGlow(page: Page) {
+  return page
+    .getByRole("contentinfo")
+    .evaluate((footer) => getComputedStyle(footer, "::before").opacity);
+}
+
 async function expectReady(page: Page) {
   await expect(page.locator("#loading")).toBeHidden();
   await expect(page.getByRole("main")).toBeVisible();
@@ -42,6 +48,7 @@ test("shows the loader before startup and waits for fonts and offscreen photos",
   await script.requested;
   await expectLoading(page);
   await expect(page.getByText("Ładowanie…")).toBeVisible();
+  expect(await footerGlow(page)).toBe("0.225");
   script.release();
   await Promise.all([font.requested, last.requested]);
   await expectLoading(page);
@@ -100,6 +107,7 @@ test("respects saved English before the application script arrives", async ({
   await expect(loader.getByText("Ładowanie…")).toBeHidden();
   const credit = loader.locator("footer");
   await expect(credit).toHaveText(/2017–\d{4}/);
+  expect(await footerGlow(page)).toBe("1");
   const label = await credit.innerText();
   await loader.locator("a").evaluate((link) => {
     for (const animation of link.getAnimations()) animation.finish();
@@ -149,8 +157,10 @@ test("replaces a pending route on Back and does not reveal stale content", async
   await page.getByRole("main").getByRole("link", { name: "Portfolio" }).click();
   await chunk.requested;
   await expectLoading(page);
+  expect(await footerGlow(page)).toBe("0.5");
   await page.goBack();
   await expectReady(page);
+  expect(await footerGlow(page)).toBe("1");
   await expect(page.getByRole("main")).toBeFocused();
   await expect(page.getByRole("heading", { name: /Cześć!/ })).toBeVisible();
   const image = await holdRequests(page, /zakrzowek-2019-2-.*\.webp$/);
@@ -158,6 +168,7 @@ test("replaces a pending route on Back and does not reveal stale content", async
   await page.goForward();
   await image.requested;
   await expectLoading(page);
+  expect(await footerGlow(page)).toBe("0.5");
   await page.goBack();
   await expectReady(page);
   await expect(page.getByRole("main")).toBeFocused();
