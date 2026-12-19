@@ -245,50 +245,86 @@ export const portfolioPhotos: readonly Photo[] = [
   {
     src: bulgaria2017,
     alt: {
-      PL: "Wybrzeże Morza Czarnego, Bułgaria",
-      EN: "Black Sea coast, Bulgaria",
+      PL: "Rzędy parasoli na bułgarskim wybrzeżu Morza Czarnego z lotu ptaka",
+      EN: "Aerial view of rows of parasols on Bulgaria’s Black Sea coast",
     },
     year: 2017,
     info: {
-      PL: "Malownicze wybrzeże Bułgarii z charakterystycznymi formacjami skalnymi",
-      EN: "Picturesque Bulgarian coastline with characteristic rock formations",
+      PL: "Na bułgarskich plażach z wypożyczalniami co najmniej połowa użytkowej powierzchni ma pozostać wolna dla osób z własnymi parasolami i leżakami. Dostęp do morza ma być tam równie dogodny jak w strefie płatnej.",
+      EN: "On Bulgarian beaches with rental areas, visitors must have at least half the usable space for their own parasols and sun loungers. Access to the sea must be just as easy there as in the rental area.",
     },
+    sources: [
+      {
+        label: "Bułgarska Agencja Geodezji, Kartografii i Katastru · art. 10",
+        url: "https://www.cadastre.bg/zakoni/zakon-za-ustroistvoto-na-chernomorskoto-kraibrezhie",
+      },
+      {
+        label: "Ministerstwo Turystyki Bułgarii",
+        url: "https://www.tourism.government.bg/en/kategorii/novini/over-260-sea-beach-inspections-have-been-carried-out",
+      },
+    ],
   },
   {
     src: bulgaria20172,
     alt: {
-      PL: "Plaża w Złotych Piaskach, Bułgaria",
-      EN: "Golden Sands Beach, Bulgaria",
+      PL: "Łódź na Morzu Czarnym u stóp klifów przylądka Kaliakra",
+      EN: "A boat on the Black Sea below the cliffs of Cape Kaliakra",
     },
     year: 2017,
     info: {
-      PL: "Jeden z najpopularniejszych kurortów bułgarskich, znany ze złocistego piasku i czystej wody",
-      EN: "One of Bulgaria's most popular resorts, known for its golden sand and clear water",
+      PL: "W klifach przylądka Kaliakra geolodzy rozpoznali dwie warstwy osadów po dawnych sztormach. W górnej warstwie wśród okruchów wapienia tkwią czarne otoczaki.",
+      EN: "Geologists have identified two layers of ancient storm deposits in the cliffs of Cape Kaliakra. The upper layer contains black pebbles among the limestone fragments.",
     },
+    sources: [
+      {
+        label: "Bułgarskie Towarzystwo Geologiczne · PDF 1–2",
+        url: "https://bgd.bg/REVIEW_BGS/REVIEW_BGD_2024_3/PDF/14_Koleva-Rekalova_REV_BGS_2024-3.pdf",
+      },
+    ],
   },
   {
     src: bulgaria20173,
     alt: {
-      PL: "Zatoka w Nessebarze, Bułgaria",
-      EN: "Bay in Nessebar, Bulgaria",
+      PL: "Przylądek Kaliakra i brama cytadeli widziane od strony lądu",
+      EN: "Cape Kaliakra and the citadel gate seen from inland",
     },
     year: 2017,
     info: {
-      PL: "Historyczne miasto Nessebar położone na malowniczym półwyspie, wpisane na listę UNESCO",
-      EN: "Historic town of Nessebar located on a picturesque peninsula, listed as UNESCO World Heritage",
+      PL: "Drogę do cytadeli od strony lądu przecinały trzy mury obronne. Bramę w ostatnim z nich widać tam, gdzie przylądek zwęża się między klifami.",
+      EN: "Three defensive walls guarded the landward approach to the citadel. The gate in the innermost wall stands where the cape narrows between the cliffs.",
     },
+    sources: [
+      {
+        label: "Български туристически съюз",
+        url: "https://www.btsbg.org/100nto/arheologicheski-rezervat-kaliakra",
+      },
+      {
+        label: "Свети места",
+        url: "https://svetimesta.com/Средновековни-църкви/Църквите%20на%20Калиакра",
+      },
+    ],
   },
   {
     src: bulgaria20174,
     alt: {
-      PL: "Panorama wybrzeża w Sozopolu, Bułgaria",
-      EN: "Coastal panorama of Sozopol, Bulgaria",
+      PL: "Skalisty przylądek Kaliakra widziany od strony Morza Czarnego",
+      EN: "Rocky Cape Kaliakra seen from the Black Sea",
     },
     year: 2017,
     info: {
-      PL: "Jedno z najstarszych miast na bułgarskim wybrzeżu z piękną starówką i widokiem na morze",
-      EN: "One of the oldest towns on the Bulgarian coast with a beautiful old town and sea view",
+      PL: "Na klifie przylądka Kaliakra stoi latarnia z wieżą wysoką na niespełna 10 m. Jej białe światło rozbłyska co pięć sekund na wysokości 68 m nad morzem.",
+      EN: "The lighthouse tower on the cliffs of Cape Kaliakra stands just under 10 metres tall. Its white light flashes every five seconds, 68 metres above the sea.",
     },
+    sources: [
+      {
+        label: "Muzeum Marynarki Wojennej w Warnie",
+        url: "https://museummaritime-bg.com/istoricheski-kalendar/belezhiti-dati/juli/",
+      },
+      {
+        label: "The Lighthouse Directory · Bulgaria",
+        url: "https://www.ibiblio.org/lighthouse/bgr.htm",
+      },
+    ],
   },
   {
     src: church2019,
