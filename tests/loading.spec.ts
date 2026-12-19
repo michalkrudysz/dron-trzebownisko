@@ -1,6 +1,15 @@
 import { expect, test, type Page } from "@playwright/test";
 import { holdRequests } from "./holdRequests.ts";
 
+function watchOriginals(page: Page) {
+  const originals: string[] = [];
+  page.on("request", (request) => {
+    if (/\/assets\/.*\.(?:png|mp4|jpg)$/.test(request.url()))
+      originals.push(request.url());
+  });
+  return originals;
+}
+
 async function expectLoading(page: Page) {
   await expect(page.locator("#loading")).toBeVisible();
   await expect(page.locator("#root")).toHaveJSProperty("inert", true);
@@ -25,11 +34,7 @@ test("shows the loader before startup and waits for fonts and offscreen photos",
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  const originals: string[] = [];
-  page.on("request", (request) => {
-    if (/\/assets\/.*\.(?:png|mp4|jpg)$/.test(request.url()))
-      originals.push(request.url());
-  });
+  const originals = watchOriginals(page);
   const script = await holdRequests(page, /\/index-[^/]+\.js$/);
   const font = await holdRequests(page, /Barlow-Bold-.*\.ttf$/);
   const last = await holdRequests(page, /zakrzowek-2019-2-.*\.webp$/);
@@ -162,10 +167,7 @@ test("waits for the currently selected responsive image after rotation", async (
     landscape = { width: 844, height: 390 };
   await page.setViewportSize(portrait);
   const variants = await holdRequests(page, /cyprus-2019-2-.*\.webp$/);
-  const originals: string[] = [];
-  page.on("request", (request) => {
-    if (request.url().endsWith(".png")) originals.push(request.url());
-  });
+  const originals = watchOriginals(page);
   await page.goto("/portfolio", { waitUntil: "domcontentloaded" });
   await variants.requested;
   for (const viewport of [landscape, portrait, landscape]) {

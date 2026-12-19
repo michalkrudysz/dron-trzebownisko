@@ -475,7 +475,8 @@ test("keeps quiz controls and scores reachable in short and narrow viewports", a
       await expectNoOverflow(page);
       for (const button of await buttons.all()) {
         const box = await bounds(button);
-        expect(box.height).toBeGreaterThanOrEqual(44);
+        // Firefox can report 43.99998 CSS pixels for a 44px button.
+        expect(Number(box.height.toFixed(3))).toBeGreaterThanOrEqual(44);
         expect(box.y).toBeGreaterThanOrEqual(0);
         expect(box.y + box.height).toBeLessThanOrEqual(height);
       }
