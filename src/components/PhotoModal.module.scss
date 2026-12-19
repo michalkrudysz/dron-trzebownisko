@@ -1,7 +1,12 @@
 @use "../media";
 
 .viewer {
-  --frame-height: calc(var(--available) - var(--control-size) - var(--gap));
+  --bottom-space: clamp(0px, 50svh - 23rem, 12svh);
+  --frame-height: calc(
+    var(--available) - var(--control-size) - var(--gap) - var(--bottom-space)
+  );
+  align-self: end;
+  margin-bottom: var(--bottom-space);
   position: relative;
   width: min(100%, 40rem);
 }
@@ -81,6 +86,8 @@
   .viewer {
     --frame-height: var(--available);
     --side-gap: 12px;
+    --bottom-space: 0px;
+    align-self: center;
     max-width: calc(100% - 2 * var(--control-size) - 2 * var(--side-gap));
   }
 }
