@@ -223,7 +223,7 @@ test("keeps the quiz clock, order and score across both languages", async ({
   await choices.nth(index).click();
   await polish.click();
   await page.clock.runFor(1000);
-  await expect(page.getByRole("status")).toHaveText("Dobra odpowiedź!");
+  await expect(page.getByRole("status")).toHaveText("Dobrze!");
   await page.clock.runFor(2000);
 
   for (const text of [

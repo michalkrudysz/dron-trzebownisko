@@ -72,7 +72,7 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
 }
 
-@media (width >= 34rem) and (height <= 30rem) {
+@media (width >= 30rem) and (height <= 30rem) {
   .summary {
     width: min(var(--page-width), 47rem);
     display: grid;

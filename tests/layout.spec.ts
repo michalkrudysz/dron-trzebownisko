@@ -281,7 +281,14 @@ test("keeps quiz controls and scores reachable in short and narrow viewports", a
 
   for (let index = 0; index <= 5; index++) {
     for (const [width, height] of [
+      [320, 480],
       [320, 568],
+      [320, 609],
+      [337, 610],
+      [390, 657],
+      [480, 320],
+      [543, 320],
+      [544, 320],
       [568, 320],
       [844, 390],
     ] satisfies [number, number][]) {

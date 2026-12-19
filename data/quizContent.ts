@@ -21,8 +21,8 @@ const QUIZ_CONTENT = {
     untimed: "Bez limitu czasu",
     selected: "Wybrano",
     feedback: {
-      correct: "Dobra odpowiedź!",
-      incorrect: "Błędna odpowiedź",
+      correct: "Dobrze!",
+      incorrect: "Niepoprawnie",
       skipped: "Czas minął",
     },
     summary: "Twój wynik",
