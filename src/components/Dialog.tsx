@@ -49,7 +49,7 @@ export default function Dialog({
         onClick={onDismiss}
         aria-label={language === "PL" ? "Zamknij" : "Close"}
       >
-        <img src={closeIcon} alt="close" />
+        <img src={closeIcon} alt="" />
       </button>
       {children}
     </dialog>,

@@ -126,7 +126,9 @@ test("keeps the document and its close button inside the viewport", async ({
   ] satisfies [number, number][]) {
     await page.setViewportSize({ width, height });
     await expect(close).toBeInViewport({ ratio: 1 });
-    await expect(dialog.getByAltText("reference")).toBeInViewport({ ratio: 1 });
+    await expect(
+      dialog.getByRole("img", { name: "Skan referencji · Waran Regały" })
+    ).toBeInViewport({ ratio: 1 });
     await close.click({ trial: true });
   }
   await page.keyboard.press("Escape");

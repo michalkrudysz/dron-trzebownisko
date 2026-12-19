@@ -31,7 +31,7 @@ export default function PhotoCarousel({
           }
           onClick={() => move(-1)}
         >
-          <img src={leftArrow} alt="Button on the left" />
+          <img src={leftArrow} alt="" />
         </button>
         <span aria-live="polite" aria-atomic="true">
           {index + 1} / {photos.length}
@@ -41,7 +41,7 @@ export default function PhotoCarousel({
           aria-label={language === "PL" ? "Następne zdjęcie" : "Next photo"}
           onClick={() => move(1)}
         >
-          <img src={rightArrow} alt="Button on the right" />
+          <img src={rightArrow} alt="" />
         </button>
       </div>
     </div>

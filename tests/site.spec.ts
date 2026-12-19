@@ -9,11 +9,9 @@ test("persists the selected language and opens reference documents", async ({
 }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: /Cześć!/ })).toBeVisible();
-  const logos = page.locator("section img");
-  await expect(logos).toHaveCount(3);
-  const names = await logos.evaluateAll((images) =>
-    images.map((image) => image.getAttribute("alt"))
-  );
+  const cards = page.locator('section button[aria-haspopup="dialog"]');
+  await expect(cards.locator("img")).toHaveCount(3);
+  const names = await cards.locator("strong").allTextContents();
   expect(new Set(names).size).toBe(3);
 
   await page.getByRole("button", { name: "EN – English" }).click();
@@ -26,11 +24,10 @@ test("persists the selected language and opens reference documents", async ({
   await expect(page.locator("ul > li")).toHaveCount(8);
   await page.getByText("Waran Regały", { exact: true }).click();
   const modal = page.locator("#modal-reference");
-  await expect(modal.getByAltText("reference")).toHaveAttribute(
-    "src",
-    /waran-reference/
-  );
-  await modal.getByAltText("close").click();
+  await expect(
+    modal.getByRole("img", { name: "Reference letter · Waran Regały" })
+  ).toHaveAttribute("src", /waran-reference/);
+  await modal.getByRole("button", { name: "Close" }).click();
   await expect(modal).toBeEmpty();
 });
 
@@ -70,7 +67,7 @@ test("filters locations, opens a photo and resets the filter on navigation", asy
     "href",
     /^https:\/\/gospodarkapodkarpacka\.pl\/news\/view\/1765\//
   );
-  await modal.getByAltText("close").click();
+  await modal.getByRole("button", { name: "Zamknij" }).click();
   await page.getByRole("link", { name: "Odkryj gminę" }).click();
   await expect(locations).toHaveCount(9);
 });
@@ -81,16 +78,16 @@ test("wraps around the portfolio carousel and opens the selected photo", async (
   await page.goto("/portfolio");
   const first = page.getByAltText("Wybrzeże zatoki Coral Bay, Cypr").first();
   await expect(first).toBeVisible();
-  await page.getByAltText("Button on the left").click();
+  await page.getByRole("button", { name: "Poprzednie zdjęcie" }).click();
   await expect(
     page.locator('img[src*="zakrzowek-2019-2"]').first()
   ).toBeVisible();
-  await page.getByAltText("Button on the right").click();
+  await page.getByRole("button", { name: "Następne zdjęcie" }).click();
   await first.click();
   const modal = page.locator("#photo");
   await expect(modal).toContainText("Wybrzeże zatoki Coral Bay, Cypr");
   await expect(modal).toContainText("2019");
-  await modal.getByAltText("close").click();
+  await modal.getByRole("button", { name: "Zamknij" }).click();
   await expect(modal).toBeEmpty();
 });
 
@@ -115,11 +112,11 @@ test("plays, pauses, seeks and resumes a production", async ({ page }) => {
   await page.keyboard.press("Space");
   await expect(video).toHaveJSProperty("paused", true);
   const start = await currentTime();
-  await modal.getByAltText("forward").click();
+  await modal.getByRole("button", { name: "Przewiń o 10 sekund" }).click();
   await expect.poll(currentTime).toBeCloseTo(start + 10);
-  await modal.getByAltText("backward").click();
+  await modal.getByRole("button", { name: "Cofnij o 10 sekund" }).click();
   expect(await currentTime()).toBeCloseTo(start);
-  await modal.getByAltText("play").click();
+  await modal.getByRole("button", { name: "Odtwórz" }).click();
   await expect(video).toHaveJSProperty("paused", false);
   await video.evaluate((element) => {
     if (element instanceof HTMLVideoElement) {
@@ -127,11 +124,11 @@ test("plays, pauses, seeks and resumes a production", async ({ page }) => {
     }
   });
   await expect(video).toHaveJSProperty("ended", true);
-  await expect(modal.getByAltText("play")).toBeVisible();
+  await expect(modal.getByRole("button", { name: "Odtwórz" })).toBeVisible();
   await page.keyboard.press("Space");
   await expect(video).toHaveJSProperty("paused", false);
   await expect.poll(currentTime).toBeLessThan(5);
-  await modal.getByAltText("close").click();
+  await modal.getByRole("button", { name: "Zamknij" }).click();
   await expect(modal).toBeEmpty();
   await expect(preview).toBeFocused();
   await page.keyboard.press("Space");

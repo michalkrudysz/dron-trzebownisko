@@ -91,7 +91,7 @@ export default function VideoModal({ title, src, onDismiss }: VideoModalProps) {
               aria-label={polish ? "Cofnij o 10 sekund" : "Back 10 seconds"}
               onClick={() => skip(-10)}
             >
-              <img src={backwardIcon} alt="backward" />
+              <img src={backwardIcon} alt="" />
             </button>
             <button
               type="button"
@@ -99,17 +99,14 @@ export default function VideoModal({ title, src, onDismiss }: VideoModalProps) {
               aria-label={playLabel}
               onClick={togglePlayback}
             >
-              <img
-                src={playing ? pauseIcon : playIcon}
-                alt={playing ? "pause" : "play"}
-              />
+              <img src={playing ? pauseIcon : playIcon} alt="" />
             </button>
             <button
               type="button"
               aria-label={polish ? "Przewiń o 10 sekund" : "Forward 10 seconds"}
               onClick={() => skip(10)}
             >
-              <img src={forwardIcon} alt="forward" />
+              <img src={forwardIcon} alt="" />
             </button>
           </div>
           <div className={classes.timeline}>

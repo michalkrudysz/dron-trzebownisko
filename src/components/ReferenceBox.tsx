@@ -19,7 +19,7 @@ export default function ReferenceBox({ reference }: { reference: Reference }) {
         onClick={() => setIsOpen(true)}
       >
         <span className={classes.avatar}>
-          <img src={logo} alt={companyName} aria-hidden="true" />
+          <img src={logo} alt="" />
         </span>
         <span className={classes.content}>
           <strong className={classes.company}>{companyName}</strong>
@@ -46,7 +46,14 @@ export default function ReferenceBox({ reference }: { reference: Reference }) {
             }
           >
             <span>{language === "PL" ? "Pełny skan" : "Full scan"} ↗</span>
-            <img src={referenceImage} alt="reference" />
+            <img
+              src={referenceImage}
+              alt={
+                language === "PL"
+                  ? `Skan referencji · ${companyName}`
+                  : `Reference letter · ${companyName}`
+              }
+            />
           </a>
         </Dialog>
       )}
