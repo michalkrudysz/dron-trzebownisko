@@ -28,6 +28,8 @@ The browser installation is needed once per Playwright version. The suite runs t
 
 To preview a production build separately, run `npm run build` followed by `npm run preview`. Deploy the contents of `dist/` at the site root. The host must serve `index.html` for client routes such as `/discover`. The Apache rewrite rules live in [public/.htaccess](public/.htaccess).
 
+On Apache, enable `mod_rewrite` and allow `FileInfo` overrides. With `mod_headers`, the browser revalidates the HTML and can keep fingerprinted assets for a year. Vite changes the URL when the file changes. Other hosts should apply the same policy and return 404 for missing assets. Upload the new assets before replacing `index.html`. Retaining assets from the previous release allows an already open tab to finish navigating. Check the rules on the deployment host because Vite's development and preview servers do not read `.htaccess`.
+
 ## Project map
 
 | Path | Contents |
