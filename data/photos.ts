@@ -6,5 +6,5 @@ export type Photo = {
   alt: Localized<string>;
   year: number;
   info: Localized<string>;
-  sources?: readonly Source[];
+  sources: readonly [Source, ...Source[]];
 };

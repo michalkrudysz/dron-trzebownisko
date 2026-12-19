@@ -1,4 +1,4 @@
 export type Source = {
   label: string;
-  url: `http${"" | "s"}://${string}`;
+  url: `https://${string}`;
 };

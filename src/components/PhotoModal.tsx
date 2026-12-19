@@ -43,7 +43,7 @@ export default function PhotoModal({
           </p>
           <h3>{polish ? "Ciekawostka" : "Fun fact"}</h3>
           <p>{photo.info[language]}</p>
-          {photo.sources?.map((source) => (
+          {photo.sources.map((source) => (
             <SourceLink key={source.url} source={source} />
           ))}
         </figcaption>
