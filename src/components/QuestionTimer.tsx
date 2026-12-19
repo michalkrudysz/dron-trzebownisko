@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import QUIZ_CONTENT from "../../data/quizContent";
 import { useLanguage } from "../store/language/languageContext";
 import classes from "./Question.module.scss";
@@ -16,18 +16,20 @@ export default function QuestionTimer({
 }: QuestionTimerProps) {
   const { language } = useLanguage();
   const [remaining, setRemaining] = useState(duration);
+  const timeLeft = useRef(duration);
 
   useEffect(() => {
     if (stopped) return;
-    const end = Date.now() + duration;
+    const end = Date.now() + timeLeft.current;
     const interval = window.setInterval(() => {
       setRemaining(Math.max(0, end - Date.now()));
     }, 1000);
     const deadline = window.setTimeout(() => {
       setRemaining(0);
       onTimeout();
-    }, duration);
+    }, timeLeft.current);
     return () => {
+      timeLeft.current = Math.max(0, end - Date.now());
       clearInterval(interval);
       clearTimeout(deadline);
     };

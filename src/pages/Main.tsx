@@ -1,6 +1,19 @@
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useState, type Ref } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import Header from "../components/Header";
+
+function Page({ mainRef }: { mainRef: Ref<HTMLElement> }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  return (
+    <>
+      <Header isOpen={menuOpen} setIsOpen={setMenuOpen} />
+      <main ref={mainRef} tabIndex={-1}>
+        <Outlet context={menuOpen} />
+      </main>
+    </>
+  );
+}
 
 export default function Main() {
   const { key } = useLocation();
@@ -14,12 +27,5 @@ export default function Main() {
     main.current?.focus({ preventScroll: true });
   }, [key]);
 
-  return (
-    <>
-      <Header />
-      <main ref={main} tabIndex={-1}>
-        <Outlet key={key} />
-      </main>
-    </>
-  );
+  return <Page key={key} mainRef={main} />;
 }

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { useOutletContext } from "react-router-dom";
 import type { QuizQuestion } from "../../data/questions";
 import QUIZ_CONTENT from "../../data/quizContent";
 import { useLanguage } from "../store/language/languageContext";
@@ -27,6 +28,7 @@ export default function Question({
   const { language } = useLanguage();
   const content = QUIZ_CONTENT[language];
   const heading = useQuizHeading();
+  const menuOpen = useOutletContext<boolean>();
   const [selection, setSelection] = useState<Selection | null>(null);
   const [revealed, setRevealed] = useState(false);
 
@@ -42,14 +44,14 @@ export default function Question({
   }
 
   useEffect(() => {
-    if (!selection) return;
+    if (!selection || menuOpen) return;
     const reveal = window.setTimeout(() => setRevealed(true), 1000);
     const advance = window.setTimeout(() => onComplete(selection.result), 3000);
     return () => {
       clearTimeout(reveal);
       clearTimeout(advance);
     };
-  }, [selection, onComplete]);
+  }, [selection, onComplete, menuOpen]);
 
   function status() {
     if (!selection) return `${content.question} ${number} / ${total}`;
@@ -63,7 +65,10 @@ export default function Question({
       <div className={classes.top}>
         <span role="status">{status()}</span>
         {timed ? (
-          <QuestionTimer stopped={selection !== null} onTimeout={skip} />
+          <QuestionTimer
+            stopped={selection !== null || menuOpen}
+            onTimeout={skip}
+          />
         ) : (
           <span>{content.untimed}</span>
         )}

@@ -496,3 +496,74 @@ test("allows a failed reference scan to be retried without leaving the dialog", 
   await page.keyboard.press("Escape");
   await expect(card).toBeFocused();
 });
+
+test("resets a scrolled menu and closes it on browser history changes", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 568, height: 320 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.addStyleTag({ content: "html { font-size: 200% }" });
+  const menu = page.getByRole("button", { name: "Menu główne" });
+  const nav = page.getByRole("navigation");
+  const last = nav.getByRole("link", { name: "Odkryj gminę" });
+  await menu.click();
+  await last.scrollIntoViewIfNeeded();
+  expect(await nav.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
+  await page.keyboard.press("Escape");
+  await menu.click();
+  await expect(nav).toHaveJSProperty("scrollTop", 0);
+  await last.click();
+  await expect(page.getByRole("combobox")).toBeVisible();
+  await menu.click();
+  await expect(nav).toHaveJSProperty("scrollTop", 0);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(menu).toHaveAttribute("aria-expanded", "false");
+  await expect(page.getByRole("main")).toBeFocused();
+  await menu.click();
+  await page.goForward();
+  await expect(page.getByRole("combobox")).toBeVisible();
+  await expect(nav).toBeHidden();
+});
+
+test("preserves quiz time and feedback while the mobile menu covers the question", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.clock.install();
+  await page.goto("/quiz");
+  const timer = page.getByRole("progressbar");
+  await expect(timer).toBeVisible();
+  await page.clock.pauseAt(
+    new Date(await page.evaluate(() => Date.now() + 500))
+  );
+  await page.clock.runFor(3500);
+  const remaining = Number(await timer.getAttribute("value"));
+  expect(remaining).toBeGreaterThan(4500);
+  expect(remaining).toBeLessThan(8000);
+  const menu = page.getByRole("button", { name: "Menu główne" });
+  await menu.press("Enter");
+  await expect(page.locator("main")).toBeHidden();
+  await page.clock.runFor(13500);
+  await page.keyboard.press("Escape");
+  await expect(timer).toHaveAttribute("value", String(remaining));
+  await expect(page.getByRole("status")).toContainText("1 / 5");
+  await page.clock.runFor(remaining - 1200);
+  await expect(timer).not.toHaveAttribute("value", "0");
+  await page.clock.runFor(1200);
+  await expect(timer).toHaveAttribute("value", "0");
+  await page.clock.runFor(3000);
+  await expect(page.getByRole("status")).toContainText("2 / 5");
+  const answer = page.getByRole("button", { name: "Joego Bidena" });
+  await answer.press("Enter");
+  await page.clock.runFor(1000);
+  await expect(answer).toHaveAttribute("data-incorrect", "true");
+  await menu.press("Enter");
+  await page.clock.runFor(5000);
+  await page.keyboard.press("Escape");
+  await expect(answer).toHaveAttribute("data-incorrect", "true");
+  await page.clock.runFor(3000);
+  await expect(page.getByRole("status")).toContainText("3 / 5");
+});

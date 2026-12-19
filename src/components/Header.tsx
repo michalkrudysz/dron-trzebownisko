@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { Link, NavLink } from "react-router-dom";
 import NAVIGATION_CONTENT from "../../data/navigationContent";
 import { paths } from "../paths";
@@ -16,10 +16,14 @@ const pages = [
   "discover",
 ] satisfies (keyof typeof paths)[];
 
-export default function Header() {
+type HeaderProps = {
+  isOpen: boolean;
+  setIsOpen: (open: boolean) => void;
+};
+
+export default function Header({ isOpen, setIsOpen }: HeaderProps) {
   const { language, toggleLanguage } = useLanguage();
   const content = NAVIGATION_CONTENT[language];
-  const [isOpen, setIsOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -42,15 +46,11 @@ export default function Header() {
       document.removeEventListener("keydown", closeOnEscape);
       observer.disconnect();
     };
-  }, [isOpen]);
+  }, [isOpen, setIsOpen]);
 
   return (
     <header className={classes.header}>
-      <Link
-        to={paths.home}
-        className={classes.logo}
-        onClick={() => setIsOpen(false)}
-      >
+      <Link to={paths.home} className={classes.logo}>
         <img
           src={logo}
           alt={`Dron Trzebownisko – ${content.home}`}
@@ -74,11 +74,15 @@ export default function Header() {
         aria-expanded={isOpen}
         aria-controls="navigation"
         aria-label={language === "PL" ? "Menu główne" : "Main menu"}
-        onClick={() => setIsOpen((open) => !open)}
+        onClick={() => setIsOpen(!isOpen)}
       >
         <img src={isOpen ? closeMenuIcon : menu} alt="" />
       </button>
-      <nav id="navigation" className={classes.menu}>
+      <nav
+        key={isOpen ? "open" : "closed"}
+        id="navigation"
+        className={classes.menu}
+      >
         {pages.map((page) => (
           <NavLink
             key={page}
@@ -86,7 +90,6 @@ export default function Header() {
             className={
               (page === "discover" ? linkStyles.primary : linkStyles.link) ?? ""
             }
-            onClick={() => setIsOpen(false)}
           >
             {content[page]}
           </NavLink>
