@@ -423,59 +423,117 @@ export const portfolioPhotos: readonly Photo[] = [
   {
     src: greece2018,
     alt: {
-      PL: "Zatoka na Zakynthos, Grecja",
-      EN: "Bay on Zakynthos, Greece",
+      PL: "Plaża Kolona między dwiema zatokami na greckiej wyspie Kitnos",
+      EN: "Kolona Beach between two bays on the Greek island of Kythnos",
     },
     year: 2018,
     info: {
-      PL: "Spektakularny widok na zatokę Navagio na Zakynthos z jej słynną plażą i wrakiem statku",
-      EN: "Spectacular view of Navagio Bay on Zakynthos with its famous beach and shipwreck",
+      PL: "Piaszczysty przesmyk łączy Kitnos z wysepką Agios Loukas. Po jego zachodniej stronie leży zatoka Kolona, a po wschodniej Fykiada.",
+      EN: "The sandbar links Kythnos to the islet of Agios Loukas, with Kolona Bay to the west and Fykiada Bay to the east.",
     },
+    sources: [
+      {
+        label: "Δήμος Κύθνου · Kythnos",
+        url: "https://www.kythnos.gr/en/anchorages/",
+      },
+      { label: "Punt.pl", url: "https://www.punt.pl/wyspa-kithnos/" },
+    ],
   },
   {
     src: greece20182,
     alt: {
-      PL: "Plaża Porto Katsiki, Lefkada, Grecja",
-      EN: "Porto Katsiki Beach, Lefkada, Greece",
+      PL: "Plaża Avlomonas i górująca nad nią Chora na wyspie Serifos",
+      EN: "Avlomonas Beach and the town of Chora above it on Serifos",
     },
     year: 2018,
     info: {
-      PL: "Jedna z najpiękniejszych plaż Grecji z stromymi białymi klifami i turkusową wodą",
-      EN: "One of Greece's most beautiful beaches with steep white cliffs and turquoise water",
+      PL: "Domy wokół weneckiego zamku na wzgórzu stały tak blisko siebie, że podczas napadów piratów służyły mieszkańcom za mur obronny.",
+      EN: "The houses around the hilltop Venetian castle stood so close together that they served as a defensive wall during pirate raids.",
     },
+    sources: [
+      {
+        label: "Gmina Serifos · EL",
+        url: "https://serifos.gr/tour-item/axiotheata-hora/",
+      },
+      { label: "Gmina Serifos · EN", url: "https://serifos.gr/en/hora/" },
+    ],
   },
   {
     src: greece20183,
     alt: {
-      PL: "Wybrzeże Kefalinii, Grecja",
-      EN: "Coastline of Kefalonia, Greece",
+      PL: "Biała żaglówka na greckich wodach i zarys lądu na horyzoncie",
+      EN: "A white sailboat in Greek waters with a faint outline of land on the horizon",
     },
     year: 2018,
     info: {
-      PL: "Malownicze wybrzeże Kefalinii z charakterystycznymi skalistymi formacjami",
-      EN: "Picturesque coastline of Kefalonia with characteristic rocky formations",
+      PL: "Latem na Morzu Jońskim żagle często wypełnia maistros z północnego zachodu. W środkowej części Morza Egejskiego o tej porze roku meltemi wieje z północy.",
+      EN: "In summer, the northwesterly maistros often fills the sails of boats on the Ionian Sea. In the central Aegean, the summer wind known as the meltemi blows from the north.",
     },
+    sources: [
+      {
+        label: "Sailing Issues",
+        url: "https://sailingissues.com/yachting-guide/ionian-itineraries.html",
+      },
+      {
+        label: "Meteopedia, meteo.gr",
+        url: "https://wiki.meteo.gr/%CE%95%CF%80%CE%BF%CF%87%CE%B9%CE%BA%CE%BF%CE%AF_%CE%AC%CE%BD%CE%B5%CE%BC%CE%BF%CE%B9",
+      },
+    ],
   },
   {
     src: greece20184,
-    alt: { PL: "Wyspa Yeronissos Cypr", EN: "Yeronissos Island Cyprus" },
+    alt: {
+      PL: "Plac Miaouli i ratusz w Ermupoli na wyspie Siros",
+      EN: "Miaouli Square and the town hall in Ermoupoli on Syros",
+    },
     year: 2019,
-    info: { PL: "Andrzej był tutaj", EN: "Andrzej was here" },
-    sources: cyprusSources,
+    info: {
+      PL: "Ratusz zbudowano na zboczu, więc od strony placu ma trzy kondygnacje, a od tyłu tylko dwie.",
+      EN: "Built into the hillside, the town hall rises three storeys above the square and just two at the back.",
+    },
+    sources: [
+      { label: "Visit Syros", url: "https://www.visitsyros.com/city-hall/" },
+    ],
   },
   {
     src: greece20185,
-    alt: { PL: "Wyspa Yeronissos Cypr", EN: "Yeronissos Island Cyprus" },
+    alt: {
+      PL: "Latarnia Armenistis na Mykonos z wyspą Tinos w tle",
+      EN: "Armenistis Lighthouse on Mykonos with Tinos in the background",
+    },
     year: 2019,
-    info: { PL: "Andrzej był tutaj", EN: "Andrzej was here" },
-    sources: cyprusSources,
+    info: {
+      PL: "Latarnia Armenistis po raz pierwszy rozbłysła w 1891 roku. Dwa lata wcześniej jej układ optyczny zdobył nagrodę na wystawie światowej w Paryżu.",
+      EN: "Armenistis Lighthouse was first lit in 1891. Two years earlier, its optical system had won an award at the World’s Fair in Paris.",
+    },
+    sources: [
+      {
+        label: "Aegean Maritime Museum",
+        url: "https://www.aegean-maritime-museum.com/en/exhibit-categories/faros",
+      },
+    ],
   },
   {
     src: greece20186,
-    alt: { PL: "Wyspa Yeronissos Cypr", EN: "Yeronissos Island Cyprus" },
+    alt: {
+      PL: "Kolorowe balkony Małej Wenecji na Mykonos od strony morza",
+      EN: "The colourful balconies of Little Venice on Mykonos seen from the sea",
+    },
     year: 2019,
-    info: { PL: "Andrzej był tutaj", EN: "Andrzej was here" },
-    sources: cyprusSources,
+    info: {
+      PL: "W nadmorskich domach Małej Wenecji mieszkały niegdyś rodziny kupców, marynarzy i kapitanów. Drewniane balkony wystają nad wodę, a fale rozbijają się o ściany domów.",
+      EN: "The waterfront houses of Little Venice were once home to the families of merchants, sailors and sea captains. Wooden balconies jut out over the water as waves break against the walls below.",
+    },
+    sources: [
+      {
+        label: "Gmina Mykonos · PDF 9",
+        url: "https://mykonos.gr/wp-content/uploads/2016/01/mykonos_brochure_ebook_en.pdf#page=9",
+      },
+      {
+        label: "Visit Greece",
+        url: "https://www.visitgreece.gr/en/islands/cyclades/mykonos",
+      },
+    ],
   },
   {
     src: castle2017,
