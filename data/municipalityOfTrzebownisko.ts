@@ -577,21 +577,43 @@ const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
     materials: [
       {
         src: nowaWiesIceRink2019,
-        alt: { PL: "zdjęcie portu lotniczego", EN: "photo of the airport" },
+        alt: {
+          PL: "Łyżwiarze na oświetlonym lodowisku w Nowej Wsi nocą",
+          EN: "Skaters on the floodlit ice rink in Nowa Wieś at night",
+        },
         year: 2017,
         info: {
-          PL: "Port lotniczy Rzeszów-Jasionka był pierwszym w Polsce, który wprowadził bezkontaktowe bramki bezpieczeństwa.",
-          EN: "Rzeszów-Jasionka Airport was the first in Poland to introduce contactless security gates.",
+          PL: "W grudniu 2009 roku w Nowej Wsi otwarto pierwszy w gminie Trzebownisko kompleks boisk Orlik. Na jednym z nich urządzono widoczne na zdjęciu lodowisko.",
+          EN: "The first Orlik sports complex in the municipality of Trzebownisko opened in Nowa Wieś in December 2009. The rink pictured here was set up on one of its courts.",
         },
+        sources: [
+          {
+            label: "Ośrodek Sportu i Rekreacji w Trzebownisku",
+            url: "https://basentrzebownisko.pl/orlik/",
+          },
+          {
+            label: "Nowa Wieś · PDF 115, 123",
+            url: "https://trzebownisko.pl/wp-content/uploads/2024/12/Monografi-Nowa-Wies-2013.pdf#page=115",
+          },
+        ],
       },
       {
         src: nowaWiesIceRink2019_2,
-        alt: { PL: "zdjęcie portu lotniczego", EN: "photo of the airport" },
+        alt: {
+          PL: "Lodowisko między koszami na boisku w Nowej Wsi",
+          EN: "Ice rink between the basketball hoops on a court in Nowa Wieś",
+        },
         year: 2017,
         info: {
-          PL: "Port lotniczy Rzeszów-Jasionka był pierwszym w Polsce, który wprowadził bezkontaktowe bramki bezpieczeństwa.",
-          EN: "Rzeszów-Jasionka Airport was the first in Poland to introduce contactless security gates.",
+          PL: "Za bandami lodowiska widać dwa kosze. Ślizgawkę urządzono na boisku Orlika w Nowej Wsi, które mierzy 30 × 20 m i służy do gry w koszykówkę i siatkówkę.",
+          EN: "Two basketball hoops stand just beyond the boards. The rink was set up on the 30 × 20 m court used for basketball and volleyball at the Orlik sports complex in Nowa Wieś.",
         },
+        sources: [
+          {
+            label: "Ośrodek Sportu i Rekreacji w Trzebownisku",
+            url: "https://basentrzebownisko.pl/orlik/",
+          },
+        ],
       },
     ],
   },
