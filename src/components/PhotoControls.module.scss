@@ -1,0 +1,82 @@
+@use "../media";
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 2vw, 24px);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+
+  span {
+    min-width: 6ch;
+    text-align: center;
+  }
+
+  button {
+    display: grid;
+    place-items: center;
+    width: var(--control-size, clamp(44px, 2.875rem, 56px));
+    aspect-ratio: 1;
+    border-radius: 50%;
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease;
+
+    &:hover {
+      background: var(--panel);
+    }
+  }
+
+  img {
+    display: block;
+    width: 57%;
+  }
+
+  &[data-placement="carousel"] {
+    margin-top: 0.625rem;
+  }
+
+  &[data-placement="dialog"] {
+    grid-area: 1 / 1;
+    color: #e5f1ff;
+    font-weight: 600;
+    gap: clamp(8px, 3vw, 20px);
+
+    button {
+      background: var(--panel);
+      border: 1px solid var(--blue);
+
+      &:is(:hover, :focus-visible, :active) {
+        background: var(--blue);
+
+        img {
+          filter: brightness(0) invert(1);
+        }
+      }
+    }
+
+    @media (width < 24rem) {
+      justify-self: start;
+      gap: 8px;
+    }
+
+    @include media.gallerySides {
+      display: contents;
+
+      span {
+        grid-area: 1 / 1;
+      }
+
+      button {
+        grid-area: 2 / 1;
+        justify-self: start;
+
+        &:last-child {
+          justify-self: end;
+        }
+      }
+    }
+  }
+}

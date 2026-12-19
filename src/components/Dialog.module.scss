@@ -44,6 +44,7 @@
 }
 
 .close {
+  grid-area: 1 / 1;
   justify-self: end;
   width: var(--control-size);
   height: var(--control-size);

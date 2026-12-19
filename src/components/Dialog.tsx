@@ -1,4 +1,9 @@
-import { useLayoutEffect, useRef, type ReactNode } from "react";
+import {
+  useLayoutEffect,
+  useRef,
+  type KeyboardEventHandler,
+  type ReactNode,
+} from "react";
 import { createPortal } from "react-dom";
 import { getMountElement, type DialogMount } from "../utils/getMountElement";
 import { useLanguage } from "../store/language/languageContext";
@@ -9,6 +14,7 @@ type DialogProps = {
   mount: DialogMount;
   label: string;
   onDismiss: () => void;
+  onKeyDown?: KeyboardEventHandler<HTMLDialogElement>;
   children: ReactNode;
 };
 
@@ -16,6 +22,7 @@ export default function Dialog({
   mount,
   label,
   onDismiss,
+  onKeyDown,
   children,
 }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -35,6 +42,7 @@ export default function Dialog({
       ref={ref}
       className={classes.dialog}
       aria-label={label}
+      onKeyDown={onKeyDown}
       onCancel={(event) => {
         event.preventDefault();
         onDismiss();

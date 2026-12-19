@@ -1,3 +1,4 @@
+import type { Photo } from "../../data/photos";
 import type { MunicipalityLocation } from "../../data/municipalityOfTrzebownisko";
 import { useLanguage } from "../store/language/languageContext";
 import SourceLink from "./SourceLink";
@@ -6,8 +7,10 @@ import classes from "./Location.module.scss";
 
 export default function Location({
   location,
+  gallery,
 }: {
   location: MunicipalityLocation;
+  gallery: readonly Photo[];
 }) {
   const { language } = useLanguage();
 
@@ -23,7 +26,7 @@ export default function Location({
       <h3 className={classes.materials}>
         {language === "PL" ? "Dostępne materiały" : "Available materials"}
       </h3>
-      <PhotoGrid photos={location.materials} />
+      <PhotoGrid photos={location.materials} gallery={gallery} />
     </section>
   );
 }

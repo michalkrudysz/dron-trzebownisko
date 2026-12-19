@@ -77,13 +77,16 @@ test("wraps around the portfolio carousel and opens the selected photo", async (
 }) => {
   await page.goto("/portfolio");
   const firstTitle = "Skalista wyspa Yeronisos u zachodnich wybrzeży Cypru";
-  const first = page.getByAltText(firstTitle).first();
+  const hero = page.locator("main section").first();
+  const first = hero.getByAltText(firstTitle);
+  const position = hero.locator('[aria-live="polite"]');
+  await expect(position).toHaveText("1 / 50");
   await expect(first).toBeVisible();
   await page.getByRole("button", { name: "Poprzednie zdjęcie" }).click();
-  await expect(
-    page.locator('img[src*="zakrzowek-2019-2"]').first()
-  ).toBeVisible();
+  await expect(hero.locator('img[src*="zakrzowek-2019-2"]')).toBeVisible();
+  await expect(position).toHaveText("50 / 50");
   await page.getByRole("button", { name: "Następne zdjęcie" }).click();
+  await expect(position).toHaveText("1 / 50");
   await first.click();
   const modal = page.locator("#photo");
   await expect(modal).toContainText(firstTitle);

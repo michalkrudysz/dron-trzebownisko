@@ -11,6 +11,7 @@ import { paths } from "../paths";
 import { useLanguage } from "../store/language/languageContext";
 import classes from "./ExploreTheMunicipality.module.scss";
 
+const allPhotos = locations.flatMap((location) => location.materials);
 const options = [...locations].sort((a, b) => a.menuOrder - b.menuOrder);
 const locationName = (location: MunicipalityLocation) => location.name;
 
@@ -81,7 +82,10 @@ export default function ExploreTheMunicipality() {
       <ol className={classes.locations}>
         {visibleLocations.map((location) => (
           <li key={location.name}>
-            <Location location={location} />
+            <Location
+              location={location}
+              gallery={selected?.materials ?? allPhotos}
+            />
           </li>
         ))}
       </ol>

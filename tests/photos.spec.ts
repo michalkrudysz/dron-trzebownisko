@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Locator } from "@playwright/test";
 
 const galleries = [
   { path: "/discover", count: 44 },
@@ -34,7 +34,15 @@ for (const { path, count } of galleries) {
         await expect(modal.getByRole("heading", { level: 2 })).toHaveText(
           caption
         );
-        await expect(modal.locator("figure img")).toHaveAttribute("src", src);
+        const fullPhoto = modal.locator("figure img");
+        await expect(fullPhoto).toHaveAttribute("src", src);
+        const width = await fullPhoto.evaluate(async (element) => {
+          if (!(element instanceof HTMLImageElement))
+            throw new Error("Missing photo");
+          await element.decode();
+          return element.currentSrc === element.src ? element.naturalWidth : 0;
+        });
+        expect(width).toBe(1920);
         const date = await modal.locator("figcaption p").first().innerText();
         const fact = await modal.locator("figcaption p").last().innerText();
         expect(date).toContain(
@@ -89,4 +97,97 @@ test("keeps the river photo linked to Głogowiec and its original caption year",
   await source.scrollIntoViewIfNeeded();
   await expect(source).toBeInViewport({ ratio: 1 });
   await expect(source).toHaveAttribute("href", /^https:\/\/tryncza\.eu\//);
+});
+
+test("walks through visible villages, wraps and stays within the selected village", async ({
+  page,
+}) => {
+  await page.goto("/discover");
+  const photos = page.locator("main ul > li > button[aria-haspopup=dialog]");
+  const dialog = page.getByRole("dialog");
+  const counter = dialog.locator('[aria-live="polite"]');
+  const next = dialog.getByRole("button", { name: "Następne zdjęcie" });
+  const previous = dialog.getByRole("button", { name: "Poprzednie zdjęcie" });
+  await photos.nth(5).press("Enter");
+  await expect(counter).toHaveText("6 / 44");
+  await next.click();
+  await expect(dialog).toHaveAccessibleName(/Kościół św. Onufrego w Łące/);
+  await expect(counter).toHaveText("7 / 44");
+  await expect(next).toBeFocused();
+  await page.keyboard.press("ArrowLeft");
+  await expect(counter).toHaveText("6 / 44");
+  await page.keyboard.press("Escape");
+  await expect(photos.nth(5)).toBeFocused();
+
+  await page.getByRole("combobox").fill("Jasionka");
+  await page.getByRole("option", { name: "Jasionka" }).click();
+  await photos.first().press("Enter");
+  await previous.click();
+  await expect(counter).toHaveText("6 / 6");
+  await dialog.getByRole("link").last().press("ArrowRight");
+  await expect(counter).toHaveText("1 / 6");
+  await expect(dialog.getByRole("link")).toHaveAttribute(
+    "href",
+    /gospodarkapodkarpacka/
+  );
+  await page.keyboard.press("ArrowLeft");
+  await expect(counter).toHaveText("6 / 6");
+  await page.keyboard.press("Escape");
+  await expect(photos.first()).toBeFocused();
+  await expect(photos).toHaveCount(6);
+});
+
+test.describe("touch gallery", () => {
+  test.use({ hasTouch: true, viewport: { width: 390, height: 844 } });
+
+  test("swipes through a gallery, scrolls the caption independently and keeps the selected slide", async ({
+    page,
+  }) => {
+    await page.goto("/portfolio");
+    await page.getByRole("button", { name: "English" }).tap();
+    const hero = page.locator("main section").first();
+    const open = hero.locator("button[aria-haspopup=dialog]");
+    const dialog = page.getByRole("dialog");
+    const count = dialog.locator('[aria-live="polite"]');
+    const next = dialog.getByRole("button", { name: "Next photo" });
+    const previous = dialog.getByRole("button", { name: "Previous photo" });
+
+    async function swipe(target: Locator, dx: number, dy: number) {
+      const touch = { identifier: 1, clientX: 190, clientY: 210 };
+      await target.dispatchEvent("touchstart", { touches: [touch] });
+      await target.dispatchEvent("touchend", {
+        touches: [],
+        changedTouches: [{ ...touch, clientX: 190 + dx, clientY: 210 + dy }],
+      });
+    }
+
+    await swipe(open, -120, 10);
+    await expect(hero.locator('[aria-live="polite"]')).toHaveText("2 / 50");
+    await expect(dialog).toHaveCount(0);
+    await open.tap();
+    await expect(count).toHaveText("2 / 50");
+    const figure = dialog.locator("figure");
+    await swipe(figure, 120, -5);
+    await expect(count).toHaveText("1 / 50");
+    await previous.tap();
+    await expect(count).toHaveText("50 / 50");
+    await swipe(figure, -110, 0);
+    await expect(count).toHaveText("1 / 50");
+    await swipe(figure, -45, 130);
+    await swipe(figure, 10, 0);
+    await expect(count).toHaveText("1 / 50");
+    await page.setViewportSize({ width: 480, height: 320 });
+    await dialog.getByRole("link").last().scrollIntoViewIfNeeded();
+    expect(await figure.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
+    await next.tap();
+    await expect(count).toHaveText("2 / 50");
+    await expect(figure).toHaveJSProperty("scrollTop", 0);
+    await next.tap();
+    await expect(count).toHaveText("3 / 50");
+    await dialog.getByRole("button", { name: "Close" }).tap();
+    await expect(hero.locator('[aria-live="polite"]')).toHaveText("3 / 50");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await open.press("ArrowLeft");
+    await expect(hero.locator('[aria-live="polite"]')).toHaveText("2 / 50");
+  });
 });

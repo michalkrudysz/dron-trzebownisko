@@ -5,9 +5,19 @@ import { previewSources } from "../utils/previewSources";
 import PhotoModal from "./PhotoModal";
 import classes from "./PhotoGrid.module.scss";
 
-type PhotoButtonProps = { photo: Photo; eager?: boolean };
+type PhotoButtonProps = {
+  photo: Photo;
+  gallery: readonly Photo[];
+  onClose?: (index: number) => void;
+  eager?: boolean;
+};
 
-export function PhotoButton({ photo, eager = false }: PhotoButtonProps) {
+export function PhotoButton({
+  photo,
+  gallery,
+  onClose,
+  eager = false,
+}: PhotoButtonProps) {
   const { language } = useLanguage();
   const image = useRef<HTMLImageElement>(null);
   const [preview, setPreview] = useState<string | null>(null);
@@ -36,21 +46,31 @@ export function PhotoButton({ photo, eager = false }: PhotoButtonProps) {
       </button>
       {preview !== null && (
         <PhotoModal
-          photo={photo}
+          photos={gallery}
+          startIndex={gallery.indexOf(photo)}
           preview={preview}
-          onDismiss={() => setPreview(null)}
+          onDismiss={(index) => {
+            setPreview(null);
+            onClose?.(index);
+          }}
         />
       )}
     </>
   );
 }
 
-export default function PhotoGrid({ photos }: { photos: readonly Photo[] }) {
+export default function PhotoGrid({
+  photos,
+  gallery = photos,
+}: {
+  photos: readonly Photo[];
+  gallery?: readonly Photo[];
+}) {
   return (
     <ul className={classes.grid}>
       {photos.map((photo) => (
         <li key={photo.src}>
-          <PhotoButton photo={photo} />
+          <PhotoButton photo={photo} gallery={gallery} />
         </li>
       ))}
     </ul>

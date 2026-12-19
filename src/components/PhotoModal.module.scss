@@ -1,4 +1,8 @@
+@use "../media";
+
 .photo {
+  grid-area: 2 / 1;
+  touch-action: pan-y pinch-zoom;
   width: min(100%, 40rem);
   max-height: var(--available);
   overflow-y: auto;
@@ -63,5 +67,11 @@
 
   .caption {
     padding: clamp(16px, 2.25vw, 32px);
+  }
+}
+
+@include media.gallerySides {
+  .photo {
+    max-width: calc(100% - 2 * var(--control-size) - 4 * var(--gap));
   }
 }

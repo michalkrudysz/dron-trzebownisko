@@ -3,3 +3,9 @@
     @content;
   }
 }
+
+@mixin gallerySides {
+  @media (width >= 62rem) and (height > 30rem) {
+    @content;
+  }
+}
