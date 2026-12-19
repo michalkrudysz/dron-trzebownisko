@@ -117,74 +117,130 @@ export const portfolioPhotos: readonly Photo[] = [
   {
     src: balticSea2018,
     alt: {
-      PL: "Wybrzeże Morza Bałtyckiego, Polska",
-      EN: "Baltic Sea coastline, Poland",
+      PL: "Polskie wybrzeże Bałtyku z falami i słońcem tuż nad horyzontem",
+      EN: "Waves on Poland’s Baltic coast with the sun just above the horizon",
     },
     year: 2018,
     info: {
-      PL: "Spektakularne ujęcie polskiego wybrzeża Bałtyku podczas złotej godziny",
-      EN: "Spectacular shot of the Polish Baltic coast during golden hour",
+      PL: "Złotą ścieżkę na Bałtyku tworzą krótkie błyski. Każdy pojawia się tam, gdzie fragment fali na chwilę nachyla się pod takim kątem, że odbija światło słoneczne w stronę obiektywu.",
+      EN: "Brief glints form a golden path across the Baltic. Each appears where a small patch of a wave tilts at just the right angle to reflect sunlight into the lens.",
     },
+    sources: [
+      {
+        label: "NOAA Physical Sciences Laboratory",
+        url: "https://psl.noaa.gov/outreach/education/science/glitter/",
+      },
+    ],
   },
   {
     src: balticSea20182,
     alt: {
-      PL: "Plaża na polskim wybrzeżu Bałtyku",
-      EN: "Beach on the Polish Baltic coast",
+      PL: "Plaża, pas wydm i las nad Bałtykiem widziane z góry",
+      EN: "A beach, a strip of dunes and a forest on the Baltic coast seen from above",
     },
     year: 2018,
     info: {
-      PL: "Piaszczyste plaże polskiego wybrzeża uchwycone z perspektywy drona",
-      EN: "Sandy beaches of the Polish coast captured from a drone perspective",
+      PL: "Korony sosen na skraju nadmorskiego lasu często pochylają się ku lądowi. Tak przez lata kształtują je silne wiatry znad Bałtyku.",
+      EN: "At the edge of the coastal forest, the crowns of pine trees often lean inland. Strong winds off the Baltic shape them over the years.",
     },
+    sources: [
+      {
+        label: "Lasy Państwowe",
+        url: "https://www.poznan.lasy.gov.pl/edukacja/-/asset_publisher/i4ZQ/content/swiatowy-dzien-morza-nadmorskie-lasy/pop_up",
+      },
+      {
+        label: "Gazeta Ziemska · PDF 3",
+        url: "https://powiat.koszalin.pl/wp-content/uploads/2020/05/lipiec.pdf#page=3",
+      },
+    ],
   },
   {
     src: balticSea20183,
     alt: {
-      PL: "Falochrony na Bałtyku",
-      EN: "Breakwaters on the Baltic Sea",
+      PL: "Plaża nad Bałtykiem i kępy traw na wydmie z lotu ptaka",
+      EN: "Aerial view of a Baltic beach and tufts of grass on the dune",
     },
     year: 2018,
     info: {
-      PL: "Charakterystyczne drewniane falochrony chroniące polskie wybrzeże przed erozją",
-      EN: "Characteristic wooden breakwaters protecting the Polish coast from erosion",
+      PL: "Nad Bałtykiem jedna kępa piaskownicy zwyczajnej może dać początek białej wydmie. Wokół źdźbeł tej trawy gromadzi się piasek, który wiatr nawiewa z plaży.",
+      EN: "On the Baltic coast, a single clump of marram grass can give rise to a white dune. Sand blown up from the beach collects around the stems.",
     },
+    sources: [
+      {
+        label: "Urząd Morski w Gdyni",
+        url: "https://www.umgdy.gov.pl/bezpieczenstwo-morskie/ochrona-wybrzeza/brzeg-wydmowy/",
+      },
+      {
+        label: "Woliński Park Narodowy · PDF 17",
+        url: "https://wopn.gov.pl/uploads/files/65b25c0511598410508264.pdf#page=17",
+      },
+    ],
   },
   {
     src: balticSea2021,
     alt: {
-      PL: "Zachód słońca nad Bałtykiem",
-      EN: "Sunset over the Baltic Sea",
+      PL: "Samotna postać na plaży nad Bałtykiem i łacha piasku wzdłuż brzegu",
+      EN: "A lone figure on a Baltic beach and a sandbar running along the shore",
     },
     year: 2021,
     info: {
-      PL: "Magiczne kolory zachodzącego słońca nad spokojnymi wodami Bałtyku",
-      EN: "Magical colors of the setting sun over the calm waters of the Baltic Sea",
+      PL: "Na niskim wybrzeżu Bałtyku między wydmą a wałem brzegowym może powstać laguna plażowa. Dalej od brzegu, pod powierzchnią morza, ciągnie się piaszczysty wał zwany rewą.",
+      EN: "On the low-lying Baltic coast, a beach lagoon can form between a dune and a beach ridge. Farther offshore, a submerged ridge of sand is known in Polish as a rewa.",
     },
+    sources: [
+      {
+        label: "ZPE – Rzeźba pobrzeża Bałtyku",
+        url: "https://zpe.gov.pl/a/przeczytaj/DRMAdP6p9",
+      },
+      {
+        label: "ZPE – Elementy wybrzeża płaskiego",
+        url: "https://zpe.gov.pl/a/przeczytaj/DOzpRRttS",
+      },
+    ],
   },
   {
     src: balticSea20212,
     alt: {
-      PL: "Molo w Sopocie z lotu ptaka",
-      EN: "Aerial view of Sopot Pier",
+      PL: "Piaszczysty kraniec Półwyspu Helskiego od strony morza",
+      EN: "The sandy tip of the Hel Peninsula seen from the sea",
     },
     year: 2021,
     info: {
-      PL: "Najdłuższe drewniane molo w Europie (511,5 m) sfotografowane z drona",
-      EN: "The longest wooden pier in Europe (511.5 m) photographed from a drone",
+      PL: "Kładka między plażą a lasem pozwala przejść nad wydmami bez deptania roślin. Odcinek wsparty na palach ma 661 metrów długości.",
+      EN: "The walkway between the beach and the forest lets visitors cross the dunes without trampling the plants. The section supported by piles is 661 metres long.",
     },
+    sources: [
+      {
+        label: "Urząd Morski w Gdyni · PDF 6",
+        url: "https://www.umgdy.gov.pl/wp-content/uploads/2024/01/ET_Hel_kladka_04.12.2023.pdf#page=6",
+      },
+      {
+        label: "Pomorskie.Travel",
+        url: "https://pomorskie.travel/trasa/rowerem-przez-polwysep-helski/",
+      },
+    ],
   },
   {
     src: balticSea20213,
     alt: {
-      PL: "Falochron portowy w Gdyni",
-      EN: "Gdynia harbor breakwater",
+      PL: "Szeroka plaża nad Bałtykiem z widokiem na klif w Jastrzębiej Górze",
+      EN: "A wide Baltic beach with a view of the cliff at Jastrzębia Góra",
     },
     year: 2021,
     info: {
-      PL: "Charakterystyczny falochron w porcie gdyńskim uchwycony podczas spokojnego dnia",
-      EN: "Characteristic breakwater in Gdynia harbor captured during a calm day",
+      PL: "W 2019 roku piasek z pogłębiania toru wodnego do Portu Północnego w Gdańsku trafił na plaże w Ostrowie i Jastrzębiej Górze. Po zakończeniu prac plaże miały miejscami blisko 120 metrów szerokości.",
+      EN: "In 2019, sand dredged from the shipping channel to Gdańsk’s Northern Port was used to widen the beaches at Ostrowo and Jastrzębia Góra. By the end of the project, the beaches were nearly 120 metres wide in places.",
     },
+    sources: [
+      {
+        label: "Urząd Miejski we Władysławowie",
+        url: "https://wladyslawowo.pl/wiadomosci/2/wiadomosc/158931/refulacja_zakonczona__mamy_najszersze_plaze_na_wybrzezu_foto_i_w",
+      },
+      {
+        label: "Urząd Morski w Gdyni · PDF 7",
+        url: "https://www.umgdy.gov.pl/wp-content/uploads/2019/12/Prezentacja-dot.-realizacji.pdf#page=7",
+      },
+    ],
   },
   {
     src: bulgaria2017,
