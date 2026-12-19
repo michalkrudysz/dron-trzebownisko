@@ -32,6 +32,30 @@ test("persists the selected language and opens reference documents", async ({
   await expect(modal).toBeEmpty();
 });
 
+test("keeps the document title and description in sync with navigation and language", async ({
+  page,
+}) => {
+  const description = page.locator('meta[name="description"]');
+  await page.goto("/");
+  await expect(page).toHaveTitle("Strona główna – Dron Trzebownisko");
+  await page.getByRole("link", { name: "Referencje" }).click();
+  await expect(page).toHaveTitle("Referencje – Dron Trzebownisko");
+  await expect(description).toHaveAttribute("content", /opinie/);
+  await page.getByRole("button", { name: "English" }).click();
+  await expect(page).toHaveTitle("References – Dron Trzebownisko");
+  await expect(description).toHaveAttribute("content", /letters of reference/);
+  await page.getByRole("link", { name: "Explore the Municipality" }).click();
+  await expect(page).toHaveTitle(
+    "Explore the Municipality – Dron Trzebownisko"
+  );
+  await page.getByRole("link", { name: "Play without a time limit" }).click();
+  await expect(page).toHaveTitle("Jasionka quiz – Dron Trzebownisko");
+  await expect(description).toHaveAttribute("content", /five questions/);
+  await page.goto("/portfolio/");
+  await expect(page).toHaveTitle("Portfolio – Dron Trzebownisko");
+  await expect(description).toHaveAttribute("content", /edited/);
+});
+
 test("navigates through the mobile menu", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");

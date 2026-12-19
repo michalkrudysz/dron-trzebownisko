@@ -121,6 +121,9 @@ test("recovers a missing route module without a reload loop", async ({
   const chunk = /\/Portfolio-.*\.js$/;
   await page.route(chunk, (route) => route.abort());
   await page.getByRole("main").getByRole("link", { name: "Portfolio" }).click();
+  await expect(page).toHaveTitle(
+    "The page could not be loaded – Dron Trzebownisko"
+  );
   await expect(
     page.getByRole("heading", { name: "The page could not be loaded" })
   ).toBeFocused();

@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { Link, NavLink } from "react-router-dom";
 import NAVIGATION_CONTENT from "../../data/navigationContent";
-import { paths } from "../paths";
+import { navigationPages, paths } from "../paths";
 import { useLanguage } from "../store/language/languageContext";
 import { typeset } from "../utils/typography";
 import logo from "../assets/logo-small.png";
@@ -9,13 +9,6 @@ import menu from "../assets/hamburger-menu.png";
 import closeMenuIcon from "../assets/close-menu.png";
 import classes from "./Header.module.scss";
 import linkStyles from "./NavLink.module.scss";
-
-const pages = [
-  "home",
-  "portfolio",
-  "references",
-  "discover",
-] satisfies (keyof typeof paths)[];
 
 type HeaderProps = {
   isOpen: boolean;
@@ -82,7 +75,7 @@ export default function Header({ isOpen, setIsOpen }: HeaderProps) {
         <img src={isOpen ? closeMenuIcon : menu} alt="" />
       </button>
       <nav ref={navigation} id="navigation" className={classes.menu}>
-        {pages.map((page) => (
+        {navigationPages.map((page) => (
           <NavLink
             key={page}
             to={paths[page]}
