@@ -1,12 +1,12 @@
 import type { Language, Localized } from "./language";
 
-interface NavigationCopy {
+type NavigationCopy = {
   home: string;
   portfolio: string;
   references: string;
   exploreTheMunicipality: string;
   languageSwitch: Language;
-}
+};
 
 const NAVIGATION_CONTENT = {
   PL: {

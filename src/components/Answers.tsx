@@ -2,12 +2,12 @@ import { useState } from "react";
 import type { AnswerState, UserAnswer } from "../types/quiz";
 import classes from "../pages/Quiz.module.scss";
 
-interface AnswersProps {
+type AnswersProps = {
   answers: readonly string[];
   selectedAnswer: UserAnswer | undefined;
   answerState: AnswerState;
   onSelect: (answer: string) => void;
-}
+};
 
 export default function Answers({
   answers,

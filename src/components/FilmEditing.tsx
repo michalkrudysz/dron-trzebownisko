@@ -6,9 +6,9 @@ import { useLanguage } from "../store/language/languageContext";
 import { useRef, useState } from "react";
 import VideoModal from "./VideoModal";
 
-interface FilmEditingProps {
+type FilmEditingProps = {
   content: EditingSection;
-}
+};
 
 export default function FilmEditing({ content }: FilmEditingProps) {
   const { language } = useLanguage();

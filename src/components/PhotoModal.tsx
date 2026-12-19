@@ -7,9 +7,9 @@ import { useLanguage } from "../store/language/languageContext";
 import classes from "./PhotoModal.module.scss";
 import buttonClose from "../assets/close-reference.png";
 
-interface PhotoModalProps {
+type PhotoModalProps = {
   imageData: MunicipalityPhoto | PortfolioPhoto | null;
-}
+};
 
 const PhotoModal = forwardRef<ModalHandle, PhotoModalProps>(function PhotoModal(
   { imageData },

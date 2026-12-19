@@ -5,9 +5,9 @@ import buttonClose from "../assets/close-reference.png";
 import { getMountElement } from "../utils/getMountElement";
 import { useModal, type ModalHandle } from "./useModal";
 
-interface ModalReferenceProps {
+type ModalReferenceProps = {
   image: string | null;
-}
+};
 
 const ModalReference = forwardRef<ModalHandle, ModalReferenceProps>(
   function ModalReference({ image }, ref) {

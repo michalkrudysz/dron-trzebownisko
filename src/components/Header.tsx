@@ -7,10 +7,10 @@ import closeMenuIcon from "../assets/close-menu.png";
 import { useLanguage } from "../store/language/languageContext";
 import NAVIGATION_CONTENT from "../../data/navigationContent";
 
-interface HeaderProps {
+type HeaderProps = {
   toggleMenu: () => void;
   isOpen: boolean;
-}
+};
 
 export default function Header({ toggleMenu, isOpen }: HeaderProps) {
   const { language, toggleLanguage } = useLanguage();

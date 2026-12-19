@@ -1,13 +1,13 @@
 import type { Localized } from "./language";
 
-interface HomeCopy {
+type HomeCopy = {
   greeting: string;
   description: string;
   buttons: {
     portfolio: string;
     discover: string;
   };
-}
+};
 
 const HOME_PAGE_CONTENT = {
   PL: {

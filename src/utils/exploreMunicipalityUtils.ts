@@ -1,10 +1,10 @@
 import type { StylesConfig } from "react-select";
 import type { MunicipalityLocation } from "../../data/municipalityOfTrzebownisko";
 
-export interface LocationOption {
+export type LocationOption = {
   value: string;
   label: MunicipalityLocation["name"];
-}
+};
 
 export const filterLocations = (
   locations: readonly MunicipalityLocation[],

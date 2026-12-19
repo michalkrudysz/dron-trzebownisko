@@ -15,9 +15,9 @@ import rightArrowPlayer from "../assets/right-arrow-player.png";
 import leftArrowPlayer from "../assets/left-arrow-player.png";
 import pause from "../assets/pause.png";
 
-interface VideoModalProps {
+type VideoModalProps = {
   videoData: string | undefined;
-}
+};
 
 function formatTime(seconds: number) {
   const result = new Date(seconds * 1000).toISOString().slice(11, 19);

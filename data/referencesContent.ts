@@ -1,10 +1,10 @@
 import type { Localized } from "./language";
 
-interface ReferencesCopy {
+type ReferencesCopy = {
   left: string;
   leftInfo: string;
   rightDescription: string;
-}
+};
 
 const REFERENCES_CONTENT = {
   PL: {

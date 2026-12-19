@@ -65,17 +65,17 @@ import wislokIntoTheSan20193 from "../src/assets/portfolio/wislok-into-the-san-2
 import zakrowek2019 from "../src/assets/portfolio/zakrzowek-2019.png";
 import zakrowek20192 from "../src/assets/portfolio/zakrzowek-2019-2.png";
 
-export interface Gallery {
+export type Gallery = {
   name: "Category";
   materials: readonly PortfolioPhoto[];
-}
+};
 
 type EditingClip = {
   src: string;
   videoSrc?: string;
 } & ({ alt: string; title?: never } | { title: string; alt?: never });
 
-interface EditingCopy {
+type EditingCopy = {
   title: string;
   content: string;
   h2: string;
@@ -87,16 +87,16 @@ interface EditingCopy {
   liSixth: string;
   info: string;
   video: readonly [EditingClip, EditingClip];
-}
+};
 
-export interface Production {
+export type Production = {
   titleBox: string;
   textBox: string;
   text: string;
   alt: string;
   src: string;
   videoSrc: string;
-}
+};
 
 export type EditingSection = { name: "FilmEditing" } & Localized<EditingCopy>;
 export type ProductionsSection = { name: "FilmProductions" } & Localized<{

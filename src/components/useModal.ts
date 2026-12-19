@@ -5,10 +5,10 @@ import {
   type MouseEvent,
 } from "react";
 
-export interface ModalHandle {
+export type ModalHandle = {
   openModal: () => void;
   closeModal: (event: MouseEvent<HTMLImageElement>) => void;
-}
+};
 
 export function useModal(ref: ForwardedRef<ModalHandle>) {
   const [isOpen, setIsOpen] = useState(false);

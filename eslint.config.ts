@@ -34,6 +34,7 @@ export default defineConfig(
         "error",
         { "ts-expect-error": true },
       ],
+      "@typescript-eslint/consistent-type-definitions": ["error", "type"],
       "@typescript-eslint/consistent-type-imports": "error",
       "@typescript-eslint/no-non-null-assertion": "error",
       "no-restricted-syntax": [

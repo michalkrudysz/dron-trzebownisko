@@ -4,7 +4,7 @@ import jasionkaChurch2017 from "../src/assets/municipality-of-trzebownisko/jasio
 
 type Answers = readonly [correct: string, ...alternatives: string[]];
 
-export interface QuizQuestion {
+export type QuizQuestion = {
   id: string;
   image: string;
   textPL: string;
@@ -13,7 +13,7 @@ export interface QuizQuestion {
   altEN: string;
   answersPL: Answers;
   answersEN: Answers;
-}
+};
 
 const QUESTIONS: readonly QuizQuestion[] = [
   {

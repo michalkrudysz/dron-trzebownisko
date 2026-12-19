@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import classes from "./SkillBar.module.scss";
 
-interface SkillBarProps {
+type SkillBarProps = {
   skill: string;
   percentage: number;
   color: string;
-}
+};
 
 const SkillBar = ({ skill, percentage, color }: SkillBarProps) => {
   const [value, setValue] = useState(0);

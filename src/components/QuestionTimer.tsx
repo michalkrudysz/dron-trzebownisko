@@ -1,10 +1,10 @@
 import { useState, useEffect } from "react";
 import classes from "./QuestionTimer.module.scss";
 
-interface QuestionTimerProps {
+type QuestionTimerProps = {
   timeout: number;
   onTimeout: () => void;
-}
+};
 
 export default function QuestionTimer({
   timeout,

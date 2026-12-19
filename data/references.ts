@@ -15,14 +15,14 @@ import kamkoReference from "../src/assets/company-logos/kamko-reference.jpg";
 import videoMat from "../src/assets/company-logos/videomat.png";
 import videoMatReference from "../src/assets/company-logos/videomat-reference.jpg";
 
-export interface Reference {
+export type Reference = {
   id: number;
   logo: string;
   companyName: string;
   descriptionPL: string;
   descriptionEN: string;
   referenceImage: string;
-}
+};
 
 const REFERENCES: readonly Reference[] = [
   {

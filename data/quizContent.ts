@@ -1,6 +1,6 @@
 import type { Localized } from "./language";
 
-interface QuizCopy {
+type QuizCopy = {
   congrats: string;
   congratsText: string;
   resultsSummary: string;
@@ -9,7 +9,7 @@ interface QuizCopy {
   incorrectAnswers: string;
   returnButton: string;
   retryButton: string;
-}
+};
 
 const QUIZ_CONTENT = {
   PL: {

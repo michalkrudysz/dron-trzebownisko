@@ -1,6 +1,6 @@
 import type { Localized } from "./language";
 
-interface ExploreCopy {
+type ExploreCopy = {
   header: string;
   subHeader: string;
   quizTitle: string;
@@ -12,7 +12,7 @@ interface ExploreCopy {
   noOptions: string;
   allLocalities: string;
   locationDescription: string;
-}
+};
 
 const EXPLORE_MUNICIPALITY_CONTENT = {
   PL: {

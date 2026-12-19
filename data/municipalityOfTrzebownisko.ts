@@ -44,7 +44,7 @@ import wolkaPodlesnaFootballStadium2017 from "../src/assets/municipality-of-trze
 import zaczernieSchool2018 from "../src/assets/municipality-of-trzebownisko/zaczernie/school-2018.png";
 import zaczernieSchool2018_2 from "../src/assets/municipality-of-trzebownisko/zaczernie/school-2018-2.png";
 
-export interface MunicipalityLocation {
+export type MunicipalityLocation = {
   name:
     | "Jasionka"
     | "Łąka"
@@ -58,7 +58,7 @@ export interface MunicipalityLocation {
   descriptionPL: string;
   descriptionEN: string;
   Materials: readonly MunicipalityPhoto[];
-}
+};
 
 const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
   {

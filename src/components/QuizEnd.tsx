@@ -6,10 +6,10 @@ import { useNavigate } from "react-router-dom";
 
 import QUIZ_CONTENT from "../../data/quizContent";
 
-interface QuizEndProps {
+type QuizEndProps = {
   userAnswers: readonly UserAnswer[];
   questions: readonly QuizQuestion[];
-}
+};
 
 export default function QuizEnd({ userAnswers, questions }: QuizEndProps) {
   const { language } = useLanguage();

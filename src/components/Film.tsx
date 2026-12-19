@@ -4,10 +4,10 @@ import classes from "./Film.module.scss";
 import { useRef } from "react";
 import VideoModal from "./VideoModal";
 
-interface FilmProps {
+type FilmProps = {
   material: Production;
   isReversed: boolean;
-}
+};
 
 export default function Film({ material, isReversed }: FilmProps) {
   const videoModal = useRef<ModalHandle>(null);

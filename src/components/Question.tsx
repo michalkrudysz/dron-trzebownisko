@@ -3,7 +3,7 @@ import classes from "../pages/Quiz.module.scss";
 import QuestionTimer from "./QuestionTimer";
 import Answers from "./Answers";
 
-interface QuestionProps {
+type QuestionProps = {
   questionText: string;
   answers: readonly string[];
   onSelectAnswer: (answer: string) => void;
@@ -13,7 +13,7 @@ interface QuestionProps {
   userAnswers: readonly UserAnswer[];
   imageSrc: string | undefined;
   imageAlt: string;
-}
+};
 
 export default function Question({
   questionText,

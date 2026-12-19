@@ -3,9 +3,9 @@ import classes from "./FilmProductions.module.scss";
 import Film from "./Film";
 import { useLanguage } from "../store/language/languageContext";
 
-interface FilmProductionsProps {
+type FilmProductionsProps = {
   content: ProductionsSection;
-}
+};
 
 export default function FilmProductions({ content }: FilmProductionsProps) {
   const { language } = useLanguage();
