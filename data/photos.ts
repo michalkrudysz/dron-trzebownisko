@@ -1,9 +1,5 @@
 import type { Localized } from "./language";
-
-type Source = {
-  label: string;
-  url: `http${"" | "s"}://${string}`;
-};
+import type { Source } from "./source";
 
 export type Photo = {
   src: string;

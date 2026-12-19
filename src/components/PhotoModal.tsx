@@ -1,3 +1,4 @@
+import SourceLink from "./SourceLink";
 import type { Photo } from "../../data/photos";
 import { useLanguage } from "../store/language/languageContext";
 import Dialog from "./Dialog";
@@ -26,14 +27,7 @@ export default function PhotoModal({ photo, onDismiss }: PhotoModalProps) {
           <h3>{polish ? "Ciekawostka" : "Fun fact"}</h3>
           <p>{photo.info[language]}</p>
           {photo.sources?.map((source) => (
-            <a
-              key={source.url}
-              href={source.url}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {polish ? "Źródło" : "Source"}: {source.label}
-            </a>
+            <SourceLink key={source.url} source={source} />
           ))}
         </figcaption>
       </figure>

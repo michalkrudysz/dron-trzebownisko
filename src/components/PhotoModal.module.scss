@@ -33,13 +33,8 @@
     margin-block: 1.25rem 0.4rem;
   }
 
-  a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    color: var(--accent);
+  p + a {
     margin-top: 0.75rem;
-    text-underline-offset: 0.2em;
   }
 }
 
