@@ -10,10 +10,16 @@ function Main() {
     setIsMenuOpen((prev) => !prev);
   };
 
+  const closeMenu = () => setIsMenuOpen(false);
+
   return (
     <>
-      <Header toggleMenu={toggleMenu} isOpen={isMenuOpen} />
-      {isMenuOpen ? <MobileMenu toggleMenu={toggleMenu} /> : <Outlet />}
+      <Header
+        toggleMenu={toggleMenu}
+        isOpen={isMenuOpen}
+        closeMenu={closeMenu}
+      />
+      {isMenuOpen ? <MobileMenu closeMenu={closeMenu} /> : <Outlet />}
     </>
   );
 }

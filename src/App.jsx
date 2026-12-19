@@ -1,16 +1,16 @@
 import "./App.scss";
 import { Suspense, lazy } from "react";
-import { LanguageProvider } from "./store/language/languageContext";
+import { LanguageProvider } from "./store/language/LanguageProvider";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
-import Loading from "./pages/Loading.jsx";
+import Loading from "./pages/Loading";
 
-const HomePageWrapper = lazy(() => import("./pages/HomePageWrapper.jsx"));
-const Portfolio = lazy(() => import("./pages/Portfolio.jsx"));
+const HomePageWrapper = lazy(() => import("./pages/HomePageWrapper"));
+const Portfolio = lazy(() => import("./pages/Portfolio"));
 const ExploreTheMunicipality = lazy(() =>
-  import("./pages/ExploreTheMunicipality.jsx")
+  import("./pages/ExploreTheMunicipality")
 );
-const Main = lazy(() => import("./pages/Main.jsx"));
-const References = lazy(() => import("./pages/References.jsx"));
+const Main = lazy(() => import("./pages/Main"));
+const References = lazy(() => import("./pages/References"));
 const Quiz = lazy(() => import("./pages/Quiz"));
 
 const router = createBrowserRouter([

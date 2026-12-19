@@ -1,4 +1,5 @@
-import ReactDOM from "react-dom";
+import { createPortal } from "react-dom";
+import { getMountElement } from "../utils/getMountElement";
 import classes from "./Loading.module.scss";
 import droneBody from "../assets/loading/drone-body.png";
 import propeller from "../assets/loading/propeller.png";
@@ -9,7 +10,7 @@ const currentYear = new Date().getFullYear();
 export default function Loading() {
   const { language } = useLanguage();
 
-  return ReactDOM.createPortal(
+  return createPortal(
     <div className={classes.loading}>
       <div className={classes["loading-box"]}>
         <div className={`${classes["drone-propeller"]} ${classes["top-left"]}`}>
@@ -47,6 +48,6 @@ export default function Loading() {
         <p>{`© 2017 - ${currentYear} DronTrzebownisko.pl`}</p>
       </footer>
     </div>,
-    document.getElementById("loading")
+    getMountElement("loading")
   );
 }
