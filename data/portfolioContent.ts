@@ -1,3 +1,5 @@
+import type { Localized } from "./language";
+import type { PortfolioPhoto } from "./photos";
 import idaICezary from "../src/assets/portfolio/ida-i-cezary-photo.png";
 import idaICezaryVideo from "../src/assets/portfolio/ida-i-cezary.mp4";
 import marzenaISzczepanPhoto from "../src/assets/portfolio/marzena-i-szczepan-photo.png";
@@ -63,7 +65,53 @@ import wislokIntoTheSan20193 from "../src/assets/portfolio/wislok-into-the-san-2
 import zakrowek2019 from "../src/assets/portfolio/zakrzowek-2019.png";
 import zakrowek20192 from "../src/assets/portfolio/zakrzowek-2019-2.png";
 
-const PORTFOLIO_CONTENT = [
+export interface Gallery {
+  name: "Category";
+  materials: readonly PortfolioPhoto[];
+}
+
+type EditingClip = {
+  src: string;
+  videoSrc?: string;
+} & ({ alt: string; title?: never } | { title: string; alt?: never });
+
+interface EditingCopy {
+  title: string;
+  content: string;
+  h2: string;
+  liFirst: string;
+  liSecond: string;
+  liThird: string;
+  liFourth: string;
+  liFifth: string;
+  liSixth: string;
+  info: string;
+  video: readonly [EditingClip, EditingClip];
+}
+
+export interface Production {
+  titleBox: string;
+  textBox: string;
+  text: string;
+  alt: string;
+  src: string;
+  videoSrc: string;
+}
+
+export type EditingSection = { name: "FilmEditing" } & Localized<EditingCopy>;
+export type ProductionsSection = { name: "FilmProductions" } & Localized<{
+  title: string;
+  materials: readonly Production[];
+}>;
+
+type Portfolio = readonly [
+  intro: { name: "Portfolio" } & Localized<{ content: string }>,
+  gallery: Gallery,
+  editing: EditingSection,
+  productions: ProductionsSection,
+];
+
+const PORTFOLIO_CONTENT: Portfolio = [
   {
     name: "Portfolio",
     PL: {

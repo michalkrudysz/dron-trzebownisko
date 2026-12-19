@@ -1,3 +1,19 @@
+import type { Localized } from "./language";
+
+interface ExploreCopy {
+  header: string;
+  subHeader: string;
+  quizTitle: string;
+  quizDescription: string;
+  quizButton: string;
+  findPlaceTitle: string;
+  findPlaceDescription: string;
+  allVillages: string;
+  noOptions: string;
+  allLocalities: string;
+  locationDescription: string;
+}
+
 const EXPLORE_MUNICIPALITY_CONTENT = {
   PL: {
     header: "Odkryj gminę",
@@ -30,6 +46,6 @@ const EXPLORE_MUNICIPALITY_CONTENT = {
     locationDescription:
       "(Clicking on the picture will reveal more information about this place)",
   },
-};
+} satisfies Localized<ExploreCopy>;
 
 export default EXPLORE_MUNICIPALITY_CONTENT;

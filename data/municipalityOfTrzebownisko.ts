@@ -1,3 +1,4 @@
+import type { MunicipalityPhoto } from "./photos";
 import jasionkaChurch2017 from "../src/assets/municipality-of-trzebownisko/jasionka/jasionka-church-2017.png";
 import jasionkaChurch2017_2 from "../src/assets/municipality-of-trzebownisko/jasionka/jasionka-church-2017-2.png";
 import jasionkaAirport2018 from "../src/assets/municipality-of-trzebownisko/jasionka/airport-2018.png";
@@ -43,7 +44,23 @@ import wolkaPodlesnaFootballStadium2017 from "../src/assets/municipality-of-trze
 import zaczernieSchool2018 from "../src/assets/municipality-of-trzebownisko/zaczernie/school-2018.png";
 import zaczernieSchool2018_2 from "../src/assets/municipality-of-trzebownisko/zaczernie/school-2018-2.png";
 
-const MUNICIPALITY_OF_TRZEBOWNISKO = [
+export interface MunicipalityLocation {
+  name:
+    | "Jasionka"
+    | "Łąka"
+    | "Łukawiec"
+    | "Nowa Wieś"
+    | "Stobierna"
+    | "Terliczka"
+    | "Trzebownisko"
+    | "Wólka Podleśna"
+    | "Zaczernie";
+  descriptionPL: string;
+  descriptionEN: string;
+  Materials: readonly MunicipalityPhoto[];
+}
+
+const MUNICIPALITY_OF_TRZEBOWNISKO: readonly MunicipalityLocation[] = [
   {
     name: "Jasionka",
     descriptionPL: `Jasionka to wieś położona ok. 10 km na północ od Rzeszowa, przy drodze wojewódzkiej nr 878, blisko drogi ekspresowej S19. Według danych z 2021, zamieszkuje ją 2 831 osób, z lekką przewagą kobiet (50,4%) nad mężczyznami (49,6%). Wieś jest dobrze rozwinięta pod względem infrastruktury i aktywności lokalnej. Znajduje się tu parafia św. Stanisława Kostki, szkoła podstawowa, koło gospodyń wiejskich, jednostka Ochotniczej Straży Pożarnej, a także bank, poczta, apteka i ośrodek zdrowia. Znajdziemy tu również stadion sportowy, a także port lotniczy Rzeszów-Jasionka oraz szkolne lotnisko Ośrodka Kształcenia Lotniczego Politechniki Rzeszowskiej.`,

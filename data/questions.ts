@@ -2,7 +2,20 @@ import jasionkaAirport2018_2 from "../src/assets/municipality-of-trzebownisko/ja
 import jasionkaAirport2018_3 from "../src/assets/municipality-of-trzebownisko/jasionka/airport-2018-3.png";
 import jasionkaChurch2017 from "../src/assets/municipality-of-trzebownisko/jasionka/jasionka-church-2017.png";
 
-export default [
+type Answers = readonly [correct: string, ...alternatives: string[]];
+
+export interface QuizQuestion {
+  id: string;
+  image: string;
+  textPL: string;
+  textEN: string;
+  altPL: string;
+  altEN: string;
+  answersPL: Answers;
+  answersEN: Answers;
+}
+
+const QUESTIONS: readonly QuizQuestion[] = [
   {
     id: "q1",
     image: jasionkaAirport2018_3,
@@ -106,3 +119,5 @@ export default [
     ],
   },
 ];
+
+export default QUESTIONS;

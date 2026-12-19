@@ -1,3 +1,13 @@
+import type { Language, Localized } from "./language";
+
+interface NavigationCopy {
+  home: string;
+  portfolio: string;
+  references: string;
+  exploreTheMunicipality: string;
+  languageSwitch: Language;
+}
+
 const NAVIGATION_CONTENT = {
   PL: {
     home: "Strona główna",
@@ -13,6 +23,6 @@ const NAVIGATION_CONTENT = {
     exploreTheMunicipality: "Explore the Municipality",
     languageSwitch: "PL",
   },
-};
+} satisfies Localized<NavigationCopy>;
 
 export default NAVIGATION_CONTENT;

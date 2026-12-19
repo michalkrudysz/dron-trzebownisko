@@ -1,3 +1,14 @@
+import type { Localized } from "./language";
+
+interface HomeCopy {
+  greeting: string;
+  description: string;
+  buttons: {
+    portfolio: string;
+    discover: string;
+  };
+}
+
 const HOME_PAGE_CONTENT = {
   PL: {
     greeting: "Cześć! Nazywam się Michał",
@@ -17,6 +28,6 @@ const HOME_PAGE_CONTENT = {
       discover: "Explore the Municipality",
     },
   },
-};
+} satisfies Localized<HomeCopy>;
 
 export default HOME_PAGE_CONTENT;

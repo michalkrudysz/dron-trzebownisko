@@ -15,7 +15,16 @@ import kamkoReference from "../src/assets/company-logos/kamko-reference.jpg";
 import videoMat from "../src/assets/company-logos/videomat.png";
 import videoMatReference from "../src/assets/company-logos/videomat-reference.jpg";
 
-const REFERENCES = [
+export interface Reference {
+  id: number;
+  logo: string;
+  companyName: string;
+  descriptionPL: string;
+  descriptionEN: string;
+  referenceImage: string;
+}
+
+const REFERENCES: readonly Reference[] = [
   {
     id: 0,
     logo: gminaTrzebownisko,

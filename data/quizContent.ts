@@ -1,3 +1,16 @@
+import type { Localized } from "./language";
+
+interface QuizCopy {
+  congrats: string;
+  congratsText: string;
+  resultsSummary: string;
+  correctAnswers: string;
+  skippedAnswers: string;
+  incorrectAnswers: string;
+  returnButton: string;
+  retryButton: string;
+}
+
 const QUIZ_CONTENT = {
   PL: {
     congrats: "Brawo!",
@@ -19,6 +32,6 @@ const QUIZ_CONTENT = {
     returnButton: "Back to Home",
     retryButton: "Give it Another Go",
   },
-};
+} satisfies Localized<QuizCopy>;
 
 export default QUIZ_CONTENT;
