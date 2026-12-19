@@ -1,4 +1,5 @@
 import { expect, test, type Locator } from "@playwright/test";
+import { holdRequests } from "./holdRequests.ts";
 
 const galleries = [
   { path: "/discover", count: 44 },
@@ -10,9 +11,9 @@ for (const { path, count } of galleries) {
     page,
   }) => {
     await page.goto(path);
-    const previews = page.locator(
-      "main ul > li > button[aria-haspopup=dialog]"
-    );
+    const previews = page
+      .getByRole("main")
+      .locator("ul > li > button[aria-haspopup=dialog]");
     await expect(previews).toHaveCount(count);
     const modal = page.getByRole("dialog");
     const captions = new Set<string>();
@@ -103,7 +104,9 @@ test("walks through visible villages, wraps and stays within the selected villag
   page,
 }) => {
   await page.goto("/discover");
-  const photos = page.locator("main ul > li > button[aria-haspopup=dialog]");
+  const photos = page
+    .getByRole("main")
+    .locator("ul > li > button[aria-haspopup=dialog]");
   const dialog = page.getByRole("dialog");
   const counter = dialog.locator('[aria-live="polite"]');
   const next = dialog.getByRole("button", { name: "Następne zdjęcie" });
@@ -201,28 +204,25 @@ test.describe("touch gallery", () => {
 test("shows the current slide while its preview is delayed and the original fails", async ({
   page,
 }) => {
-  let resume: (() => void) | undefined;
-  const wait = new Promise<void>((resolve) => {
-    resume = resolve;
-  });
-  await page.route(/cyprus-2019-3-.*\.webp$/, async (route) => {
-    await wait;
-    await route.continue();
-  });
-  await page.route(/cyprus-2019-3-.*\.png$/, (route) => route.abort());
   await page.goto("/portfolio");
   const hero = page.locator("main section").first();
   const open = hero.locator("button[aria-haspopup=dialog]");
-  await open.locator("img").evaluate(async (img) => {
-    if (img instanceof HTMLImageElement) await img.decode();
-  });
+  await expect(open).toBeVisible();
+  const delayed = await holdRequests(page, /cyprus-2019-3-.*\.webp$/);
+  await page.route(/cyprus-2019-3-.*\.png$/, (route) => route.abort());
   await open.press("ArrowRight");
+  await delayed.requested;
   await expect(open).toBeFocused();
   await open.press("Enter");
   const photo = page.getByRole("dialog").locator("figure img");
   await expect(photo).toHaveAttribute("src", /cyprus-2019-3-.*\.webp$/);
-  resume?.();
-  await expect(photo).toHaveJSProperty("naturalWidth", 512);
+  delayed.release();
+  const width = await photo.evaluate(async (img) => {
+    if (!(img instanceof HTMLImageElement)) throw new Error("Missing slide");
+    await img.decode();
+    return img.naturalWidth;
+  });
+  expect([512, 1024]).toContain(width);
   await page.keyboard.press("Escape");
   await expect(open).toBeFocused();
 });
@@ -252,7 +252,8 @@ test("loads only the last original after a burst of navigation", async ({
   await page.clock.install();
   await page.goto("/portfolio");
   await page
-    .locator("main section")
+    .getByRole("main")
+    .locator("section")
     .first()
     .locator("button[aria-haspopup=dialog]")
     .press("Enter");

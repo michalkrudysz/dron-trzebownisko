@@ -41,6 +41,8 @@ On Apache, enable `mod_rewrite` and allow `FileInfo` overrides. With `mod_header
 | [data](data) | Typed copy, media imports, sources and quiz questions |
 | [tests](tests) | Playwright scenarios for the production bundle |
 
+The loading screen is part of the initial HTML. Each route waits for its styles, fonts and decoded images, including the last gallery thumbnail. All eight home logos and the five quiz images are ready before the rotation or timer starts. A slow connection exposes a reload link. A failed asset or page module offers a retry. Full-resolution photos, scans and films load on request.
+
 Home shows three references at a time. They rotate automatically every 2.5 seconds. Hovering holds the current set. Focusing or pressing a card stops rotation for the rest of the visit to that page. The site respects the system preference for reduced motion. The quiz offers ten seconds per question at [the timed route](http://localhost:5173/quiz) and no time limit at [the untimed route](http://localhost:5173/quiz?timer=off). Opening the mobile menu pauses the countdown until the question is visible again.
 
 ## TypeScript conventions

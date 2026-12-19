@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useLayoutEffect, useMemo, useState, type ReactNode } from "react";
 import type { Language } from "../../../data/language";
 import { LanguageContext } from "./languageContext";
 
@@ -13,7 +13,7 @@ function initialLanguage(): Language {
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguage] = useState(initialLanguage);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.lang = language.toLowerCase();
     try {
       localStorage.setItem("language", language);

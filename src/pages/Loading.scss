@@ -1,0 +1,127 @@
+@use "../media";
+
+html:has(#root[inert]) {
+  overflow: hidden;
+}
+
+#root[inert] * {
+  animation-play-state: paused !important;
+}
+
+#loading {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  overflow: auto;
+  overscroll-behavior: contain;
+  outline-offset: -3px;
+  padding: 1rem var(--gutter, 5vw) max(1rem, env(safe-area-inset-bottom));
+  background:
+    radial-gradient(ellipse 75% 22% at 50% 108%, #10549e, transparent), #000;
+  font:
+    500 1.125rem/1.55 "Barlow",
+    system-ui,
+    sans-serif;
+  text-align: center;
+
+  footer {
+    color: #e5f1ff;
+    font-size: 0.9375rem;
+  }
+
+  a {
+    display: grid;
+    place-items: center;
+    color: #9ccdff;
+    min-height: 44px;
+    text-underline-offset: 0.2em;
+  }
+
+  @include media.phone {
+    background:
+      radial-gradient(ellipse 75% 14% at 50% 105%, #072445, transparent), #000;
+  }
+}
+
+.loading-content {
+  display: grid;
+  justify-items: center;
+  margin: auto;
+  padding-block: 1rem;
+  gap: 1rem;
+}
+
+.drone {
+  position: relative;
+  width: clamp(4rem, 26vmin, 8rem);
+  aspect-ratio: 1;
+  background: #1768ce url("../assets/loading/drone-body.png?inline") center /
+    52% no-repeat;
+  border-radius: 12%;
+  box-shadow: 0 0 3rem #1768ce55;
+
+  span {
+    position: absolute;
+    top: 14%;
+    left: 15%;
+    width: 20%;
+    aspect-ratio: 1;
+    background: url("../assets/loading/propeller.png?inline") center / contain
+      no-repeat;
+    animation: spin 0.36s linear infinite;
+
+    &:nth-child(even) {
+      left: 65%;
+    }
+
+    &:nth-child(n + 3) {
+      top: 66%;
+    }
+
+    &:nth-child(2),
+    &:nth-child(3) {
+      animation-direction: reverse;
+    }
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+#loading a {
+  animation: offerReload 0s 8s backwards;
+}
+
+@keyframes offerReload {
+  from {
+    visibility: hidden;
+  }
+  to {
+    visibility: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drone span {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #root:not([inert]) {
+    animation: showPage 160ms ease-out;
+  }
+}
+
+@keyframes showPage {
+  from {
+    opacity: 0.35;
+  }
+}

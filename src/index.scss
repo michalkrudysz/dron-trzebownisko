@@ -79,3 +79,11 @@ p {
     transition: none !important;
   }
 }
+
+.load-error {
+  gap: 1.25rem;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 1rem var(--gutter);
+}

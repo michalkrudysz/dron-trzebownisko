@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pl">
   <head>
     <meta charset="UTF-8" />
@@ -10,16 +10,47 @@
       name="keywords"
       content="DronTrzebownisko, lotnicze zdjęcia, lotnicze filmy, odkrywanie okolic, dron, fotografia powietrzna, filmowanie powietrzne, reklama z dronem, animacje dronem, Trzebownisko, Polska, Gmina Trzebownisko, z innej perspektywy, zdjęcia z drona, filmy z drona, parafia Trzebownisko, przegląd z góry, przestrzeń lotnicza, dron w Trzebownisku, zdjęcia z drona Trzebownisko, loty dronem, loty dronem Trzebownisko, dron dla Trzebowniska"
     />
+    <style>
+      html {
+        background: #000;
+        color: #fff;
+      }
+      #root[inert] {
+        visibility: hidden;
+      }
+      html:lang(pl) #loading [lang="en"],
+      html:lang(en) #loading [lang="pl"],
+      #root:not([inert]) ~ #loading {
+        display: none;
+      }
+    </style>
+    <link rel="stylesheet" href="/src/pages/Loading.scss" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Odkrywaj swoją okolicę z innej perspektywy!</title>
   </head>
   <body>
-    <div id="loading"></div>
     <div id="video-modal"></div>
     <div id="photo"></div>
-    <div id="root"></div>
+    <div id="root" inert></div>
     <div id="modal-reference"></div>
+    <div id="loading" tabindex="0">
+      <div class="loading-content">
+        <div class="drone" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div role="status">
+          <span lang="pl">Ładowanie…</span>
+          <span lang="en">Loading…</span>
+        </div>
+        <a href="">
+          <span lang="pl">Odśwież stronę</span>
+          <span lang="en">Reload page</span>
+        </a>
+        <noscript>Włącz JavaScript, aby otworzyć stronę.</noscript>
+      </div>
+      <footer>© 2017<time></time> DronTrzebownisko.pl</footer>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

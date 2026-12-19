@@ -1,0 +1,183 @@
+import { expect, test, type Page } from "@playwright/test";
+import { holdRequests } from "./holdRequests.ts";
+
+async function expectLoading(page: Page) {
+  await expect(page.locator("#loading")).toBeVisible();
+  await expect(page.locator("#root")).toHaveJSProperty("inert", true);
+  await expect(page.getByRole("main")).toHaveCount(0);
+  await page.keyboard.press("Tab");
+  await expect(page.locator("#root :focus")).toHaveCount(0);
+}
+
+async function expectReady(page: Page) {
+  await expect(page.locator("#loading")).toBeHidden();
+  await expect(page.getByRole("main")).toBeVisible();
+  const status = await page.locator("#root").evaluate((root) => ({
+    fonts: document.fonts.status,
+    missing: Array.from(root.querySelectorAll("img"))
+      .filter((img) => !img.complete || !img.naturalWidth)
+      .map((img) => img.src),
+  }));
+  expect(status).toEqual({ fonts: "loaded", missing: [] });
+}
+
+test("shows the loader before startup and waits for fonts and offscreen photos", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const originals: string[] = [];
+  page.on("request", (request) => {
+    if (/\/assets\/.*\.(?:png|mp4|jpg)$/.test(request.url()))
+      originals.push(request.url());
+  });
+  const script = await holdRequests(page, /\/index-[^/]+\.js$/);
+  const font = await holdRequests(page, /Barlow-Bold-.*\.ttf$/);
+  const last = await holdRequests(page, /zakrzowek-2019-2-.*\.webp$/);
+  await page.goto("/portfolio", { waitUntil: "commit" });
+  await script.requested;
+  await expectLoading(page);
+  await expect(page.getByText("Ładowanie…")).toBeVisible();
+  script.release();
+  await Promise.all([font.requested, last.requested]);
+  await expectLoading(page);
+  last.release();
+  await expect(page.locator("main ul li img").last()).toHaveJSProperty(
+    "naturalWidth",
+    512
+  );
+  await expectLoading(page);
+  font.release();
+  await expectReady(page);
+  await expect(page.locator("main ul li button img")).toHaveCount(50);
+  expect(originals).toEqual([]);
+});
+
+test("waits for the original if a thumbnail fails", async ({ page }) => {
+  const fallback = await holdRequests(page, /zakrzowek-2019-2-.*\.png$/);
+  await page.route(/zakrzowek-2019-2-.*\.webp$/, (route) => route.abort());
+  await page.goto("/portfolio", { waitUntil: "domcontentloaded" });
+  await fallback.requested;
+  await expectLoading(page);
+  fallback.release();
+  await expectReady(page);
+});
+
+test("keeps the quiz clock stopped during a delayed fifth image", async ({
+  page,
+}) => {
+  await page.clock.install();
+  await page.setViewportSize({ width: 390, height: 844 });
+  const fifth = await holdRequests(page, /airport-2018-4-.*\.webp$/);
+  await page.goto("/quiz", { waitUntil: "domcontentloaded" });
+  await fifth.requested;
+  await expectLoading(page);
+  await page.clock.fastForward(14000);
+  await expectLoading(page);
+  await expect(page.locator("progress")).toHaveAttribute("value", "10000");
+  fifth.release();
+  await expectReady(page);
+  await expect(page.getByRole("status")).toHaveText("Pytanie 1 / 5");
+  await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
+  await page.clock.runFor(1000);
+  await expect(page.getByRole("progressbar")).toHaveAttribute("value", "9000");
+});
+
+test("replaces a pending route on Back and does not reveal stale content", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const chunk = await holdRequests(page, /\/Portfolio-.*\.js$/);
+  await page.getByRole("main").getByRole("link", { name: "Portfolio" }).click();
+  await chunk.requested;
+  await expectLoading(page);
+  await page.goBack();
+  await expectReady(page);
+  await expect(page.getByRole("heading", { name: /Cześć!/ })).toBeVisible();
+  const image = await holdRequests(page, /zakrzowek-2019-2-.*\.webp$/);
+  chunk.release();
+  await page.goForward();
+  await image.requested;
+  await expectLoading(page);
+  await page.goBack();
+  await expectReady(page);
+  image.release();
+  await expect(page.getByRole("heading", { name: /Cześć!/ })).toBeVisible();
+  await page.goForward();
+  await expectReady(page);
+  await expect(page.getByRole("main")).toBeFocused();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Portfolio");
+});
+
+test("recovers a missing route module without a reload loop", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "English" }).click();
+  const chunk = /\/Portfolio-.*\.js$/;
+  await page.route(chunk, (route) => route.abort());
+  await page.getByRole("main").getByRole("link", { name: "Portfolio" }).click();
+  await expect(
+    page.getByRole("heading", { name: "The page could not be loaded" })
+  ).toBeFocused();
+  await page.unroute(chunk);
+  await page.getByRole("button", { name: "Try again" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Portfolio");
+  await expectReady(page);
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+});
+
+test("shows a retry action when both image versions fail", async ({ page }) => {
+  const image = /airport-2018-4-.*\.(?:webp|png)$/;
+  await page.route(image, (route) => route.abort());
+  await page.goto("/discover");
+  await expect(
+    page.getByRole("heading", { name: "Nie udało się wczytać strony" })
+  ).toBeFocused();
+  await page.unroute(image);
+  await page.getByRole("button", { name: "Spróbuj ponownie" }).click();
+  await expect(page.getByRole("combobox")).toBeVisible();
+  await expectReady(page);
+});
+
+test("loads all eight logos before the first rotation", async ({ page }) => {
+  const logo = await holdRequests(page, /tubis-film-.*\.webp$/);
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await logo.requested;
+  await expectLoading(page);
+  logo.release();
+  await expectReady(page);
+  const loaded = await page
+    .locator("main img")
+    .evaluateAll(
+      (images) => new Set(images.map((image) => image.getAttribute("src"))).size
+    );
+  expect(loaded).toBe(8);
+  await expect(page.getByRole("main").getByRole("button")).toHaveCount(3);
+});
+
+test("waits for the currently selected responsive image after rotation", async ({
+  page,
+}) => {
+  const portrait = { width: 390, height: 844 },
+    landscape = { width: 844, height: 390 };
+  await page.setViewportSize(portrait);
+  const variants = await holdRequests(page, /cyprus-2019-2-.*\.webp$/);
+  const originals: string[] = [];
+  page.on("request", (request) => {
+    if (request.url().endsWith(".png")) originals.push(request.url());
+  });
+  await page.goto("/portfolio", { waitUntil: "domcontentloaded" });
+  await variants.requested;
+  for (const viewport of [landscape, portrait, landscape]) {
+    await page.setViewportSize(viewport);
+    await page.evaluate(async () => {
+      await new Promise(requestAnimationFrame);
+      await new Promise(requestAnimationFrame);
+    });
+    await expectLoading(page);
+  }
+  variants.release();
+  await expectReady(page);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Portfolio");
+  expect(originals).toEqual([]);
+});

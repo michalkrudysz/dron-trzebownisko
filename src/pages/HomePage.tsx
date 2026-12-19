@@ -5,6 +5,7 @@ import HOME_PAGE_CONTENT from "../../data/homePageContent";
 import REFERENCES from "../../data/references";
 import { paths } from "../paths";
 import { useLanguage } from "../store/language/languageContext";
+import { usePageStatus } from "../utils/usePageStatus";
 import { shuffle } from "../utils/shuffle";
 import ReferenceBox from "../components/ReferenceBox";
 import linkStyles from "../components/NavLink.module.scss";
@@ -21,10 +22,11 @@ export default function HomePage() {
   const content = HOME_PAGE_CONTENT[language];
   const [references, setReferences] = useState(featuredReferences);
   const [stopped, setStopped] = useState(false);
+  const active = usePageStatus() === "ready";
   const cards = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
-    if (stopped) return;
+    if (stopped || !active) return;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const interval = setInterval(() => {
       const list = cards.current;
@@ -38,7 +40,7 @@ export default function HomePage() {
       setReferences(featuredReferences());
     }, 2500);
     return () => clearInterval(interval);
-  }, [stopped]);
+  }, [active, stopped]);
 
   return (
     <>
@@ -81,6 +83,11 @@ export default function HomePage() {
       <footer className={classes.footer}>
         © 2017 - {currentYear} Michał Krudysz
       </footer>
+      <div hidden>
+        {REFERENCES.filter((item) => !references.includes(item)).map((item) => (
+          <img key={item.id} alt="" src={item.logo} />
+        ))}
+      </div>
     </>
   );
 }
