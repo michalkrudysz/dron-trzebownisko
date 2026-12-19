@@ -1,6 +1,6 @@
 # DronTrzebownisko.pl
 
-Michał Krudysz’s aerial photography and film portfolio. Visitors can explore nine villages in the municipality of Trzebownisko, browse photos, play six films, read client references and take a quiz about Jasionka. The site supports Polish and English.
+Michał Krudysz’s aerial photography and film portfolio. Visitors can explore nine villages in the municipality of Trzebownisko, browse 94 photographs, play six films, read client references and take a quiz about Jasionka. The site supports Polish and English.
 
 ## Run locally
 
@@ -24,7 +24,7 @@ npx playwright install --only-shell chromium
 npm test
 ```
 
-The browser installation is needed once per Playwright version. The suite runs the production build, starts a temporary server on `127.0.0.1:4173` and checks navigation, language switching, content, media controls, quiz scoring and responsive layouts. Keep that port free during tests.
+The browser installation is needed once per Playwright version. The suite runs the production build, starts a temporary server on `127.0.0.1:4173` and checks navigation, language switching, content, media controls, quiz scoring and responsive layouts. Keep that port free during tests. The gallery tests open every photograph in both languages and check its title, year, description and source links.
 
 To preview a production build separately, run `npm run build` followed by `npm run preview`. Deploy the contents of `dist/` at the site root. The host must serve `index.html` for client routes such as `/discover`. The Apache rewrite rules live in [public/.htaccess](public/.htaccess).
 
@@ -39,7 +39,7 @@ To preview a production build separately, run `npm run build` followed by `npm r
 | [data](data) | Typed copy, media imports, sources and quiz questions |
 | [tests](tests) | Playwright scenarios for the production bundle |
 
-Home shows three references at a time. They rotate automatically every 2.5 seconds. Hovering holds the current set. Focusing or pressing a card stops rotation for the rest of the visit to that page. The site respects the system preference for reduced motion. The quiz offers ten seconds per question at [the timed route](http://localhost:5173/quiz) and no time limit at [the untimed route](http://localhost:5173/quiz?timer=off).
+Home shows three references at a time. They rotate automatically every 2.5 seconds. Hovering holds the current set. Focusing or pressing a card stops rotation for the rest of the visit to that page. The site respects the system preference for reduced motion. The quiz offers ten seconds per question at [the timed route](http://localhost:5173/quiz) and no time limit at [the untimed route](http://localhost:5173/quiz?timer=off). Opening the mobile menu pauses the countdown until the question is visible again.
 
 ## TypeScript conventions
 
@@ -53,7 +53,9 @@ Vite 8 bundles the site. `npm run typecheck` uses the [TypeScript 7.1 compiler](
 
 ## Edit content
 
-Keep both `PL` and `EN` in localized values. Put gallery photos in [municipalityOfTrzebownisko.ts](data/municipalityOfTrzebownisko.ts) or [portfolioPhotos.ts](data/portfolioPhotos.ts). Match each caption to the image, preserve its recorded year and link the accompanying fact to a specific publication. Keep the source link separate from the caption.
+The [village gallery](data/municipalityOfTrzebownisko.ts) has 44 photographs and the [portfolio](data/portfolioPhotos.ts) has 50. For each [photo](data/photos.ts), describe the image and supply a distinct fact in both `PL` and `EN`. Retain the year in the original caption even when the file name differs. Include at least one [HTTPS source](data/source.ts) for the fact. Link to the exact page of a PDF where possible.
+
+Keep the original PNG in its gallery folder. [Preview generation](src/utils/previewSources.ts) produces WebP variants at 672 and 1280 pixels wide. Opening a photograph requests the original. If that request fails, the preview stays visible. Update the gallery counts in [the photo tests](tests/photos.spec.ts) when adding or removing images.
 
 In [questions.ts](data/questions.ts), list the correct answer first and provide three alternatives. The UI shuffles the options while keeping the same order and selection across language changes.
 
