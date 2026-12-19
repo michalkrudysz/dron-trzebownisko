@@ -60,9 +60,9 @@ const REFERENCES: readonly Reference[] = [
     logo: tubisFilm,
     companyName: "Tubis Film",
     descriptionPL:
-      "„[…] Tworząc filmy, które konsekwentnie opowiadały historie par młodych, równocześnie podkreślając ich indywidualny charakter”.",
+      "„[…] tworząc filmy, które konsekwentnie opowiadały historie par młodych, równocześnie podkreślając ich indywidualny charakter”.",
     descriptionEN:
-      "“[…] Creating videos that consistently told the stories of young couples, simultaneously emphasizing their individual character.”",
+      "“[…] creating films that consistently told the newlyweds’ stories while highlighting each couple’s individuality.”",
     referenceImage: tubisFilmReference,
   },
   {
