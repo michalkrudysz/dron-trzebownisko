@@ -773,17 +773,43 @@ export const portfolioPhotos: readonly Photo[] = [
   },
   {
     src: svetiStefan2018,
-    alt: { PL: "Wyspa Yeronissos Cypr", EN: "Yeronissos Island Cyprus" },
+    alt: {
+      PL: "Wyspa Sveti Stefan i wąski przesmyk u wybrzeży Czarnogóry",
+      EN: "Sveti Stefan island and its narrow causeway off the coast of Montenegro",
+    },
     year: 2019,
-    info: { PL: "Andrzej był tutaj", EN: "Andrzej was here" },
-    sources: cyprusSources,
+    info: {
+      PL: "Droga na wyspę Sveti Stefan biegnie po naturalnym przesmyku zwanym tombolo. Usypały go fale Adriatyku, stopniowo nanosząc piasek i żwir.",
+      EN: "The road to Sveti Stefan crosses a natural land bridge called a tombolo. Waves from the Adriatic gradually built it up by depositing sand and gravel.",
+    },
+    sources: [
+      {
+        label: "Geografsko društvo Crne Gore",
+        url: "https://geograficg.me/prevlaka-ili-tombolo/",
+      },
+      {
+        label: "Island Studies Journal",
+        url: "https://islandstudiesjournal.org/article/146163-islandness-of-sveti-stefan-a-collection-of-particular-manifestations-through-time",
+      },
+    ],
   },
   {
     src: svetiStefan20182,
-    alt: { PL: "Wyspa Yeronissos Cypr", EN: "Yeronissos Island Cyprus" },
+    alt: {
+      PL: "Czerwone dachy na wyspie Sveti Stefan widziane z góry",
+      EN: "The red rooftops of Sveti Stefan island seen from above",
+    },
     year: 2019,
-    info: { PL: "Andrzej był tutaj", EN: "Andrzej was here" },
-    sources: cyprusSources,
+    info: {
+      PL: "Wyspa Sveti Stefan ma zaledwie 1,2 hektara powierzchni. Mieści się na niej około 60 kamiennych domów i cztery świątynie.",
+      EN: "The island of Sveti Stefan covers just 1.2 hectares and is home to around 60 stone houses and four churches.",
+    },
+    sources: [
+      {
+        label: "Europa Nostra / EIB Institute · PDF 3, 7",
+        url: "https://www.europanostra.org/wp-content/uploads/2024/07/202407-7ME-2023-Sveti-Stefan-Montenegro-Report.pdf#page=7",
+      },
+    ],
   },
   {
     src: tadeuszMazowieckiBridge2017,
