@@ -93,8 +93,13 @@
     gap: min(1.5rem, 4vw);
   }
 
-  .introduction > :first-child {
-    position: sticky;
-    top: 1rem;
+  // Only pin the preview when its controls can fit below the image.
+  @container (width >= 43rem) {
+    @media (height >= 19rem) {
+      .introduction > :first-child {
+        position: sticky;
+        top: 1rem;
+      }
+    }
   }
 }

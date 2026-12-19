@@ -36,6 +36,10 @@
 
   &[data-placement="carousel"] {
     margin-top: 0.625rem;
+
+    button {
+      scroll-margin-block: 0.5rem;
+    }
   }
 
   &[data-placement="dialog"] {

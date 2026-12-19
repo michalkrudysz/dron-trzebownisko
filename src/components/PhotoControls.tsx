@@ -28,7 +28,14 @@ export default function PhotoControls({
   }
 
   return (
-    <div className={classes.controls} data-placement={placement}>
+    <div
+      className={classes.controls}
+      data-placement={placement}
+      onFocus={(event) => {
+        if (placement === "carousel" && event.target.matches(":focus-visible"))
+          event.target.scrollIntoView({ block: "nearest", inline: "nearest" });
+      }}
+    >
       <button
         type="button"
         aria-label={language === "PL" ? "Poprzednie zdjęcie" : "Previous photo"}

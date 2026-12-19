@@ -436,6 +436,34 @@ test("keeps the carousel between its gutters after rotation", async ({
   }
 });
 
+test("keeps focused carousel arrows on screen with enlarged landscape text", async ({
+  page,
+  browserName,
+}) => {
+  await page.setViewportSize({ width: 927, height: 300 });
+  await page.goto("/portfolio");
+  const intro = page.locator("main section").first();
+  const open = intro.locator("button[aria-haspopup=dialog]");
+  await expect(open).toBeVisible();
+  const tab =
+    browserName === "webkit" && process.platform === "darwin"
+      ? "Alt+Tab"
+      : "Tab";
+  for (const zoom of [150, 200]) {
+    await page.evaluate((size) => {
+      document.documentElement.style.fontSize = `${size}%`;
+      window.scrollTo(0, 600);
+    }, zoom);
+    await open.focus();
+    for (const name of ["Poprzednie zdjęcie", "Następne zdjęcie"]) {
+      await page.keyboard.press(tab);
+      const arrow = intro.getByRole("button", { name });
+      await expect(arrow).toBeFocused();
+      await expect(arrow).toBeInViewport({ ratio: 0.99 });
+    }
+  }
+});
+
 test.describe("touch video", () => {
   test.use({ hasTouch: true });
   test("plays every English clip with separate touch controls on a narrow phone", async ({
