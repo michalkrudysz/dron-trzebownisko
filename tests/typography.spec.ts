@@ -122,6 +122,20 @@ for (const language of ["PL", "EN"]) {
             () => document.documentElement.scrollWidth - innerWidth
           );
           expect(overflow).toBeLessThanOrEqual(1);
+          if (size === 200) {
+            const toggle = page.locator("button[aria-controls=navigation]");
+            await toggle.click();
+            const nav = page.getByRole("navigation");
+            await expectJoinedWords(nav);
+            expect(
+              await nav.evaluate((el) => el.scrollWidth <= el.clientWidth)
+            ).toBe(true);
+            const last = nav.getByRole("link").last();
+            await last.scrollIntoViewIfNeeded();
+            await expect(last).toBeInViewport({ ratio: 1 });
+            await page.keyboard.press("Escape");
+            await expect(toggle).toBeFocused();
+          }
         }
       }
     }

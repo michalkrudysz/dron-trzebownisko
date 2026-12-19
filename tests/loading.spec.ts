@@ -97,6 +97,7 @@ test("replaces a pending route on Back and does not reveal stale content", async
   await expectLoading(page);
   await page.goBack();
   await expectReady(page);
+  await expect(page.getByRole("main")).toBeFocused();
   await expect(page.getByRole("heading", { name: /Cześć!/ })).toBeVisible();
   const image = await holdRequests(page, /zakrzowek-2019-2-.*\.webp$/);
   chunk.release();
@@ -105,6 +106,7 @@ test("replaces a pending route on Back and does not reveal stale content", async
   await expectLoading(page);
   await page.goBack();
   await expectReady(page);
+  await expect(page.getByRole("main")).toBeFocused();
   image.release();
   await expect(page.getByRole("heading", { name: /Cześć!/ })).toBeVisible();
   await page.goForward();

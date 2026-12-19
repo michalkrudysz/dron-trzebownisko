@@ -43,6 +43,11 @@ test("keeps the language and mobile navigation usable after resizing", async ({
 
   await page.setViewportSize({ width: 844, height: 390 });
   await expect(nav).toBeHidden();
+  await expect(toggle).toBeFocused();
+  await page.setViewportSize({ width: 1148, height: 992 });
+  await expect(nav.getByRole("link", { name: "Home" })).toBeFocused();
+  await page.setViewportSize({ width: 844, height: 390 });
+  await expect(toggle).toBeFocused();
   await toggle.click();
   const discover = nav.getByRole("link", { name: "Explore the Municipality" });
   await expect(discover).toBeInViewport({ ratio: 1 });

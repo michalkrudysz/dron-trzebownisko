@@ -10,7 +10,7 @@ import { pageAssetsReady } from "../utils/pageAssetsReady";
 import type { PageStatus } from "../utils/usePageStatus";
 import LoadError from "./LoadError";
 
-function Page({ previous }: { previous: { current: string } }) {
+function Page({ hasShownPage }: { hasShownPage: { current: boolean } }) {
   const { key, pathname } = useLocation();
   const { language } = useLanguage();
   const section =
@@ -34,9 +34,10 @@ function Page({ previous }: { previous: { current: string } }) {
       () => {
         if (!active) return;
         root.toggleAttribute("inert", false);
-        if (previous.current !== key)
-          main.current?.focus({ preventScroll: true });
-        previous.current = key;
+        // Back can restore the same history key after an interrupted load,
+        // but the replacement main element still needs keyboard focus.
+        if (hasShownPage.current) main.current?.focus({ preventScroll: true });
+        hasShownPage.current = true;
         setStatus("ready");
       },
       () => {
@@ -47,7 +48,7 @@ function Page({ previous }: { previous: { current: string } }) {
       active = false;
       root.toggleAttribute("inert", true);
     };
-  }, [key, previous]);
+  }, [key, hasShownPage]);
 
   if (status === "failed") return <LoadError />;
   const pageStatus: PageStatus = menuOpen ? "menu" : status;
@@ -63,11 +64,11 @@ function Page({ previous }: { previous: { current: string } }) {
 
 export default function Main() {
   const { key } = useLocation();
-  const previous = useRef(key);
+  const hasShownPage = useRef(false);
 
   return (
     <Suspense key={key} fallback={null}>
-      <Page previous={previous} />
+      <Page hasShownPage={hasShownPage} />
     </Suspense>
   );
 }

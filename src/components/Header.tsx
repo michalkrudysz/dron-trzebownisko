@@ -45,7 +45,22 @@ export default function Header({ isOpen, setIsOpen }: HeaderProps) {
   }, [isOpen, setIsOpen]);
 
   return (
-    <header className={classes.header}>
+    <header
+      className={classes.header}
+      onBlur={(event) => {
+        // Only transfer focus when a layout change hides the active control.
+        if (event.relatedTarget || event.target.offsetWidth) return;
+        const nav = navigation.current;
+        if (nav?.contains(event.target)) {
+          toggle.current?.focus({ preventScroll: true });
+        } else if (event.target === toggle.current) {
+          const current = nav?.querySelector<HTMLAnchorElement>(
+            'a[aria-current="page"]'
+          );
+          (current ?? nav?.querySelector("a"))?.focus({ preventScroll: true });
+        }
+      }}
+    >
       <Link to={paths.home} className={classes.logo}>
         <img
           src={logo}
