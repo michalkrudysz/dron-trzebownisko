@@ -15,7 +15,7 @@ const previews = import.meta.glob<string>(
   {
     eager: true,
     import: "default",
-    query: "?w=672;1280&format=webp&quality=90&as=srcset",
+    query: "?w=512;1024&format=webp&quality=84&as=srcset",
   }
 );
 
@@ -27,12 +27,21 @@ export function previewSources(src: string) {
   return variants.get(src);
 }
 
+export function thumbnail(src: string) {
+  return previewSources(src)?.split(" ", 1)[0];
+}
+
 function loadOriginal({ currentTarget }: SyntheticEvent<HTMLImageElement>) {
   currentTarget.removeAttribute("srcset");
 }
 
-export function previewImage(src: string) {
-  return { srcSet: previewSources(src), src, onError: loadOriginal };
+export function previewImage(src: string, sizes?: string) {
+  return {
+    sizes,
+    srcSet: sizes ? previewSources(src) : thumbnail(src),
+    src,
+    onError: loadOriginal,
+  };
 }
 
 export const quizPhotoSizes =

@@ -222,7 +222,7 @@ test("shows the current slide while its preview is delayed and the original fail
   const photo = page.getByRole("dialog").locator("figure img");
   await expect(photo).toHaveAttribute("src", /cyprus-2019-3-.*\.webp$/);
   resume?.();
-  await expect(photo).toHaveJSProperty("naturalWidth", 672);
+  await expect(photo).toHaveJSProperty("naturalWidth", 512);
   await page.keyboard.press("Escape");
   await expect(open).toBeFocused();
 });
@@ -230,7 +230,9 @@ test("shows the current slide while its preview is delayed and the original fail
 test("uses originals when responsive previews are unavailable", async ({
   page,
 }) => {
-  await page.route("**/*.webp", (route) => route.abort());
+  await page.route(/(?:cyprus-2019-2|airport-2018)[^/]*\.webp$/, (route) =>
+    route.abort()
+  );
   for (const path of ["/portfolio", "/discover", "/quiz"]) {
     await page.goto(path);
     const photo = page.getByRole("main").getByRole("img").first();

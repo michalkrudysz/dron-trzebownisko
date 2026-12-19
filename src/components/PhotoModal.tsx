@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react";
-import { previewSources } from "../utils/previewSources";
+import { thumbnail } from "../utils/previewSources";
 import { usePhotoNavigation } from "../utils/usePhotoNavigation";
 import PhotoControls from "./PhotoControls";
 import SourceLink from "./SourceLink";
@@ -113,9 +113,7 @@ export default function PhotoModal({
   const photo = photos[index];
   if (!photo) return null;
   const fallback =
-    index === startIndex && preview
-      ? preview
-      : previewSources(photo.src)?.split(" ")[0];
+    index === startIndex && preview ? preview : thumbnail(photo.src);
   const title = photo.alt[language];
   const polish = language === "PL";
 

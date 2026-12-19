@@ -14,9 +14,7 @@ export default function FilmEditing() {
       <h2>{content.title}</h2>
       <div className={classes.editing}>
         <img
-          loading="lazy"
           className={classes.timeline}
-          sizes="auto, (min-width: 58rem) 44vw, 94vw"
           width="1919"
           height="1008"
           alt={
@@ -24,7 +22,7 @@ export default function FilmEditing() {
               ? "Oś czasu montażu w Adobe Premiere Pro"
               : "Editing timeline in Adobe Premiere Pro"
           }
-          {...previewImage(timeline)}
+          {...previewImage(timeline, "(min-width: 58rem) 44vw, 94vw")}
         />
         <div>
           <p>{content.description}</p>

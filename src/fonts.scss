@@ -1,28 +1,16 @@
 $weights: (
-  100: Thin,
-  200: ExtraLight,
-  300: Light,
   400: Regular,
   500: Medium,
   600: SemiBold,
   700: Bold,
   800: ExtraBold,
-  900: Black,
 );
 
 @each $weight, $name in $weights {
-  @each $style in normal, italic {
-    $file: $name;
-    @if $style == italic {
-      $file: if(sass($weight == 400): Italic; else: #{$name}Italic);
-    }
-
-    @font-face {
-      font-family: "Barlow";
-      src: url("./fonts/Barlow-#{$file}.ttf") format("truetype");
-      font-weight: $weight;
-      font-style: $style;
-      font-display: swap;
-    }
+  @font-face {
+    font-family: "Barlow";
+    src: url("./fonts/Barlow-#{$name}.ttf") format("truetype");
+    font-weight: $weight;
+    font-display: swap;
   }
 }

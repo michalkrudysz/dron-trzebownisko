@@ -20,11 +20,9 @@ export default function VideoPreview({ video }: { video: Video }) {
         onClick={() => setIsOpen(true)}
       >
         <img
-          loading="lazy"
-          sizes="auto, (min-width: 44rem) 48vw, 94vw"
           alt={title}
           decoding="async"
-          {...previewImage(video.poster)}
+          {...previewImage(video.poster, "(min-width: 44rem) 48vw, 94vw")}
         />
       </button>
       {isOpen && (

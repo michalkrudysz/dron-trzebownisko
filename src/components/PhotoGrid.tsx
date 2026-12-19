@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import type { Photo } from "../../data/photos";
 import { useLanguage } from "../store/language/languageContext";
-import { previewImage } from "../utils/previewSources";
+import { previewImage, thumbnail } from "../utils/previewSources";
 import PhotoModal from "./PhotoModal";
 import classes from "./PhotoGrid.module.scss";
 
@@ -9,14 +9,14 @@ type PhotoButtonProps = {
   photo: Photo;
   gallery: readonly Photo[];
   onClose?: (index: number) => void;
-  eager?: boolean;
+  featured?: boolean;
 };
 
 export function PhotoButton({
   photo,
   gallery,
   onClose,
-  eager = false,
+  featured = false,
 }: PhotoButtonProps) {
   const { language } = useLanguage();
   const image = useRef<HTMLImageElement>(null);
@@ -41,15 +41,17 @@ export function PhotoButton({
         <img
           key={photo.src}
           ref={image}
-          loading={eager ? "eager" : "lazy"}
-          sizes={
-            eager
-              ? "(min-width: 58rem) 50vw, 94vw"
-              : "auto, (min-width: 48rem) 32vw, 46vw"
+          style={
+            featured
+              ? { backgroundImage: `url("${thumbnail(photo.src) ?? ""}")` }
+              : undefined
           }
           alt={photo.alt[language]}
           decoding="async"
-          {...previewImage(photo.src)}
+          {...previewImage(
+            photo.src,
+            featured ? "(min-width: 58rem) 50vw, 94vw" : undefined
+          )}
         />
       </button>
       {opened && (

@@ -57,7 +57,7 @@ Vite 8 bundles the site. `npm run typecheck` uses the [TypeScript 7.1 compiler](
 
 The [village gallery](data/municipalityOfTrzebownisko.ts) has 44 photographs and the [portfolio](data/portfolioPhotos.ts) has 50. For each [photo](data/photos.ts), describe the image and supply a distinct fact in both `PL` and `EN`. Retain the year in the original caption even when the file name differs. Include at least one [HTTPS source](data/source.ts) for the fact. Link to the exact page of a PDF where possible.
 
-Keep the original PNG in its gallery folder. [Preview generation](src/utils/previewSources.ts) produces WebP variants at 672 and 1280 pixels wide. Opening a photograph requests the original. If that request fails, the preview stays visible. Update the gallery counts in [the photo tests](tests/photos.spec.ts) when adding or removing images.
+Keep the original PNG in its gallery folder. [Preview generation](src/utils/previewSources.ts) uses 512-pixel WebP thumbnails for grids and an additional 1024-pixel option for larger previews. Opening a photograph requests the original. If that request fails, the preview stays visible. Update the gallery counts in [the photo tests](tests/photos.spec.ts) when adding or removing images.
 
 In [questions.ts](data/questions.ts), list the correct answer first and provide three alternatives. The UI shuffles the options while keeping the same order and selection across language changes.
 

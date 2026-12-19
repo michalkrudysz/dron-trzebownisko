@@ -75,8 +75,7 @@ export default function Question({
       </div>
       <img
         className={classes.photo}
-        sizes={quizPhotoSizes}
-        {...previewImage(question.image)}
+        {...previewImage(question.image, quizPhotoSizes)}
         alt={question.alt[language]}
         width="1920"
         height="1080"

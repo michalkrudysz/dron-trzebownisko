@@ -17,7 +17,7 @@ export default function PhotoCarousel({
 
   return (
     <div className={classes.carousel} onKeyDown={onKeyDown} {...swipe}>
-      <PhotoButton photo={photo} gallery={photos} onClose={setIndex} eager />
+      <PhotoButton photo={photo} gallery={photos} onClose={setIndex} featured />
       <PhotoControls
         placement="carousel"
         index={index}
