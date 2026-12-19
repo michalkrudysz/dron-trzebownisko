@@ -14,7 +14,7 @@ $weights: (
   @each $style in normal, italic {
     $file: $name;
     @if $style == italic {
-      $file: if($weight == 400, Italic, #{$name}Italic);
+      $file: if(sass($weight == 400): Italic; else: #{$name}Italic);
     }
 
     @font-face {
