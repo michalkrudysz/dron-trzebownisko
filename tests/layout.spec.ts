@@ -113,7 +113,12 @@ test("keeps the document and its close button inside the viewport", async ({
   await expect(dialog).toHaveCount(0);
   await expect(reference).toBeFocused();
   await reference.click();
-  await dialog.click({ position: { x: 8, y: 8 } });
+  const fullScan = dialog.getByRole("link", { name: /Otwórz pełny skan/ });
+  await expect(fullScan).toHaveAttribute("href", /waran-reference/);
+  await expect(fullScan.getByText(/Otwórz pełny skan/)).toBeInViewport({
+    ratio: 1,
+  });
+  await dialog.click({ position: { x: 4, y: 150 } });
   await expect(dialog).toHaveCount(0);
 });
 

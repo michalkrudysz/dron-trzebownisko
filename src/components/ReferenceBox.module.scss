@@ -70,6 +70,20 @@
   max-width: 100%;
   cursor: zoom-in;
 
+  span {
+    position: absolute;
+    top: var(--top);
+    left: max(var(--inset), env(safe-area-inset-left));
+    max-width: calc(100% - 4.5rem);
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    font-size: max(14px, 0.9rem);
+  }
+
   img {
     display: block;
     max-width: 100%;

@@ -45,6 +45,9 @@ export default function ReferenceBox({ reference }: { reference: Reference }) {
                 : "Open full scan in a new tab"
             }
           >
+            <span>
+              {language === "PL" ? "Otwórz pełny skan" : "Open full scan"} ↗
+            </span>
             <img src={referenceImage} alt="reference" />
           </a>
         </Dialog>
