@@ -20,7 +20,10 @@ export function PhotoButton({
 }: PhotoButtonProps) {
   const { language } = useLanguage();
   const image = useRef<HTMLImageElement>(null);
-  const [preview, setPreview] = useState<string | null>(null);
+  const [opened, setOpened] = useState<{
+    startIndex: number;
+    preview: string;
+  } | null>(null);
 
   return (
     <>
@@ -28,7 +31,12 @@ export function PhotoButton({
         type="button"
         className={classes.preview}
         aria-haspopup="dialog"
-        onClick={() => setPreview(image.current?.currentSrc ?? "")}
+        onClick={() =>
+          setOpened({
+            startIndex: gallery.indexOf(photo),
+            preview: image.current?.currentSrc ?? "",
+          })
+        }
       >
         <img
           key={photo.src}
@@ -44,13 +52,12 @@ export function PhotoButton({
           {...previewImage(photo.src)}
         />
       </button>
-      {preview !== null && (
+      {opened && (
         <PhotoModal
           photos={gallery}
-          startIndex={gallery.indexOf(photo)}
-          preview={preview}
+          {...opened}
           onDismiss={(index) => {
-            setPreview(null);
+            setOpened(null);
             onClose?.(index);
           }}
         />

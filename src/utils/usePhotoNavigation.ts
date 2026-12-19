@@ -21,7 +21,12 @@ export function usePhotoNavigation(count: number, startIndex = 0) {
   }
 
   function onTouchStart(event: TouchEvent<HTMLElement>) {
-    event.stopPropagation();
+    // A dialog in a React portal can bubble touches to the underlying carousel.
+    if (
+      !(event.target instanceof Node) ||
+      !event.currentTarget.contains(event.target)
+    )
+      return;
     const touch = event.touches[0];
     start.current =
       touch && event.touches.length === 1

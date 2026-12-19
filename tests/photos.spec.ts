@@ -166,6 +166,9 @@ test.describe("touch gallery", () => {
     await expect(dialog).toHaveCount(0);
     await open.tap();
     await expect(count).toHaveText("2 / 50");
+    await swipe(next, -120, 0);
+    await expect(hero.locator('[aria-live="polite"]')).toHaveText("2 / 50");
+    await expect(count).toHaveText("2 / 50");
     const originalButton = await next.boundingBox();
     expect(originalButton).not.toBeNull();
     const figure = dialog.locator("figure");
