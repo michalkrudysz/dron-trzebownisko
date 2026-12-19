@@ -20,6 +20,29 @@ function lock(row: Locator) {
   );
 }
 
+// Engines with anchor positioning share one frame on the list. The others
+// draw the same corners on the chosen row.
+async function expectFramed(row: Locator) {
+  await expect
+    .poll(() =>
+      row.evaluate((button) => {
+        const list = button.closest("ul");
+        if (!list) throw new Error("Missing reference list");
+        if (!CSS.supports("anchor-name: --reference"))
+          return 1 - Number(getComputedStyle(button, "::after").opacity);
+        const frame = getComputedStyle(list, "::after");
+        const box = button.getBoundingClientRect();
+        const top = box.top - list.getBoundingClientRect().top;
+        return Math.max(
+          1 - Number(frame.opacity),
+          Math.abs(parseFloat(frame.top) - top),
+          Math.abs(parseFloat(frame.height) - box.height)
+        );
+      })
+    )
+    .toBeLessThan(1.5);
+}
+
 test("sets the author's note beside the references and keeps it in view", async ({
   page,
 }) => {
@@ -78,32 +101,62 @@ test("sets the author's note beside the references and keeps it in view", async 
   }
 });
 
-test("frames the reference under the pointer or keyboard focus", async ({
+test("moves one frame to the reference under the pointer or keyboard focus", async ({
   page,
+  browserName,
 }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
+  // On macOS WebKit, Option-Tab includes buttons in the focus order.
+  const tab =
+    browserName === "webkit" && process.platform === "darwin"
+      ? "Alt+Tab"
+      : "Tab";
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/references");
   const rows = page.getByRole("listitem").getByRole("button");
   const first = rows.first();
   const third = rows.nth(2);
   await expect.poll(() => lock(first)).toBe(1);
+  await expectFramed(first);
   await expect(first.getByText("Pokaż dokument")).toHaveCSS("opacity", "1");
   await expect(third.getByText("Pokaż dokument")).toHaveCSS("opacity", "0");
 
   await third.hover();
   await expect.poll(() => lock(third)).toBe(1);
   await expect.poll(() => lock(first)).toBe(0);
+  await expectFramed(third);
   await expect(third.getByText("Pokaż dokument")).toHaveCSS("opacity", "1");
   await page.mouse.move(2, 2);
   await expect.poll(() => lock(first)).toBe(1);
+  await expectFramed(first);
 
   await third.focus();
-  await page.keyboard.press("Tab");
-  await expect(rows.nth(3)).toBeFocused();
-  await expect.poll(() => lock(rows.nth(3))).toBe(1);
+  await page.keyboard.press(tab);
+  const fourth = rows.nth(3);
+  await expect(fourth).toBeFocused();
+  await expect.poll(() => lock(fourth)).toBe(1);
   await expect.poll(() => lock(first)).toBe(0);
+  await expectFramed(fourth);
+  await expect(fourth).toHaveCSS("outline-style", "solid");
+
+  // Whichever moved last chooses the row, even with the pointer at rest.
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await rows.nth(6).hover();
+  await expect.poll(() => lock(rows.nth(6))).toBe(1);
+  await expect.poll(() => lock(fourth)).toBe(0);
+  await page.keyboard.press(`Shift+${tab}`);
+  await expect(third).toBeFocused();
+  await expect.poll(() => lock(third)).toBe(1);
+  await expect.poll(() => lock(rows.nth(6))).toBe(0);
+  await expectFramed(third);
+  expect(
+    await page
+      .getByRole("list")
+      .evaluate((list) => list.getAnimations({ subtree: true }).length)
+  ).toBe(0);
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("dialog", { name: "Tubis Film" })).toBeVisible();
+  await expect(
+    page.getByRole("dialog", { name: "Innoreg Sp. z o.o." })
+  ).toBeVisible();
 });
 
 test.describe("touch references", () => {
@@ -183,5 +236,68 @@ test.describe("touch references", () => {
     await expect(
       page.getByRole("dialog", { name: "Waran Regały" })
     ).toBeVisible();
+  });
+
+  test("moves the frame from the first reference to the last as the page scrolls", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/references");
+    test.skip(
+      !(await page.evaluate(() => matchMedia("(hover: none)").matches)),
+      "This engine does not emulate a touch-only pointer."
+    );
+    const rows = page.getByRole("listitem").getByRole("button");
+    await expect(rows).toHaveCount(8);
+    await page.evaluate(() => document.fonts.ready);
+    const chosen = () =>
+      rows.evaluateAll((buttons) =>
+        buttons.flatMap((button, index) =>
+          button.hasAttribute("data-locked") ? [index] : []
+        )
+      );
+
+    for (const [width, height] of [
+      [390, 844],
+      [430, 932],
+      [320, 568],
+      [844, 390],
+      [820, 1180],
+    ] satisfies [number, number][]) {
+      await page.setViewportSize({ width, height });
+      await page.evaluate(() => scrollTo(0, 0));
+      await expect.poll(chosen).toEqual([0]);
+      await expectFramed(rows.first());
+      expect(await lock(rows.nth(1))).toBe(0);
+
+      const range = await page.evaluate(
+        () => document.documentElement.scrollHeight - innerHeight
+      );
+      const order: number[] = [];
+      for (let step = 1; step <= 48; step++) {
+        await page.evaluate(
+          async (top) => {
+            scrollTo(0, top);
+            await new Promise(requestAnimationFrame);
+            await new Promise(requestAnimationFrame);
+          },
+          (range * step) / 48
+        );
+        const [index, ...others] = await chosen();
+        expect(others).toEqual([]);
+        if (index !== undefined) order.push(index);
+      }
+      // The frame never steps back and gives every reference its turn.
+      expect(order).toEqual(order.toSorted((a, b) => a - b));
+      expect(new Set(order).size).toBe(8);
+      await expect.poll(chosen).toEqual([7]);
+      await expectFramed(rows.last());
+    }
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.evaluate(() => scrollTo(0, 0));
+    await page.getByRole("button", { name: "Czytaj dalej" }).tap();
+    await expect.poll(chosen).toEqual([0]);
+    await expectFramed(rows.first());
   });
 });

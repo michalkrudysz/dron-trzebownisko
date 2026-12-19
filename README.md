@@ -49,7 +49,7 @@ Each route waits for its styles, fonts and decoded images, including the last ga
 
 Home shows three references at a time. They rotate automatically every 2.5 seconds. Hovering holds the current set. Focusing or pressing a card stops rotation for the rest of the visit to that page. The site respects the system preference for reduced motion. The [quiz](http://localhost:5173/quiz) gives players ten seconds per question. Opening the mobile menu pauses the countdown until the question is visible again.
 
-The [references page](src/pages/References.tsx) places the author’s note beside an open list of eight references. A window that is wide and tall enough keeps the note in view while the list scrolls. A phone shows the first three lines of the note until the visitor asks for more. Selecting a reference opens the scan of its letter.
+The [references page](src/pages/References.tsx) places the author’s note beside an open list of eight references. A window that is wide and tall enough keeps the note in view while the list scrolls. A phone shows the first three lines of the note until the visitor asks for more. A viewfinder frame marks the reference under the pointer or keyboard focus. On touch screens it moves from the first reference to the last as the page scrolls. Selecting a reference opens the scan of its letter.
 
 ## TypeScript conventions
 

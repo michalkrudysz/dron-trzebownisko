@@ -12,11 +12,13 @@ type ScanState = "closed" | "loading" | "ready" | "failed";
 type ReferenceBoxProps = {
   reference: Reference;
   placement?: "card" | "list";
+  locked?: boolean;
 };
 
 export default function ReferenceBox({
   reference,
   placement = "card",
+  locked = false,
 }: ReferenceBoxProps) {
   const [scan, setScan] = useState<ScanState>("closed");
   const focusAfterRetry = useRef(false);
@@ -30,6 +32,7 @@ export default function ReferenceBox({
       <button
         type="button"
         className={placement === "list" ? classes.row : classes.card}
+        data-locked={locked || undefined}
         aria-haspopup="dialog"
         onClick={(event) => {
           event.currentTarget.focus({ preventScroll: true });

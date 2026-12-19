@@ -147,26 +147,39 @@
   gap: 0.75rem 0.875rem;
   width: calc(100% + 2 * var(--bleed));
   margin-inline: calc(-1 * var(--bleed));
-  padding: 1.375rem var(--pad) 1.75rem;
+  padding: 1.375rem var(--pad) 2.375rem;
   text-align: left;
   transition: --reference-lock 200ms ease;
 
-  &:is(:hover, :focus-visible, :active) {
+  &[data-locked] {
     --reference-lock: 1;
+  }
+
+  // The focus ring closes the frame along the same edge.
+  &:focus-visible {
+    outline-offset: -1px;
   }
 
   &::after {
     content: "";
     position: absolute;
-    inset: 0.375rem 0 0.75rem;
+    inset: 0;
     opacity: var(--reference-lock);
     pointer-events: none;
     @include reticle.corners;
   }
 
+  // One shared frame travels between the rows where the browser can anchor it.
+  @supports (anchor-name: --reference) {
+    &::after {
+      content: none;
+    }
+  }
+
   .avatar img {
     border: 0;
     box-shadow: 0 0 0 1px #fff3;
+    filter: grayscale(calc(1 - var(--reference-lock)));
   }
 
   .content {
@@ -195,9 +208,8 @@
 
 .action {
   position: absolute;
-  right: 1.375rem;
-  bottom: 0.75rem;
-  translate: 0 50%;
+  right: var(--pad);
+  bottom: 0.875rem;
   color: var(--accent);
   font-size: 0.8125rem;
   font-weight: 500;
@@ -205,12 +217,6 @@
   line-height: 1;
   white-space: nowrap;
   opacity: var(--reference-lock);
-}
-
-@media (hover: hover) {
-  .row .avatar img {
-    filter: grayscale(calc(1 - var(--reference-lock)));
-  }
 }
 
 // Without hover the action stays visible so every row reads as tappable.
@@ -246,7 +252,7 @@
     grid-template-columns: 3rem minmax(0, 1fr);
     align-items: start;
     gap: 0.375rem 1.25rem;
-    padding-block: 1.5rem 1.875rem;
+    padding-block: 1.5rem 2.5rem;
 
     .avatar {
       grid-row: 1 / span 2;

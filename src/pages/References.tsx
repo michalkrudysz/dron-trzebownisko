@@ -1,9 +1,10 @@
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import REFERENCES from "../../data/references";
 import REFERENCES_CONTENT from "../../data/referencesContent";
 import ReferenceBox from "../components/ReferenceBox";
 import { useLanguage } from "../store/language/languageContext";
 import { typeset } from "../utils/typography";
+import { useRowTarget } from "../utils/useRowTarget";
 import classes from "./References.module.scss";
 
 export default function References() {
@@ -11,6 +12,8 @@ export default function References() {
   const content = REFERENCES_CONTENT[language];
   const [expanded, setExpanded] = useState(false);
   const story = useId();
+  const list = useRef<HTMLUListElement>(null);
+  const target = useRowTarget(list);
 
   return (
     <section className={classes.page}>
@@ -32,10 +35,14 @@ export default function References() {
         </button>
         <p className={classes.hint}>{typeset(content.instructions)}</p>
       </div>
-      <ul className={classes.references}>
-        {REFERENCES.map((reference) => (
+      <ul ref={list} className={classes.references}>
+        {REFERENCES.map((reference, index) => (
           <li key={reference.id}>
-            <ReferenceBox reference={reference} placement="list" />
+            <ReferenceBox
+              reference={reference}
+              placement="list"
+              locked={index === target}
+            />
           </li>
         ))}
       </ul>
