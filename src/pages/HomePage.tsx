@@ -21,32 +21,6 @@ function advance(queue: readonly Reference[]) {
 // Every turning card shares one transition class; the arriving card adds its own.
 const turning = classes.turning ?? "none";
 const arriving = `${turning} ${classes.arriving ?? ""}`;
-const wrapping = classes.wrapping ?? "none";
-
-// Names the cards that take part in a turn. Three cards in view turn with the
-// next one, which waits under the first. Four cards turn in a circle.
-function transitionStyle(
-  id: number,
-  place: number,
-  count: number,
-  inView: number,
-  wrapped: boolean
-) {
-  const own = { viewTransitionName: `reference-${id}` };
-  if (inView > 3) {
-    if (place === (wrapped ? 0 : inView - 1))
-      return {
-        viewTransitionName: "reference-wrap",
-        viewTransitionClass: wrapping,
-      };
-    return place < inView
-      ? { ...own, viewTransitionClass: turning }
-      : undefined;
-  }
-  return place < inView || place === count - 1
-    ? { ...own, viewTransitionClass: place === 0 ? arriving : turning }
-    : undefined;
-}
 
 export default function HomePage() {
   const { language } = useLanguage();
@@ -56,10 +30,12 @@ export default function HomePage() {
   const [stopped, setStopped] = useState(false);
   // The stylesheet decides how many cards a window shows: three, or four in
   // a tall two-column window. With four the carousel closes into a circle:
-  // the last place and the first share one transition name around a turn,
-  // so the card travels back to the top and gives way to the next reference.
+  // the last place before a turn and the first place after it share one
+  // transition name, so the card travels back to the top and gives way to
+  // the next reference.
   const [inView, setInView] = useState(3);
   const [wrapped, setWrapped] = useState(false);
+  const circle = inView > 3;
   const active = usePageStatus() === "ready";
   const cards = useRef<HTMLUListElement>(null);
 
@@ -75,23 +51,32 @@ export default function HomePage() {
         list.matches(":hover")
       )
         return;
-      const shown =
-        Number(getComputedStyle(list).getPropertyValue("--in-view")) || 3;
-      const circle = shown > 3;
-      const step = () => {
-        setReferences(advance);
-        setWrapped(circle);
-      };
-      flushSync(() => setInView(shown));
       if (!("startViewTransition" in document)) {
-        step();
+        setReferences(advance);
         return;
       }
+      // Name the cards for the picture before the turn.
+      const shown = Number(
+        getComputedStyle(list).getPropertyValue("--in-view")
+      );
+      flushSync(() => {
+        setInView(shown);
+        setWrapped(false);
+      });
+      const step = () => {
+        setReferences(advance);
+        setWrapped(shown > 3);
+      };
       // The arriving and the leaving card travel half a step along the same
       // zigzag as the two cards that change places. Read both offsets before
-      // writing, and write only when the layout has changed.
+      // writing, and write only when the layout has changed. A circle has no
+      // arriving or leaving card.
       const [first, second] = list.children;
-      if (first instanceof HTMLElement && second instanceof HTMLElement) {
+      if (
+        shown <= 3 &&
+        first instanceof HTMLElement &&
+        second instanceof HTMLElement
+      ) {
         const x = `${second.offsetLeft - first.offsetLeft}px`;
         const y = `${second.offsetTop - first.offsetTop}px`;
         const { style } = document.documentElement;
@@ -102,9 +87,9 @@ export default function HomePage() {
       }
       // The browser moves the named cards to their new places. A transition
       // can be skipped, for example when the window is resized.
-      const transition = document.startViewTransition(() => flushSync(step));
-      transition.ready.catch(() => undefined);
-      void transition.finished.then(() => setWrapped(false));
+      document
+        .startViewTransition(() => flushSync(step))
+        .ready.catch(() => undefined);
     }, 5000);
     return () => {
       clearInterval(interval);
@@ -113,6 +98,22 @@ export default function HomePage() {
       style.removeProperty("--reference-step-y");
     };
   }, [active, stopped]);
+
+  // Names the cards that take part in a turn. Three cards in view turn with
+  // the next one, which waits under the first.
+  const turnStyle = (id: number, place: number) => {
+    if (circle && place === (wrapped ? 0 : inView - 1))
+      return { viewTransitionName: "reference-wrap" };
+    const own = { viewTransitionName: `reference-${id}` };
+    if (place < inView)
+      return {
+        ...own,
+        viewTransitionClass: !circle && place === 0 ? arriving : turning,
+      };
+    return !circle && place === references.length - 1
+      ? { ...own, viewTransitionClass: turning }
+      : undefined;
+  };
 
   return (
     <div className={classes.home}>
@@ -147,16 +148,7 @@ export default function HomePage() {
             onPointerDown={() => setStopped(true)}
           >
             {references.map((reference, place) => (
-              <li
-                key={reference.id}
-                style={transitionStyle(
-                  reference.id,
-                  place,
-                  references.length,
-                  inView,
-                  wrapped
-                )}
-              >
+              <li key={reference.id} style={turnStyle(reference.id, place)}>
                 <ReferenceBox reference={reference} />
               </li>
             ))}

@@ -66,6 +66,8 @@
 }
 
 .cards {
+  // The page reads how many cards are in view before each turn.
+  --in-view: 3;
   list-style: none;
   display: grid;
   grid-auto-rows: 1fr;
@@ -179,7 +181,7 @@
 }
 
 // A tall two-column window shows four cards, and the carousel turns them in
-// a circle. The page reads --in-view before each turn.
+// a circle.
 @container (width > 61rem) {
   @media (height >= 48rem) {
     .cards {
@@ -197,8 +199,8 @@
           visibility: visible;
         }
 
-        // The card in the last place paints first and returns to the top
-        // under the other three.
+        // The third card is lifted as well, so the card in the last place
+        // returns to the top under the other three.
         &:nth-child(3) {
           position: relative;
           z-index: 1;
@@ -217,14 +219,16 @@
   }
 }
 
-// The reference cards turn like a carousel, four at a time and in step: the
-// next card turns in from above, two cards change places and the last one
-// turns out below. The rules select only the cards' transition class.
+// The reference cards turn like a carousel, four at a time and in step. With
+// three in view the next card turns in from above, two change places and the
+// last one turns out below. With four in view three change places and the
+// fourth returns to the top as reference-wrap, fading into the next card.
+// The other rules select only the cards' transition class.
 $turn-time: 1800ms;
 $turn-ease: cubic-bezier(0.65, 0, 0.35, 1);
 
 ::view-transition-group(.turning),
-::view-transition-group(.wrapping) {
+::view-transition-group(reference-wrap) {
   animation-duration: $turn-time;
   animation-timing-function: $turn-ease;
 }

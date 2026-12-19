@@ -14,6 +14,38 @@ async function expectNoOverflow(page: Page) {
   expect(overflow).toBeLessThanOrEqual(1);
 }
 
+// The names in view once the queue has stepped a number of times.
+function inViewAfter(queue: string[], shown: number, steps: number) {
+  return Array.from(
+    { length: shown },
+    (_, place) => queue.at((place - steps) % queue.length) ?? ""
+  );
+}
+
+// Holds every view transition at its first frame, so its parts can be read.
+function holdTransitions(page: Page) {
+  return page.addStyleTag({
+    content:
+      "::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-play-state: paused !important; }",
+  });
+}
+
+function transitionParts(page: Page) {
+  return page.evaluate(() =>
+    [
+      ...new Set(
+        document
+          .getAnimations()
+          .flatMap(({ effect }) =>
+            effect instanceof KeyframeEffect && effect.pseudoElement
+              ? [effect.pseudoElement]
+              : []
+          )
+      ),
+    ].sort()
+  );
+}
+
 test("keeps the language and mobile navigation usable after resizing", async ({
   page,
 }) => {
@@ -326,8 +358,7 @@ test("steps the home references through one queue until a card is focused", asyn
   const queue = await items.locator("strong").allTextContents();
   expect(new Set(queue).size).toBe(8);
   const size = queue.length;
-  const inView = (steps: number) =>
-    [0, 1, 2].map((place) => queue.at((place - steps) % size) ?? "");
+  const inView = (steps: number) => inViewAfter(queue, 3, steps);
   await page.clock.pauseAt(
     new Date(await page.evaluate(() => Date.now() + 500))
   );
@@ -355,25 +386,11 @@ test("steps the home references through one queue until a card is focused", asyn
     // Only the three cards in view and the last in the queue take part.
     const named = names.filter(Boolean);
     expect(named).toEqual([...names.slice(0, 3), names.at(-1)]);
-    const hold = await page.addStyleTag({
-      content:
-        "::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-play-state: paused !important; }",
-    });
+    const hold = await holdTransitions(page);
     await page.clock.runFor(5000);
     await expect(cards).toHaveText(inView(++steps));
     await expect
-      .poll(() =>
-        page.evaluate(() =>
-          document
-            .getAnimations()
-            .flatMap(({ effect }) =>
-              effect instanceof KeyframeEffect && effect.pseudoElement
-                ? [effect.pseudoElement]
-                : []
-            )
-            .sort()
-        )
-      )
+      .poll(() => transitionParts(page))
       .toEqual(
         [
           ...named.map((name, place) =>
@@ -407,36 +424,21 @@ test("turns four home references in a circle on a tall desktop window", async ({
   await expect(cards).toHaveCount(4);
   const queue = await page.locator("main li strong").allTextContents();
   const size = queue.length;
-  const inView = (steps: number) =>
-    [0, 1, 2, 3].map((place) => queue.at((place - steps) % size) ?? "");
+  const inView = (steps: number) => inViewAfter(queue, 4, steps);
   await page.clock.pauseAt(
     new Date(await page.evaluate(() => Date.now() + 500))
   );
-  const supported = await page.evaluate(() => "startViewTransition" in document);
-  if (supported)
-    await page.addStyleTag({
-      content:
-        "::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-play-state: paused !important; }",
-    });
+  const supported = await page.evaluate(
+    () => "startViewTransition" in document
+  );
+  if (supported) await holdTransitions(page);
   await page.clock.runFor(5000);
   await expect(cards).toHaveText(inView(1));
   // Three cards step down and one image carries the last place back to the
   // first, where the next reference takes over.
   if (supported)
     await expect
-      .poll(() =>
-        page.evaluate(() => [
-          ...new Set(
-            document
-              .getAnimations()
-              .flatMap(({ effect }) =>
-                effect instanceof KeyframeEffect && effect.pseudoElement
-                  ? [effect.pseudoElement]
-                  : []
-              )
-          ),
-        ].sort())
-      )
+      .poll(() => transitionParts(page))
       .toEqual([
         "::view-transition-group(reference-0)",
         "::view-transition-group(reference-1)",
