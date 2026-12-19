@@ -1,3 +1,4 @@
+import { paths } from "../paths";
 import type { QuizQuestion } from "../../data/questions";
 import type { UserAnswer } from "../types/quiz";
 import classes from "./QuizEnd.module.scss";
@@ -31,14 +32,14 @@ export default function QuizEnd({ userAnswers, questions }: QuizEndProps) {
   const content = QUIZ_CONTENT[language];
 
   const handleRetryQuiz = () => {
-    navigate("/quiz-reset");
+    navigate(paths.quizReset);
     setTimeout(() => {
-      navigate("/quiz");
+      navigate(paths.quiz);
     }, 0);
   };
 
   const backToHome = () => {
-    navigate("/");
+    navigate(paths.home);
   };
 
   return (

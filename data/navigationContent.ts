@@ -4,7 +4,7 @@ type NavigationCopy = {
   home: string;
   portfolio: string;
   references: string;
-  exploreTheMunicipality: string;
+  discover: string;
   languageSwitch: Language;
 };
 
@@ -13,14 +13,14 @@ const NAVIGATION_CONTENT = {
     home: "Strona główna",
     portfolio: "Portfolio",
     references: "Referencje",
-    exploreTheMunicipality: "Odkryj gminę",
+    discover: "Odkryj gminę",
     languageSwitch: "EN",
   },
   EN: {
     home: "Home",
     portfolio: "Portfolio",
     references: "References",
-    exploreTheMunicipality: "Explore the Municipality",
+    discover: "Explore the Municipality",
     languageSwitch: "PL",
   },
 } satisfies Localized<NavigationCopy>;

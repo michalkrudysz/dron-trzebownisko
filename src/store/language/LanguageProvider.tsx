@@ -8,6 +8,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   );
 
   useEffect(() => {
+    document.documentElement.lang = language.toLowerCase();
     localStorage.setItem("language", language);
   }, [language]);
 

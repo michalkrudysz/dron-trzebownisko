@@ -1,60 +1,111 @@
-import { NavLink, useNavigate } from "react-router-dom";
-import classes from "./Header.module.scss";
-import linkStyles from "./NavLink.module.scss";
+import { useEffect, useRef, useState } from "react";
+import { Link, NavLink } from "react-router-dom";
+import NAVIGATION_CONTENT from "../../data/navigationContent";
+import { paths } from "../paths";
+import { useLanguage } from "../store/language/languageContext";
 import logo from "../assets/logo-small.png";
 import menu from "../assets/hamburger-menu.png";
 import closeMenuIcon from "../assets/close-menu.png";
-import { useLanguage } from "../store/language/languageContext";
-import NAVIGATION_CONTENT from "../../data/navigationContent";
+import classes from "./Header.module.scss";
+import linkStyles from "./NavLink.module.scss";
 
-type HeaderProps = {
-  toggleMenu: () => void;
-  isOpen: boolean;
-};
+const pages = [
+  "home",
+  "portfolio",
+  "references",
+  "discover",
+] satisfies (keyof typeof paths)[];
 
-export default function Header({ toggleMenu, isOpen }: HeaderProps) {
+export default function Header() {
   const { language, toggleLanguage } = useLanguage();
   const content = NAVIGATION_CONTENT[language];
-  const navigate = useNavigate();
-  const linkClass = linkStyles.link ?? "";
+  const [isOpen, setIsOpen] = useState(false);
+  const header = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const controller = new AbortController();
+    const { signal } = controller;
+
+    function closeOutside(event: Event) {
+      if (
+        event.target instanceof Node &&
+        !header.current?.contains(event.target)
+      ) {
+        setIsOpen(false);
+      }
+    }
+
+    document.addEventListener("pointerdown", closeOutside, { signal });
+    document.addEventListener("focusin", closeOutside, { signal });
+    document.addEventListener(
+      "keydown",
+      (event) => {
+        if (event.key === "Escape") {
+          setIsOpen(false);
+          toggle.current?.focus();
+        }
+      },
+      { signal }
+    );
+    const observer = new ResizeObserver(() => {
+      if (!toggle.current?.offsetWidth) setIsOpen(false);
+    });
+    if (toggle.current) observer.observe(toggle.current);
+
+    return () => {
+      controller.abort();
+      observer.disconnect();
+    };
+  }, [isOpen]);
 
   return (
-    <header className={classes.header}>
-      <div className={classes["header-logo"]}>
-        <img
-          src={logo}
-          alt="Logo"
-          onClick={() => navigate("/")}
-          style={{ cursor: "pointer" }}
-        />
-      </div>
-      <nav className={classes.menu}>
-        <NavLink to="/" className={linkClass} reloadDocument>
-          {content.home}
-        </NavLink>
-        <NavLink to="/portfolio" className={linkClass} reloadDocument>
-          {content.portfolio}
-        </NavLink>
-        <NavLink to="/references" className={linkClass} reloadDocument>
-          {content.references}
-        </NavLink>
-        <NavLink
-          to="/discover"
-          className={`${linkClass} ${linkStyles.linkExplore}`}
-          reloadDocument
-        >
-          {content.exploreTheMunicipality}
-        </NavLink>
-      </nav>
-      <div className={classes.language} onClick={toggleLanguage}>
+    <header className={classes.header} ref={header}>
+      <Link
+        to={paths.home}
+        className={classes.logo}
+        onClick={() => setIsOpen(false)}
+      >
+        <img src={logo} alt="Logo" width="872" height="298" />
+      </Link>
+      <button
+        type="button"
+        className={classes.language}
+        onClick={toggleLanguage}
+        aria-label={language === "PL" ? "English" : "Polski"}
+      >
         {content.languageSwitch}
-      </div>
-      <div className={classes["hamburger-menu"]} onClick={toggleMenu}>
+      </button>
+      <button
+        type="button"
+        className={classes.toggle}
+        ref={toggle}
+        aria-expanded={isOpen}
+        aria-controls="navigation"
+        aria-label={language === "PL" ? "Menu główne" : "Main menu"}
+        onClick={() => setIsOpen((open) => !open)}
+      >
         <img
           src={isOpen ? closeMenuIcon : menu}
           alt={isOpen ? "Close menu" : "Open menu"}
         />
-      </div>
+      </button>
+      <nav id="navigation" className={classes.menu}>
+        {pages.map((page) => (
+          <NavLink
+            key={page}
+            to={paths[page]}
+            className={
+              (page === "discover" ? linkStyles.primary : linkStyles.link) ?? ""
+            }
+            reloadDocument
+          >
+            {content[page]}
+          </NavLink>
+        ))}
+      </nav>
     </header>
   );
 }

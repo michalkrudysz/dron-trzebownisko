@@ -1,4 +1,4 @@
-import "./App.scss";
+import { paths } from "./paths";
 import { Suspense, lazy } from "react";
 import { LanguageProvider } from "./store/language/LanguageProvider";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
@@ -15,15 +15,15 @@ const Quiz = lazy(() => import("./pages/Quiz"));
 
 const router = createBrowserRouter([
   {
-    path: "/",
+    path: paths.home,
     element: <Main />,
     children: [
       { index: true, element: <HomePageWrapper /> },
-      { path: "portfolio", element: <Portfolio /> },
-      { path: "references", element: <References /> },
-      { path: "discover", element: <ExploreTheMunicipality /> },
-      { path: "quiz", element: <Quiz /> },
-      { path: "quiz-reset", element: <Loading /> },
+      { path: paths.portfolio, element: <Portfolio /> },
+      { path: paths.references, element: <References /> },
+      { path: paths.discover, element: <ExploreTheMunicipality /> },
+      { path: paths.quiz, element: <Quiz /> },
+      { path: paths.quizReset, element: <Loading /> },
     ],
   },
 ]);

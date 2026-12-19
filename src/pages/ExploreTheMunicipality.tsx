@@ -1,3 +1,4 @@
+import { paths } from "../paths";
 import Select from "react-select";
 import classes from "./ExploreTheMunicipality.module.scss";
 import Location from "../components/Location";
@@ -47,7 +48,7 @@ export default function ExploreTheMunicipality() {
           <div className={`${classes["left-block"]} ${classes["block"]}`}>
             <div className={classes.title}>{content.quizTitle}</div>
             <div className={classes.description}>{content.quizDescription}</div>
-            <Link to="/quiz" className={classes.button}>
+            <Link to={paths.quiz} className={classes.button}>
               {content.quizButton}
             </Link>
           </div>

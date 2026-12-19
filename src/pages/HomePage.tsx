@@ -1,3 +1,4 @@
+import { paths } from "../paths";
 import { useEffect, useRef, useState, useCallback } from "react";
 import { useLanguage } from "../store/language/languageContext";
 import HOME_PAGE_CONTENT from "../../data/homePageContent";
@@ -11,19 +12,19 @@ import linkStyles from "../components/NavLink.module.scss";
 import { getRandomIndexes } from "../utils/getRandomIndexes";
 import { handleModalReference } from "../utils/handleModalReference";
 
-const positions = [classes.first, classes.second, classes.third];
+const referenceCount = 3;
 const currentYear = new Date().getFullYear();
 
 export default function HomePage() {
   const { language } = useLanguage();
   const [indexes, setIndexes] = useState(() =>
-    getRandomIndexes(REFERENCES.length, positions.length)
+    getRandomIndexes(REFERENCES.length, referenceCount)
   );
   const [referenceImage, setReferenceImage] = useState<string | null>(null);
   const modalReferenceRef = useRef<ModalHandle>(null);
 
   const refreshIndexes = useCallback(() => {
-    setIndexes(getRandomIndexes(REFERENCES.length, positions.length));
+    setIndexes(getRandomIndexes(REFERENCES.length, referenceCount));
   }, []);
 
   useEffect(() => {
@@ -45,18 +46,15 @@ export default function HomePage() {
             <h1 className={classes.h1}>
               <span className={classes["highlighted-text"]}>
                 {content.greeting.split(" ")[0]}
-              </span>
+              </span>{" "}
               {content.greeting.split(" ").slice(1).join(" ")}
             </h1>
-            <h2 className={classes.h2}>{content.description}</h2>
+            <p className={classes.h2}>{content.description}</p>
             <div className={classes["button-container"]}>
-              <Link to="/portfolio" className={linkStyles.link}>
+              <Link to={paths.portfolio} className={linkStyles.link}>
                 {content.buttons.portfolio}
               </Link>
-              <Link
-                to="/discover"
-                className={`${linkStyles.link} ${linkStyles.linkExplore}`}
-              >
+              <Link to={paths.discover} className={linkStyles.primary}>
                 {content.buttons.discover}
               </Link>
             </div>
@@ -71,7 +69,7 @@ export default function HomePage() {
                 <div
                   key={reference.id}
                   onClick={() => handleReferenceClick(reference.referenceImage)}
-                  className={positions[position]}
+                  className={position === 1 ? classes.second : undefined}
                 >
                   <ReferenceBox {...reference} />
                 </div>
@@ -80,7 +78,6 @@ export default function HomePage() {
           </div>
         </section>
       </div>
-      <div className={classes["shadow"]}></div>
       <footer
         className={classes.footer}
       >{`© 2017 - ${currentYear} Michał Krudysz`}</footer>
