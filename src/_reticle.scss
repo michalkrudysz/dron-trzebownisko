@@ -1,0 +1,11 @@
+// Draws only the four corners of the box, like a camera focus frame.
+@mixin corners($arm: 0.875rem) {
+  border: 1px solid var(--accent);
+  mask:
+    linear-gradient(#000 0 0) top left,
+    linear-gradient(#000 0 0) top right,
+    linear-gradient(#000 0 0) bottom left,
+    linear-gradient(#000 0 0) bottom right;
+  mask-size: $arm $arm;
+  mask-repeat: no-repeat;
+}

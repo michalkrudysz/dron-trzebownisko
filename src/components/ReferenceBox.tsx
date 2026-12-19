@@ -9,7 +9,15 @@ import classes from "./ReferenceBox.module.scss";
 
 type ScanState = "closed" | "loading" | "ready" | "failed";
 
-export default function ReferenceBox({ reference }: { reference: Reference }) {
+type ReferenceBoxProps = {
+  reference: Reference;
+  placement?: "card" | "list";
+};
+
+export default function ReferenceBox({
+  reference,
+  placement = "card",
+}: ReferenceBoxProps) {
   const [scan, setScan] = useState<ScanState>("closed");
   const focusAfterRetry = useRef(false);
   const { language } = useLanguage();
@@ -21,7 +29,7 @@ export default function ReferenceBox({ reference }: { reference: Reference }) {
     <>
       <button
         type="button"
-        className={classes.card}
+        className={placement === "list" ? classes.row : classes.card}
         aria-haspopup="dialog"
         onClick={(event) => {
           event.currentTarget.focus({ preventScroll: true });
@@ -36,6 +44,11 @@ export default function ReferenceBox({ reference }: { reference: Reference }) {
           <span className={classes.quote}>
             {typeset(polish ? descriptionPL : descriptionEN)}
           </span>
+          {placement === "list" && (
+            <span className={classes.action}>
+              {polish ? "Pokaż dokument" : "View the document"}
+            </span>
+          )}
         </span>
       </button>
       {scan !== "closed" && (

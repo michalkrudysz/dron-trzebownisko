@@ -49,6 +49,8 @@ Each route waits for its styles, fonts and decoded images, including the last ga
 
 Home shows three references at a time. They rotate automatically every 2.5 seconds. Hovering holds the current set. Focusing or pressing a card stops rotation for the rest of the visit to that page. The site respects the system preference for reduced motion. The [quiz](http://localhost:5173/quiz) gives players ten seconds per question. Opening the mobile menu pauses the countdown until the question is visible again.
 
+The [references page](src/pages/References.tsx) places the author’s note beside an open list of eight references. A window that is wide and tall enough keeps the note in view while the list scrolls. A phone shows the first three lines of the note until the visitor asks for more. Selecting a reference opens the scan of its letter.
+
 ## TypeScript conventions
 
 Vite 8 bundles the site. `npm run typecheck` uses the [TypeScript 7.1 compiler](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/) through the `@typescript/native` npm alias. The `typescript` alias exposes the TypeScript 6 API to [typescript-eslint](https://typescript-eslint.io/users/dependency-versions/). This follows [Microsoft’s side-by-side setup](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-6-0).

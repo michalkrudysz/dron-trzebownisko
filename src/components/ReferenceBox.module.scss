@@ -1,4 +1,12 @@
 @use "../media";
+@use "../reticle";
+
+// 0 is a quiet row and 1 is the row inside the viewfinder frame.
+@property --reference-lock {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
 
 .card {
   display: grid;
@@ -124,5 +132,133 @@
 
   .avatar img {
     box-shadow: 0 0 0.625rem #1768ce4d;
+  }
+}
+
+.row {
+  // The frame reaches into the gutter so the text stays on the logo's axis.
+  // A page can set --row-bleed to keep the frame inside its own column.
+  --pad: min(0.625rem, var(--gutter) - 6px);
+  --bleed: var(--row-bleed, var(--pad));
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem 0.875rem;
+  width: calc(100% + 2 * var(--bleed));
+  margin-inline: calc(-1 * var(--bleed));
+  padding: 1.375rem var(--pad) 1.75rem;
+  text-align: left;
+  transition: --reference-lock 200ms ease;
+
+  &:is(:hover, :focus-visible, :active) {
+    --reference-lock: 1;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0.375rem 0 0.75rem;
+    opacity: var(--reference-lock);
+    pointer-events: none;
+    @include reticle.corners;
+  }
+
+  .avatar img {
+    border: 0;
+    box-shadow: 0 0 0 1px #fff3;
+  }
+
+  .content {
+    display: contents;
+  }
+
+  .company {
+    margin: 0;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  .quote {
+    grid-column: 1 / -1;
+    // Long Polish words stay whole on a 320-pixel screen at double text size.
+    font-size: var(--quote-size, min(1.1875rem, 10vw));
+    font-weight: 300;
+    line-height: 1.42;
+    color: color-mix(
+      in oklab,
+      #fff calc(var(--reference-lock) * 100%),
+      var(--muted)
+    );
+  }
+}
+
+.action {
+  position: absolute;
+  right: 1.375rem;
+  bottom: 0.75rem;
+  translate: 0 50%;
+  color: var(--accent);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: var(--reference-lock);
+}
+
+@media (hover: hover) {
+  .row .avatar img {
+    filter: grayscale(calc(1 - var(--reference-lock)));
+  }
+}
+
+// Without hover the action stays visible so every row reads as tappable.
+@media (hover: none) {
+  .action {
+    color: color-mix(
+      in oklab,
+      var(--accent) calc(var(--reference-lock) * 100%),
+      var(--muted)
+    );
+    opacity: 1;
+  }
+}
+
+@container (width < 18rem) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.5rem;
+
+    .avatar {
+      justify-self: start;
+    }
+
+    .company {
+      text-align: left;
+    }
+  }
+}
+
+@container (width > 38rem) {
+  .row {
+    --pad: min(1.25rem, var(--gutter) - 6px);
+    grid-template-columns: 3rem minmax(0, 1fr);
+    align-items: start;
+    gap: 0.375rem 1.25rem;
+    padding-block: 1.5rem 1.875rem;
+
+    .avatar {
+      grid-row: 1 / span 2;
+    }
+
+    .company {
+      font-size: 1rem;
+    }
+
+    .quote {
+      grid-column: 2;
+      max-width: 40rem;
+    }
   }
 }

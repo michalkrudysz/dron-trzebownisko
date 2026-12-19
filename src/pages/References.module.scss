@@ -1,31 +1,76 @@
+@use "../media";
+
 .page {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   width: var(--page-width);
-  max-width: 46rem;
-  margin: clamp(1.5rem, 4vw, 3rem) auto var(--section-gap);
-  gap: clamp(1.75rem, 4vw, 3.5rem);
+  margin: clamp(1rem, 3vw, 2.5rem) auto var(--section-gap);
 }
 
-.heading {
-  text-align: center;
-  align-self: center;
+.intro {
+  margin-bottom: clamp(0.5rem, 2vw, 1.25rem);
 
   h1 {
-    font-size: clamp(1.8rem, 4vw, 2.875rem);
-    color: var(--accent);
+    font-size: clamp(1.75rem, 10.5vw, 2.75rem);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+}
+
+.story {
+  max-width: 38rem;
+  margin-top: clamp(0.875rem, 3vw, 1.5rem);
+  color: var(--muted);
+  line-height: 1.6;
+
+  p + p {
+    margin-top: 0.75em;
   }
 
-  p {
-    color: var(--muted);
-    max-width: 28rem;
-    margin: 0.75rem auto 0;
-    text-wrap: balance;
+  p:first-child::first-line {
+    color: #fff;
+  }
+}
+
+.more {
+  display: none;
+}
+
+.hint {
+  margin-top: 1.25rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+// Every row shows its own action on touch screens.
+@media (hover: none) {
+  .hint {
+    display: none;
+  }
+}
+
+// A phone shows the opening lines and keeps the first reference in view.
+@include media.phone {
+  .story[data-expanded="false"] {
+    max-height: 4.8em;
+    overflow: hidden;
+    mask-image: linear-gradient(#000 50%, transparent);
+  }
+
+  .more {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--accent);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
   }
 }
 
 .references {
   display: grid;
-  gap: clamp(1rem, 2vw, 1.5rem);
   list-style: none;
 
   > li {
@@ -41,33 +86,70 @@
   }
 }
 
-.story {
-  padding: clamp(1rem, 2vw, 1.75rem);
-  background: var(--panel);
-  border-left: 2px solid var(--accent);
-  color: #d3dae4;
-  font-size: 1.0625rem;
-  line-height: 1.65;
-}
-
-@container (width < 18rem) {
-  .story {
-    padding-inline: 1.75vw;
+// With a pointer the frame rests on the first reference until another one
+// is hovered or focused.
+@media (hover: hover) {
+  .references:not(:has(button:is(:hover, :focus-visible)))
+    > li:first-child
+    button {
+    --reference-lock: 1;
   }
 }
 
-@container (width >= 54rem) {
-  .page {
-    max-width: 70rem;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+@container (width > 38rem) {
+  .intro h1 {
+    font-size: clamp(2.75rem, 6vw, 3.5rem);
   }
 
   .story {
-    grid-area: 1 / 2;
+    font-size: 1.0625rem;
   }
 
   .references {
-    grid-column: 1 / -1;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    --quote-size: clamp(1.25rem, 2.7vw, 1.5rem);
+  }
+}
+
+@container (width >= 62rem) {
+  .page {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(2.5rem, 6vw, 6rem);
+  }
+
+  .intro {
+    align-self: start;
+    margin: 0;
+    padding-top: 1.5rem;
+
+    h1 {
+      max-inline-size: 5em;
+      font-size: clamp(2.75rem, min(4.6vw, 8.5svh), 4.25rem);
+
+      &:lang(en) {
+        max-inline-size: 6.75em;
+      }
+    }
+  }
+
+  .story {
+    max-width: 26rem;
+    margin-top: 2.25rem;
+  }
+
+  .hint {
+    margin-top: 1.75rem;
+  }
+
+  .references {
+    --row-bleed: 0px;
+    --quote-size: clamp(1.1875rem, 1.7vw, 1.5rem);
+  }
+
+  // The whole introduction stays beside the list when the window can hold it.
+  @media (height >= 48rem) {
+    .intro {
+      position: sticky;
+      top: clamp(1.5rem, 6svh, 4rem);
+    }
   }
 }
