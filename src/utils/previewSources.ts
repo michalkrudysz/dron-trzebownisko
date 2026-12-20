@@ -13,9 +13,22 @@ const previews = import.meta.glob<string>(
   }
 );
 
+// The viewer shows the full frame as WebP and keeps the PNG as its fallback.
+const fullImages = import.meta.glob<string>(
+  "../assets/{municipality-of-trzebownisko,portfolio}/**/*.png",
+  { eager: true, import: "default", query: "?format=webp&quality=86" }
+);
+
 const variants = new Map(
   Object.entries(images).map(([path, url]) => [url, previews[path]])
 );
+const fullVariants = new Map(
+  Object.entries(images).map(([path, url]) => [url, fullImages[path]])
+);
+
+export function fullImage(src: string) {
+  return fullVariants.get(src) ?? src;
+}
 
 export function thumbnail(src: string) {
   return variants.get(src)?.split(" ", 1)[0];

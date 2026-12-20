@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react";
-import { thumbnail } from "../utils/previewSources";
+import { fullImage, thumbnail } from "../utils/previewSources";
 import { usePhotoNavigation } from "../utils/usePhotoNavigation";
 import PhotoControls from "./PhotoControls";
 import SourceLink from "./SourceLink";
@@ -33,22 +33,23 @@ function ViewerImage({ src, alt, preview, initial }: ViewerImageProps) {
     if (!image) return;
 
     // Show the cached thumbnail immediately. A burst of swipes only needs
-    // the original of the slide the visitor stops on.
+    // the full frame of the slide the visitor stops on: WebP first, then the
+    // original PNG, then the thumbnail again.
+    const full = fullImage(src);
     let timer: number | undefined;
-    let originalRequested = false;
+    let fullRequested = false;
     const showOriginal = () => {
-      originalRequested = true;
-      image.src = src;
+      fullRequested = true;
+      image.src = full;
     };
     image.onerror = () => {
-      if (!originalRequested) {
+      const current = image.getAttribute("src");
+      if (!fullRequested) {
         clearTimeout(timer);
         showOriginal();
-      } else if (
-        preview &&
-        image.getAttribute("src") === src &&
-        image.src !== preview
-      ) {
+      } else if (current === full && full !== src) {
+        image.src = src;
+      } else if (preview && current === src && image.src !== preview) {
         image.src = preview;
       } else {
         setFailed(true);

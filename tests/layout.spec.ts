@@ -828,7 +828,7 @@ test("keeps quiz controls and scores reachable in short and narrow viewports", a
   }
 });
 
-test("loads small previews and opens the original only on request", async ({
+test("loads small previews and opens the full frame only on request", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -858,7 +858,19 @@ test("loads small previews and opens the original only on request", async ({
     const preview = page.locator("main button[aria-haspopup=dialog]").first();
     const { original, selected } = await expectPreview(preview.locator("img"));
     const image = page.getByRole("dialog").locator("figure img");
-    await page.route(original, (route) => route.abort(), { times: 1 });
+    // Every frame of this photo except the cached preview: the full WebP and
+    // the original PNG.
+    // Built files end in a dash and an eight-character hash.
+    const stem = new URL(original).pathname.replace(/-.{8}\.png$/, "");
+    const name = new RegExp(`^[^?]*${stem}-.{8}\\.(?:webp|png)$`);
+    const unavailable = (types: RegExp) =>
+      page.route(name, (route) =>
+        route.request().url() !== selected && types.test(route.request().url())
+          ? route.abort()
+          : route.fallback()
+      );
+
+    await unavailable(/\.(?:webp|png)$/);
     await preview.click();
     await expect(image).toHaveJSProperty("currentSrc", selected);
     await expect
@@ -870,12 +882,27 @@ test("loads small previews and opens the original only on request", async ({
       .toBeGreaterThan(0);
     const fallback = await bounds(image);
     await page.keyboard.press("Escape");
+    await page.unroute(name);
 
+    // Without the WebP the viewer still shows the original.
+    await unavailable(/\.webp$/);
     await preview.click();
     await expect(image).toHaveJSProperty("currentSrc", original);
     await expect(image).toHaveJSProperty("naturalWidth", 1920);
     expect(await bounds(image)).toEqual(fallback);
-    expect(requests.has(original)).toBe(true);
+    await page.keyboard.press("Escape");
+    await page.unroute(name);
+
+    requests.clear();
+    await preview.click();
+    await expect(image).toHaveJSProperty("naturalWidth", 1920);
+    const full = await image.evaluate((img) =>
+      img instanceof HTMLImageElement ? img.currentSrc : ""
+    );
+    expect(full).toMatch(/\.webp$/);
+    expect(requests.has(full)).toBe(true);
+    expect(requests.has(original)).toBe(false);
+    expect(await bounds(image)).toEqual(fallback);
     await page.keyboard.press("Escape");
   }
 });

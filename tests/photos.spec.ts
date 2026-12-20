@@ -38,7 +38,14 @@ for (const { path, count } of galleries) {
         );
         await expectJoinedWords(modal.locator("figcaption"));
         const fullPhoto = modal.locator("figure img");
-        await expect(fullPhoto).toHaveAttribute("src", src);
+        // The viewer shows the same photo as a full-size WebP.
+        const stem = src
+          .replace(/-.{8}\.png$/, "")
+          .replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        await expect(fullPhoto).toHaveAttribute(
+          "src",
+          new RegExp(`^${stem}-.{8}\\.webp$`)
+        );
         const width = await fullPhoto.evaluate(async (element) => {
           if (!(element instanceof HTMLImageElement))
             throw new Error("Missing photo");
@@ -230,20 +237,39 @@ test("shows the current slide while its preview is delayed and the original fail
   const open = hero.locator("button[aria-haspopup=dialog]");
   await expect(open).toBeVisible();
   const delayed = await holdRequests(page, /cyprus-2019-3-.*\.webp$/);
-  await page.route(/cyprus-2019-3-.*\.png$/, (route) => route.abort());
   await open.press("ArrowRight");
   await delayed.requested;
+  // Only the delayed previews load. The full WebP and the PNG both fail.
+  const previews = (
+    (await hero
+      .locator('img[src*="cyprus-2019-3-"]')
+      .getAttribute("srcset")) ?? ""
+  )
+    .split(",")
+    .map((candidate) => {
+      const [url = ""] = candidate.trim().split(" ");
+      return new URL(url, page.url()).href;
+    });
+  await page.route(/cyprus-2019-3-.*\.(?:webp|png)$/, (route) =>
+    previews.includes(route.request().url()) ? route.fallback() : route.abort()
+  );
   await expect(open).toBeFocused();
   await open.press("Enter");
   const photo = page.getByRole("dialog").locator("figure img");
   await expect(photo).toHaveAttribute("src", /cyprus-2019-3-.*\.webp$/);
   delayed.release();
-  const width = await photo.evaluate(async (img) => {
-    if (!(img instanceof HTMLImageElement)) throw new Error("Missing slide");
-    await img.decode();
-    return img.naturalWidth;
-  });
-  expect([512, 1024]).toContain(width);
+  await expect
+    .poll(() =>
+      photo.evaluate((img) =>
+        img instanceof HTMLImageElement && img.complete ? img.naturalWidth : 0
+      )
+    )
+    .toBeGreaterThan(0);
+  expect([512, 1024]).toContain(
+    await photo.evaluate((img) =>
+      img instanceof HTMLImageElement ? img.naturalWidth : 0
+    )
+  );
   await page.keyboard.press("Escape");
   await expect(open).toBeFocused();
 });
@@ -286,7 +312,7 @@ test("loads only the last original after a burst of navigation", async ({
   );
   const requests: string[] = [];
   page.on("request", (request) => {
-    if (request.url().endsWith(".png")) requests.push(request.url());
+    if (/\.(?:webp|png)$/.test(request.url())) requests.push(request.url());
   });
   for (let n = 0; n < 8; n++) {
     await page.keyboard.press("ArrowRight");
@@ -294,9 +320,26 @@ test("loads only the last original after a burst of navigation", async ({
   }
   await expect(dialog.locator("[aria-live]")).toHaveText("9 / 50");
   await expect(image).toHaveAttribute("src", /baltic-sea-2021-3-.*\.webp$/);
-  expect(requests).toEqual([]);
+  const passed = [...requests];
   await page.clock.runFor(120);
   await expect(image).toHaveJSProperty("naturalWidth", 1920);
-  expect(requests).toHaveLength(1);
-  expect(requests[0]).toMatch(/baltic-sea-2021-3-.*\.png$/);
+  const full = await image.evaluate((img) =>
+    img instanceof HTMLImageElement ? img.currentSrc : ""
+  );
+  expect(full).toMatch(/baltic-sea-2021-3-.*\.webp$/);
+  expect(requests.slice(passed.length)).toEqual([full]);
+  // The slides passed on the way only fetched their small previews.
+  const widths = await page.evaluate(
+    (urls) =>
+      Promise.all(
+        urls.map(async (url) => {
+          const image = new Image();
+          image.src = url;
+          await image.decode();
+          return image.naturalWidth;
+        })
+      ),
+    passed
+  );
+  expect(Math.max(0, ...widths)).toBeLessThan(1920);
 });
