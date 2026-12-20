@@ -1,4 +1,5 @@
 import { useLayoutEffect } from "react";
+import NAVIGATION_CONTENT from "../../data/navigationContent";
 import { useLanguage } from "../store/language/languageContext";
 import { getMountElement } from "../utils/getMountElement";
 import { setPageMetadata } from "../utils/setPageMetadata";
@@ -31,7 +32,7 @@ export default function LoadError() {
         {polish ? "Spróbuj ponownie" : "Try again"}
       </button>
       <a href={paths.home} className={styles.link}>
-        {polish ? "Strona główna" : "Home"}
+        {NAVIGATION_CONTENT[language].home}
       </a>
     </main>
   );

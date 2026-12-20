@@ -80,9 +80,7 @@ export default function Question({
           {revealed && selection?.result !== "correct" && (
             <span className={classes.answerForReader}>
               {" "}
-              {language === "PL"
-                ? "Poprawna odpowiedź to"
-                : "The correct answer is"}{" "}
+              {content.correctAnswer}{" "}
               {question.answers[0][language]}.
             </span>
           )}

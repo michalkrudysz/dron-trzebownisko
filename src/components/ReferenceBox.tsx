@@ -23,8 +23,7 @@ export default function ReferenceBox({
   const focusAfterRetry = useRef(false);
   const { language } = useLanguage();
   const polish = language === "PL";
-  const { companyName, logo, referenceImage, descriptionPL, descriptionEN } =
-    reference;
+  const { companyName, logo, referenceImage, description } = reference;
 
   return (
     <>
@@ -44,7 +43,7 @@ export default function ReferenceBox({
         <span className={classes.content}>
           <strong className={classes.company}>{typeset(companyName)}</strong>
           <span className={classes.quote}>
-            {typeset(polish ? descriptionPL : descriptionEN)}
+            {typeset(description[language])}
           </span>
           {placement === "list" && (
             <span className={classes.action}>
