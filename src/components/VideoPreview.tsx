@@ -1,6 +1,8 @@
 import { useRef, useState } from "react";
+import INTERFACE_CONTENT from "../../data/interfaceContent";
 import type { Video } from "../../data/portfolioContent";
 import { useLanguage } from "../store/language/languageContext";
+import { focusTrigger } from "../utils/focusTrigger";
 import { previewImage } from "../utils/previewSources";
 import VideoModal from "./VideoModal";
 import classes from "./VideoPreview.module.scss";
@@ -17,9 +19,9 @@ export default function VideoPreview({ video }: { video: Video }) {
         type="button"
         className={classes.preview}
         aria-haspopup="dialog"
-        aria-label={`${language === "PL" ? "Odtwórz" : "Play"} ${title}`}
+        aria-label={INTERFACE_CONTENT[language].playFilm(title)}
         onClick={(event) => {
-          event.currentTarget.focus({ preventScroll: true });
+          focusTrigger(event);
           setPoster(preview.current?.currentSrc ?? video.poster);
         }}
       >

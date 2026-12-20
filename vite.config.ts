@@ -23,7 +23,7 @@ export default defineConfig({
         if (/\/company-logos\/[^/]+\.png$/.test(pathname))
           return new URLSearchParams("w=192&format=webp&lossless=true");
         if (pathname.endsWith("/logo-small.png"))
-          return new URLSearchParams("format=webp&lossless=true");
+          return new URLSearchParams("w=528&format=webp&lossless=true");
         if (/\/src\/assets\/(?:loading\/)?[^/]+\.png$/.test(pathname))
           return new URLSearchParams("format=webp&lossless=true&inline");
         return new URLSearchParams();

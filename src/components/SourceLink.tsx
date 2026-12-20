@@ -1,4 +1,5 @@
 import type { Source } from "../../data/source";
+import INTERFACE_CONTENT from "../../data/interfaceContent";
 import { useLanguage } from "../store/language/languageContext";
 import { typeset } from "../utils/typography";
 import classes from "./SourceLink.module.scss";
@@ -18,7 +19,7 @@ export default function SourceLink({ source }: { source: Source }) {
       rel="noopener noreferrer"
     >
       <span>
-        {language === "PL" ? "Źródło" : "Source"}&nbsp;·{" "}
+        {INTERFACE_CONTENT[language].source}&nbsp;·{" "}
         {split < 0 ? (
           label
         ) : (

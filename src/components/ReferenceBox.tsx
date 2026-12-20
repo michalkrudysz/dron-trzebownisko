@@ -1,10 +1,12 @@
 import { useRef, useState } from "react";
+import INTERFACE_CONTENT from "../../data/interfaceContent";
 import type { Reference } from "../../data/references";
 import { useLanguage } from "../store/language/languageContext";
+import { focusTrigger } from "../utils/focusTrigger";
+import { scanImage } from "../utils/scanSources";
 import { typeset } from "../utils/typography";
 import Dialog from "./Dialog";
 import MediaError from "./MediaError";
-import dialogStyles from "./Dialog.module.scss";
 import classes from "./ReferenceBox.module.scss";
 
 type ScanState = "closed" | "loading" | "ready" | "failed";
@@ -23,9 +25,8 @@ export default function ReferenceBox({
   const [scan, setScan] = useState<ScanState>("closed");
   const focusAfterRetry = useRef(false);
   const { language } = useLanguage();
-  const polish = language === "PL";
-  const { companyName, logo, referenceImage, descriptionPL, descriptionEN } =
-    reference;
+  const ui = INTERFACE_CONTENT[language];
+  const { companyName, logo, referenceImage, description } = reference;
 
   return (
     <>
@@ -35,7 +36,7 @@ export default function ReferenceBox({
         data-locked={locked || undefined}
         aria-haspopup="dialog"
         onClick={(event) => {
-          event.currentTarget.focus({ preventScroll: true });
+          focusTrigger(event);
           setScan("loading");
         }}
       >
@@ -45,72 +46,66 @@ export default function ReferenceBox({
         <span className={classes.content}>
           <strong className={classes.company}>{typeset(companyName)}</strong>
           <span className={classes.quote}>
-            {typeset(polish ? descriptionPL : descriptionEN)}
+            {typeset(description[language])}
           </span>
           {placement === "list" && (
             <span className={classes.action}>
-              {polish ? "Pokaż dokument" : "View the document"}
+              {ui.viewDocument}
             </span>
           )}
         </span>
       </button>
       {scan !== "closed" && (
         <Dialog
-          mount="modal-reference"
+          dim
           label={companyName}
           onDismiss={() => {
             focusAfterRetry.current = false;
             setScan("closed");
           }}
         >
-          <a
-            hidden={scan !== "ready"}
-            ref={(link) => {
-              if (link && scan === "ready" && focusAfterRetry.current) {
-                focusAfterRetry.current = false;
-                link.focus();
-              }
-            }}
-            className={classes.document}
-            href={referenceImage}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={
-              polish
-                ? "Otwórz dokument w nowej karcie"
-                : "Open document in a new tab"
-            }
-          >
-            {scan !== "failed" && (
-              <img
-                src={referenceImage}
-                alt={
-                  polish
-                    ? `Skan referencji · ${companyName}`
-                    : `Reference letter · ${companyName}`
-                }
-                onLoad={() => setScan("ready")}
-                onError={() => setScan("failed")}
-              />
-            )}
-          </a>
-          {scan === "loading" && (
-            <p role="status" className={dialogStyles.feedback}>
-              {polish ? "Ładowanie skanu…" : "Loading scan…"}
-            </p>
-          )}
-          {scan === "failed" && (
+          {scan === "failed" ? (
             <MediaError
-              message={
-                polish
-                  ? "Nie udało się wczytać skanu."
-                  : "The scan could not be loaded."
-              }
+              message={ui.scanFailed}
               onRetry={() => {
                 focusAfterRetry.current = true;
                 setScan("loading");
               }}
             />
+          ) : (
+            <div className={classes.sheet}>
+              <a
+                hidden={scan !== "ready"}
+                ref={(link) => {
+                  if (link && scan === "ready" && focusAfterRetry.current) {
+                    focusAfterRetry.current = false;
+                    link.focus();
+                  }
+                }}
+                className={classes.document}
+                href={referenceImage}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={ui.openDocument}
+              >
+                <img
+                  src={scanImage(referenceImage)}
+                  alt={ui.scan(companyName)}
+                  onLoad={() => setScan("ready")}
+                  onError={({ currentTarget }) => {
+                    // Fall back to the original scan before giving up.
+                    if (currentTarget.getAttribute("src") !== referenceImage)
+                      currentTarget.src = referenceImage;
+                    else setScan("failed");
+                  }}
+                />
+              </a>
+              {scan === "loading" && (
+                <p role="status" className={classes.loading}>
+                  {ui.scanLoading}
+                </p>
+              )}
+            </div>
           )}
         </Dialog>
       )}

@@ -1,21 +1,6 @@
-import { expect, test, type Locator, type Page } from "@playwright/test";
-
-async function bounds(locator: Locator) {
-  await expect(locator).toBeVisible();
-  // Read the size directly. Subtracting fractional edges in Firefox can change it after a scroll.
-  return locator.evaluate((element) => {
-    const { x, y, width, height } = element.getBoundingClientRect();
-    return { x, y, width, height };
-  });
-}
-
-async function expectNoOverflow(page: Page) {
-  const overflow = await page.evaluate(() => {
-    const { scrollWidth, clientWidth } = document.documentElement;
-    return scrollWidth - clientWidth;
-  });
-  expect(overflow).toBeLessThanOrEqual(1);
-}
+import { expect, test, type Locator } from "@playwright/test";
+import { bounds } from "./bounds.ts";
+import { expectNoOverflow } from "./expectNoOverflow.ts";
 
 function lock(row: Locator) {
   return row.evaluate((element) =>

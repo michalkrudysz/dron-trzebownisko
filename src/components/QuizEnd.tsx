@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import NAVIGATION_CONTENT from "../../data/navigationContent";
 import QUESTIONS from "../../data/questions";
 import QUIZ_CONTENT from "../../data/quizContent";
 import { paths } from "../paths";
@@ -46,7 +47,7 @@ export default function QuizEnd({ results, onRetry }: QuizEndProps) {
       </dl>
       <div className={classes.actions}>
         <Link to={paths.home} className={links.link}>
-          {content.home}
+          {NAVIGATION_CONTENT[language].home}
         </Link>
         <button type="button" className={links.primary} onClick={onRetry}>
           {content.retry}

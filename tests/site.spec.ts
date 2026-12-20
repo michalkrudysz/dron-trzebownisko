@@ -24,12 +24,12 @@ test("persists the selected language and opens reference documents", async ({
   await page.getByRole("link", { name: "References" }).click();
   await expect(page.locator("ul > li")).toHaveCount(8);
   await page.getByText("Waran Regały", { exact: true }).click();
-  const modal = page.locator("#modal-reference");
+  const modal = page.getByRole("dialog");
   await expect(
     modal.getByRole("img", { name: "Reference letter · Waran Regały" })
   ).toHaveAttribute("src", /waran-reference/);
   await modal.getByRole("button", { name: "Close" }).click();
-  await expect(modal).toBeEmpty();
+  await expect(modal).toHaveCount(0);
 });
 
 test("keeps the document title and description in sync with navigation and language", async ({
@@ -84,7 +84,7 @@ test("filters locations, opens a photo and resets the filter on navigation", asy
   await expect(locations).toHaveCount(1);
   await expect(locations.locator("ul > li")).toHaveCount(6);
   await locations.locator("ul > li").first().click();
-  const modal = page.locator("#photo");
+  const modal = page.getByRole("dialog");
   await expect(
     modal.getByAltText(/Terminal pasażerski lotniska Rzeszów-Jasionka/)
   ).toBeVisible();
@@ -116,6 +116,42 @@ test("announces village search and keyboard guidance in the selected language", 
   await expect(log).not.toContainText("wyników");
 });
 
+test("browses the village search with the keyboard", async ({ page }) => {
+  await page.goto("/discover");
+  const input = page.getByRole("combobox");
+  const list = page.getByRole("listbox");
+  const active = async () => {
+    const id = await input.getAttribute("aria-activedescendant");
+    return id ? page.locator(`[id="${id}"]`).innerText() : null;
+  };
+  await input.focus();
+  await expect(list).toBeHidden();
+  await input.press("ArrowDown");
+  await expect(list).toBeVisible();
+  await expect(input).toHaveAttribute("aria-expanded", "true");
+  expect(await active()).toBe("Trzebownisko");
+  await input.press("ArrowUp");
+  expect(await active()).toBe("Stobierna");
+  await input.press("Home");
+  expect(await active()).toBe("Trzebownisko");
+  await input.press("Escape");
+  await expect(list).toBeHidden();
+  // Searching ignores case and Polish letters.
+  await input.fill("lukaw");
+  await expect(page.getByRole("option")).toHaveText(["Łukawiec"]);
+  await input.press("Tab");
+  await expect(page.getByRole("heading", { name: "Łukawiec" })).toBeVisible();
+  await expect(page.locator("ol > li")).toHaveCount(1);
+  await input.focus();
+  await input.press("ArrowDown");
+  await expect(page.getByRole("option", { name: "Łukawiec" })).toHaveAttribute(
+    "aria-selected",
+    "true"
+  );
+  await input.fill("zzz");
+  await expect(list).toHaveText("Brak opcji");
+});
+
 test("wraps around the portfolio carousel and opens the selected photo", async ({
   page,
 }) => {
@@ -132,11 +168,11 @@ test("wraps around the portfolio carousel and opens the selected photo", async (
   await page.getByRole("button", { name: "Następne zdjęcie" }).click();
   await expect(position).toHaveText("1 / 50");
   await first.click();
-  const modal = page.locator("#photo");
+  const modal = page.getByRole("dialog");
   await expect(modal).toContainText(firstTitle);
   await expect(modal).toContainText("2019");
   await modal.getByRole("button", { name: "Zamknij" }).click();
-  await expect(modal).toBeEmpty();
+  await expect(modal).toHaveCount(0);
 });
 
 test("plays, pauses, seeks and resumes a production", async ({ page }) => {
@@ -145,7 +181,7 @@ test("plays, pauses, seeks and resumes a production", async ({ page }) => {
     name: "Odtwórz Film korporacyjny",
   });
   await preview.click();
-  const modal = page.locator("#video-modal");
+  const modal = page.getByRole("dialog");
   const video = modal.locator("video");
   const currentTime = () =>
     video.evaluate((element) => {
@@ -179,12 +215,93 @@ test("plays, pauses, seeks and resumes a production", async ({ page }) => {
   await expect(video).toHaveJSProperty("paused", false);
   await expect.poll(currentTime).toBeLessThan(5);
   await modal.getByRole("button", { name: "Zamknij" }).click();
-  await expect(modal).toBeEmpty();
+  await expect(modal).toHaveCount(0);
   await expect(preview).toBeFocused();
   await page.keyboard.press("Space");
   await expect(video).toBeVisible();
   await page.keyboard.press("Escape");
-  await expect(modal).toBeEmpty();
+  await expect(modal).toHaveCount(0);
+});
+
+test("shows a film full screen and leaves full screen before closing it", async ({
+  page,
+}) => {
+  // Without motion the controls change at once instead of fading.
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.clock.install();
+  await page.goto("/portfolio");
+  test.skip(
+    !(await page.evaluate(() => document.fullscreenEnabled)),
+    "This engine has no full screen."
+  );
+  await page.getByRole("button", { name: "Odtwórz Film korporacyjny" }).click();
+  const dialog = page.getByRole("dialog");
+  const video = dialog.locator("video");
+  const slider = dialog.getByRole("slider");
+  const controls = slider.locator("xpath=../..");
+  const enter = dialog.getByRole("button", { name: "Pełny ekran" });
+  const leave = dialog.getByRole("button", { name: "Wyjdź z pełnego ekranu" });
+  const fullScreen = () =>
+    page.evaluate(
+      () =>
+        document.fullscreenElement?.contains(document.querySelector("video")) ??
+        false
+    );
+  await expect(video).toHaveJSProperty("paused", false);
+  await expect(dialog.getByRole("status")).toHaveCount(0);
+
+  // The film covers the screen and keeps its own controls within reach.
+  await enter.click();
+  await expect.poll(fullScreen).toBe(true);
+  await expect(leave).toBeFocused();
+  const screen = await page.evaluate(() => ({
+    x: 0,
+    y: 0,
+    width: innerWidth,
+    height: innerHeight,
+  }));
+  expect(await video.boundingBox()).toEqual(screen);
+  for (const control of [
+    slider,
+    dialog.getByRole("button", { name: "Pauza" }),
+    leave,
+  ]) {
+    await expect(control).toBeInViewport({ ratio: 1 });
+  }
+
+  // Three quiet seconds send the controls away.
+  await page.mouse.move(700, 300);
+  await expect(controls).toHaveCSS("opacity", "1");
+  await page.clock.runFor(3100);
+  await expect(controls).toHaveCSS("opacity", "0");
+
+  // A finger on the resting screen only brings them back. The film plays on.
+  await video.evaluate((film) => {
+    film.dispatchEvent(
+      new PointerEvent("pointerdown", { bubbles: true, pointerType: "touch" })
+    );
+    if (film instanceof HTMLElement) film.click();
+  });
+  await expect(controls).toHaveCSS("opacity", "1");
+  await expect(video).toHaveJSProperty("paused", false);
+
+  // So does a move of the mouse.
+  await page.clock.runFor(3100);
+  await expect(controls).toHaveCSS("opacity", "0");
+  await page.mouse.move(720, 320);
+  await expect(controls).toHaveCSS("opacity", "1");
+
+  // Escape leaves full screen and keeps the film open. F toggles it too.
+  await page.keyboard.press("Escape");
+  await expect.poll(fullScreen).toBe(false);
+  await expect(enter).toBeVisible();
+  await expect(video).toHaveJSProperty("paused", false);
+  await page.keyboard.press("f");
+  await expect.poll(fullScreen).toBe(true);
+  await leave.click();
+  await expect.poll(fullScreen).toBe(false);
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
 });
 
 test("scores correct, incorrect and timed-out answers and restarts the quiz", async ({

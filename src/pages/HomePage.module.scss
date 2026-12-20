@@ -1,3 +1,5 @@
+@use "../media";
+
 .home {
   display: grid;
   align-items: center;
@@ -103,7 +105,7 @@
   }
 }
 
-@container (width <= 61rem) {
+@container (width <= #{media.$wide}) {
   .section {
     grid-template-columns: minmax(0, 1fr);
     margin-inline: auto;
@@ -150,7 +152,7 @@
   }
 }
 
-@container (width > 61rem) {
+@container (width > #{media.$wide}) {
   @media (height <= 44rem) {
     .home {
       padding-block: clamp(0.25rem, 20svh - 6.5rem, 0.75rem);
@@ -168,7 +170,7 @@
   }
 }
 
-@media (height <= 30rem) and (width <= 61rem) {
+@media (height <= 30rem) and (width <= #{media.$wide}) {
   .title {
     font-size: 2rem;
   }
@@ -182,7 +184,7 @@
 
 // A tall two-column window shows four cards, and the carousel turns them in
 // a circle.
-@container (width > 61rem) {
+@container (width > #{media.$wide}) {
   @media (height >= 48rem) {
     .cards {
       --in-view: 4;

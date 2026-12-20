@@ -81,20 +81,108 @@
 }
 
 .select {
+  position: relative;
   text-align: left;
   font-size: 1rem;
   overflow-wrap: anywhere;
+
+  // The layout of the village search. The look follows below.
+  :global(.village__live) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  :global(.village__control) {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  :global(.village__value-container) {
+    position: relative;
+    display: grid;
+    flex: 1;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  :global(.village__single-value),
+  :global(.village__placeholder),
+  :global(.village__input-container) {
+    grid-area: 1 / 1;
+  }
+
+  :global(.village__single-value) {
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  :global(.village__input-container) {
+    display: grid;
+  }
+
+  :global(.village__input) {
+    width: 100%;
+    min-width: 2px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+  }
+
+  :global(.village__indicators) {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    align-self: stretch;
+  }
+
+  :global(.village__indicator-separator) {
+    align-self: stretch;
+    width: 1px;
+  }
+
+  :global(.village__indicator) {
+    display: flex;
+
+    svg {
+      display: block;
+      fill: currentColor;
+    }
+  }
+
+  :global(.village__menu) {
+    position: absolute;
+    z-index: 1;
+    width: 100%;
+  }
+
+  :global(.village__menu-list) {
+    position: relative;
+    max-height: 260px;
+    overflow-y: auto;
+  }
+
+  :global(.village__menu-notice) {
+    text-align: center;
+  }
 
   :global(.village__control) {
     cursor: pointer;
     min-height: 2.875rem;
     border-radius: 0.375rem;
     border: 1px solid var(--accent);
-
-    &:focus-within {
-      outline: 2px solid #9ccdff;
-      outline-offset: 3px;
-    }
   }
 
   :global(.village__value-container) {

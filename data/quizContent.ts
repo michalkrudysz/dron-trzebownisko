@@ -9,7 +9,7 @@ type QuizCopy = {
   summary: string;
   labels: Record<Result, string>;
   sources: string;
-  home: string;
+  correctAnswer: string;
   retry: string;
 };
 
@@ -26,7 +26,7 @@ const QUIZ_CONTENT = {
     summary: "Twój wynik",
     labels: { correct: "Poprawne", skipped: "Pominięte", incorrect: "Błędne" },
     sources: "Odpowiedzi i źródła",
-    home: "Strona główna",
+    correctAnswer: "Poprawna odpowiedź to",
     retry: "Powtórz test",
   },
   EN: {
@@ -41,7 +41,7 @@ const QUIZ_CONTENT = {
     summary: "Your score",
     labels: { correct: "Correct", skipped: "Skipped", incorrect: "Incorrect" },
     sources: "Answers and sources",
-    home: "Home",
+    correctAnswer: "The correct answer is",
     retry: "Try again",
   },
 } satisfies Localized<QuizCopy>;

@@ -1,8 +1,21 @@
+@use "../control";
+@use "../reticle";
+
+// The controls need this much room to stay on one line.
+$one-row: 30rem;
+
 .player {
+  --pad: clamp(6px, 1.5dvh, 12px);
+  --bar: calc(var(--control-size) + 2 * var(--pad));
   display: flex;
   flex-direction: column;
   container-type: inline-size;
-  width: min(100%, 74rem);
+  // As wide as the film can be shown whole above one line of controls.
+  width: min(
+    var(--available-width),
+    74rem,
+    max(#{$one-row}, calc((var(--available) - var(--bar)) * var(--ratio)))
+  );
   max-height: var(--available);
   background: #000;
   border-radius: 0.75rem;
@@ -13,6 +26,8 @@
   position: relative;
   width: 100%;
   min-height: min(96px, 25dvh);
+  aspect-ratio: var(--ratio);
+
   video {
     position: absolute;
     inset: 0;
@@ -34,10 +49,12 @@
   font-weight: 600;
   text-align: center;
 }
+
 @media (prefers-reduced-motion: no-preference) {
   .waiting {
     animation: fadeIn 160ms ease-out;
   }
+
   @keyframes fadeIn {
     from {
       opacity: 0;
@@ -46,59 +63,202 @@
 }
 
 .controls {
+  --edge: clamp(10px, 3cqi, 20px);
   display: grid;
   flex: none;
-  padding: min(0.5rem, 8px) clamp(12px, 2vw, 24px);
-  background: var(--panel);
-}
-
-.buttons,
-.timeline {
-  display: flex;
-  justify-content: center;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-areas:
+    "timeline timeline timeline"
+    ". buttons side";
   align-items: center;
-  gap: clamp(8px, 2vw, 12px);
+  padding: var(--pad) var(--edge);
+  background: var(--panel);
+
+  button {
+    @include control.ring(0.72);
+  }
 }
 
-.buttons button {
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  width: var(--control-size);
-  height: var(--control-size);
-  background: var(--blue);
+.buttons {
+  grid-area: buttons;
+  display: flex;
+  align-items: center;
+  gap: clamp(2px, 1.5cqi, 8px);
 
-  img {
-    width: 45%;
-    filter: brightness(0) invert(1);
-  }
+  // Playing is the one action that keeps a solid blue button, as large as
+  // its tap area.
+  .play {
+    --control-ring: var(--control-size);
+    --control-line: transparent;
+    --control-fill: var(--blue);
+    --control-lit: #145ab5;
 
-  &:hover {
-    background: #145ab5;
+    img {
+      width: calc(var(--control-ring) * 0.5);
+    }
   }
 }
 
 .timeline {
+  grid-area: timeline;
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 2cqi, 14px);
   min-width: 0;
   font-variant-numeric: tabular-nums;
   font-size: 0.9375rem;
-  grid-row: 1;
 
+  span:last-child {
+    color: var(--muted);
+  }
+
+  // A thin line with the played part in the accent colour. The input keeps
+  // the height of the other controls for the finger.
   input {
+    --thumb: clamp(14px, 0.875rem, 20px);
+    --track: 3px;
+    --halo: 0 0 0 3px var(--panel), 0 0 0 6px #9ccdff;
     flex: 1;
     min-width: 0;
     height: var(--control-size);
+    appearance: none;
+    background: none;
     cursor: pointer;
-    accent-color: var(--accent);
+
+    // Keyboard focus rings the thumb instead of the whole line.
+    &:focus-visible {
+      outline: none;
+    }
+
+    &:focus-visible::-webkit-slider-thumb {
+      box-shadow: var(--halo);
+    }
+
+    &:focus-visible::-moz-range-thumb {
+      box-shadow: var(--halo);
+    }
+
+    &::-webkit-slider-runnable-track {
+      height: var(--track);
+      border-radius: 1rem;
+      // The played part ends under the middle of the thumb.
+      background:
+        linear-gradient(var(--accent) 0 0) 0 /
+          calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--played)) 100%
+          no-repeat,
+        #ffffff3d;
+    }
+
+    &::-webkit-slider-thumb {
+      appearance: none;
+      width: var(--thumb);
+      height: var(--thumb);
+      margin-top: calc((var(--track) - var(--thumb)) / 2);
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    &::-moz-range-track {
+      height: var(--track);
+      border-radius: 1rem;
+      background: #ffffff3d;
+    }
+
+    &::-moz-range-progress {
+      height: var(--track);
+      border-radius: 1rem;
+      background: var(--accent);
+    }
+
+    &::-moz-range-thumb {
+      width: var(--thumb);
+      height: var(--thumb);
+      border: 0;
+      border-radius: 50%;
+      background: #fff;
+    }
   }
 }
 
-@container (width >= 30rem) {
-  .controls {
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 1.5rem;
+// Four corners of a frame open the full screen. There they turn inward.
+.fullscreen {
+  grid-area: side;
+  justify-self: end;
+
+  // The frame grows with the ring, like the icons of the other controls.
+  span {
+    --side: calc(var(--control-ring) * 0.39);
+    --arm: calc(var(--side) * 0.36);
+    --line: 2px;
+    width: var(--side);
+    height: var(--side);
+    @include reticle.corners(var(--arm), var(--line) solid #fff);
   }
-  .timeline {
-    grid-column: 2;
+}
+
+@container (width >= #{$one-row}) {
+  .controls {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "buttons timeline side";
+    column-gap: clamp(0.75rem, 2.5cqi, 1.5rem);
+  }
+}
+
+// In full screen the film takes the whole screen and the controls lie over
+// its lower edge.
+.player:fullscreen {
+  border-radius: 0;
+  overflow: hidden;
+
+  .frame {
+    flex: 1 1 0;
+  }
+
+  .controls {
+    position: absolute;
+    inset: auto 0 0;
+    padding: var(--pad) max(var(--edge), env(safe-area-inset-right))
+      max(var(--pad), env(safe-area-inset-bottom))
+      max(var(--edge), env(safe-area-inset-left));
+    background: none;
+    isolation: isolate;
+    transition: opacity 200ms ease;
+
+    // The shade under the controls leaves the film above it clickable.
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -3rem 0 0;
+      z-index: -1;
+      background: linear-gradient(transparent, rgb(0 3 10 / 82%) 60%);
+      pointer-events: none;
+    }
+  }
+
+  .fullscreen span {
+    border: 0;
+    background:
+      linear-gradient(#fff 0 0) 0 calc(var(--arm) - var(--line)) / 100%
+        var(--line),
+      linear-gradient(#fff 0 0) 0 calc(100% - var(--arm) + var(--line)) / 100%
+        var(--line),
+      linear-gradient(#fff 0 0) calc(var(--arm) - var(--line)) 0 / var(--line)
+        100%,
+      linear-gradient(#fff 0 0) calc(100% - var(--arm) + var(--line)) 0 /
+        var(--line) 100%;
+    background-repeat: no-repeat;
+  }
+
+  // Once the film plays undisturbed, the controls and the pointer step aside.
+  &[data-idle] {
+    video {
+      cursor: none;
+    }
+
+    .controls {
+      opacity: 0;
+      pointer-events: none;
+      transition-duration: 600ms;
+    }
   }
 }

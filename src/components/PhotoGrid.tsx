@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import type { Photo } from "../../data/photos";
 import { useLanguage } from "../store/language/languageContext";
+import { focusTrigger } from "../utils/focusTrigger";
 import { previewImage, thumbnail } from "../utils/previewSources";
 import PhotoModal from "./PhotoModal";
 import classes from "./PhotoGrid.module.scss";
@@ -10,6 +11,7 @@ type PhotoButtonProps = {
   gallery: readonly Photo[];
   onClose?: (index: number) => void;
   previewWidth?: number;
+  lazy?: boolean;
 };
 
 export function PhotoButton({
@@ -17,6 +19,7 @@ export function PhotoButton({
   gallery,
   onClose,
   previewWidth,
+  lazy = false,
 }: PhotoButtonProps) {
   const { language } = useLanguage();
   const image = useRef<HTMLImageElement>(null);
@@ -32,7 +35,7 @@ export function PhotoButton({
         className={classes.preview}
         aria-haspopup="dialog"
         onClick={(event) => {
-          event.currentTarget.focus({ preventScroll: true });
+          focusTrigger(event);
           setOpened({
             startIndex: gallery.indexOf(photo),
             preview: image.current?.currentSrc ?? "",
@@ -49,6 +52,7 @@ export function PhotoButton({
           }
           alt={photo.alt[language]}
           decoding="async"
+          loading={lazy ? "lazy" : undefined}
           {...previewImage(
             photo.src,
             previewWidth ? `${previewWidth}px` : undefined
@@ -80,7 +84,7 @@ export default function PhotoGrid({
     <ul className={classes.grid}>
       {photos.map((photo) => (
         <li key={photo.src}>
-          <PhotoButton photo={photo} gallery={gallery} />
+          <PhotoButton photo={photo} gallery={gallery} lazy />
         </li>
       ))}
     </ul>

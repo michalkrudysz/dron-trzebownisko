@@ -1,17 +1,11 @@
 import type { SyntheticEvent } from "react";
 
 const images = import.meta.glob<string>(
-  [
-    "../assets/{municipality-of-trzebownisko,portfolio}/**/*.png",
-    "!../assets/portfolio/round-footbridge-2018-2.png",
-  ],
+  "../assets/{municipality-of-trzebownisko,portfolio}/**/*.png",
   { eager: true, import: "default" }
 );
 const previews = import.meta.glob<string>(
-  [
-    "../assets/{municipality-of-trzebownisko,portfolio}/**/*.png",
-    "!../assets/portfolio/round-footbridge-2018-2.png",
-  ],
+  "../assets/{municipality-of-trzebownisko,portfolio}/**/*.png",
   {
     eager: true,
     import: "default",
@@ -19,16 +13,25 @@ const previews = import.meta.glob<string>(
   }
 );
 
+// The viewer shows the full frame as WebP and keeps the PNG as its fallback.
+const fullImages = import.meta.glob<string>(
+  "../assets/{municipality-of-trzebownisko,portfolio}/**/*.png",
+  { eager: true, import: "default", query: "?format=webp&quality=86" }
+);
+
 const variants = new Map(
   Object.entries(images).map(([path, url]) => [url, previews[path]])
 );
+const fullVariants = new Map(
+  Object.entries(images).map(([path, url]) => [url, fullImages[path]])
+);
 
-export function previewSources(src: string) {
-  return variants.get(src);
+export function fullImage(src: string) {
+  return fullVariants.get(src) ?? src;
 }
 
 export function thumbnail(src: string) {
-  return previewSources(src)?.split(" ", 1)[0];
+  return variants.get(src)?.split(" ", 1)[0];
 }
 
 function loadOriginal({ currentTarget }: SyntheticEvent<HTMLImageElement>) {
@@ -38,7 +41,7 @@ function loadOriginal({ currentTarget }: SyntheticEvent<HTMLImageElement>) {
 export function previewImage(src: string, sizes?: string) {
   return {
     sizes,
-    srcSet: sizes ? previewSources(src) : thumbnail(src),
+    srcSet: sizes ? variants.get(src) : thumbnail(src),
     src,
     onError: loadOriginal,
   };

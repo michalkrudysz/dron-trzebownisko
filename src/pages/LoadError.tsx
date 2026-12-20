@@ -1,4 +1,6 @@
 import { useLayoutEffect } from "react";
+import INTERFACE_CONTENT from "../../data/interfaceContent";
+import NAVIGATION_CONTENT from "../../data/navigationContent";
 import { useLanguage } from "../store/language/languageContext";
 import { getMountElement } from "../utils/getMountElement";
 import { setPageMetadata } from "../utils/setPageMetadata";
@@ -7,10 +9,8 @@ import styles from "../components/NavLink.module.scss";
 
 export default function LoadError() {
   const { language } = useLanguage();
-  const polish = language === "PL";
-  const message = polish
-    ? "Nie udało się wczytać strony"
-    : "The page could not be loaded";
+  const ui = INTERFACE_CONTENT[language];
+  const message = ui.pageFailed;
   useLayoutEffect(() => {
     setPageMetadata(message);
     const root = getMountElement("root");
@@ -28,10 +28,10 @@ export default function LoadError() {
         className={styles.primary}
         onClick={() => window.location.reload()}
       >
-        {polish ? "Spróbuj ponownie" : "Try again"}
+        {ui.retry}
       </button>
       <a href={paths.home} className={styles.link}>
-        {polish ? "Strona główna" : "Home"}
+        {NAVIGATION_CONTENT[language].home}
       </a>
     </main>
   );

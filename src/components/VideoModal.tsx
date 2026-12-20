@@ -4,8 +4,13 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  type CSSProperties,
+  type KeyboardEvent,
 } from "react";
+import INTERFACE_CONTENT from "../../data/interfaceContent";
 import { useLanguage } from "../store/language/languageContext";
+import { useFullscreen } from "../utils/useFullscreen";
+import { useIdle } from "../utils/useIdle";
 import type { Video } from "../../data/portfolioContent";
 import Dialog from "./Dialog";
 import MediaError from "./MediaError";
@@ -23,6 +28,11 @@ type VideoModalProps = {
   onDismiss: () => void;
 };
 
+// The style sheet sizes the player from the film's proportions and draws the
+// played part of the timeline from the share of the film already shown.
+type PlayerStyle = CSSProperties & { "--ratio": string };
+type TimelineStyle = CSSProperties & { "--played": number };
+
 function formatTime(seconds: number) {
   const minutes = Math.floor(seconds / 60);
   const rest = Math.floor(seconds % 60);
@@ -35,9 +45,12 @@ export default function VideoModal({
   onDismiss,
 }: VideoModalProps) {
   const { language } = useLanguage();
-  const polish = language === "PL";
+  const ui = INTERFACE_CONTENT[language];
+  const shell = useRef<HTMLDivElement>(null);
+  const bar = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const playButton = useRef<HTMLButtonElement>(null);
+  const fullscreen = useFullscreen(shell, video);
   const title = clip.title[language];
   const [playback, setPlayback] = useState<Playback>("loading");
   const playing = playback === "playing" || playback === "buffering";
@@ -69,6 +82,9 @@ export default function VideoModal({
     };
   }, [failed]);
 
+  // In full screen the controls step aside while the film plays undisturbed.
+  useIdle(shell, bar, fullscreen.active && playback === "playing");
+
   function togglePlayback() {
     const player = video.current;
     if (!player) return;
@@ -91,23 +107,27 @@ export default function VideoModal({
     if (video.current) seek(video.current.currentTime + seconds);
   }
 
-  const playLabel = playing
-    ? polish
-      ? "Pauza"
-      : "Pause"
-    : polish
-      ? "Odtwórz"
-      : "Play";
+  function onKeyDown(event: KeyboardEvent<HTMLDialogElement>) {
+    if (event.key !== "f" && event.key !== "F") return;
+    if (event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
+    event.preventDefault();
+    fullscreen.toggle();
+  }
+
+  const playLabel = playing ? ui.pause : ui.play;
+  const fullscreenLabel = fullscreen.active ? ui.exitFullScreen : ui.fullScreen;
+  const proportions: PlayerStyle = { "--ratio": clip.aspectRatio };
+  const progress: TimelineStyle = { "--played": duration ? time / duration : 0 };
 
   return (
-    <Dialog mount="video-modal" label={title} onDismiss={onDismiss}>
+    <Dialog
+      label={title}
+      onDismiss={onDismiss}
+      onKeyDown={onKeyDown}
+    >
       {failed ? (
         <MediaError
-          message={
-            polish
-              ? "Nie udało się wczytać filmu."
-              : "The video could not be loaded."
-          }
+          message={ui.videoFailed}
           onRetry={() => {
             setDuration(0);
             setTime(0);
@@ -115,11 +135,8 @@ export default function VideoModal({
           }}
         />
       ) : (
-        <div className={classes.player}>
-          <div
-            className={classes.frame}
-            style={{ aspectRatio: clip.aspectRatio }}
-          >
+        <div ref={shell} className={classes.player} style={proportions}>
+          <div className={classes.frame}>
             <video
               aria-label={title}
               ref={video}
@@ -146,15 +163,15 @@ export default function VideoModal({
             />
             {waiting && (
               <span role="status" className={classes.waiting}>
-                {polish ? "Ładowanie filmu…" : "Loading video…"}
+                {ui.videoLoading}
               </span>
             )}
           </div>
-          <div className={classes.controls}>
+          <div ref={bar} className={classes.controls}>
             <div className={classes.buttons}>
               <button
                 type="button"
-                aria-label={polish ? "Cofnij o 10 sekund" : "Back 10 seconds"}
+                aria-label={ui.back10}
                 onClick={() => skip(-10)}
               >
                 <img src={backwardIcon} alt="" />
@@ -162,6 +179,7 @@ export default function VideoModal({
               <button
                 type="button"
                 ref={playButton}
+                className={classes.play}
                 aria-label={playLabel}
                 onClick={togglePlayback}
               >
@@ -169,9 +187,7 @@ export default function VideoModal({
               </button>
               <button
                 type="button"
-                aria-label={
-                  polish ? "Przewiń o 10 sekund" : "Forward 10 seconds"
-                }
+                aria-label={ui.forward10}
                 onClick={() => skip(10)}
               >
                 <img src={forwardIcon} alt="" />
@@ -185,12 +201,27 @@ export default function VideoModal({
                 max={duration}
                 step={0.1}
                 value={time}
-                aria-label={polish ? "Pozycja filmu" : "Video position"}
+                style={progress}
+                aria-label={ui.videoPosition}
                 aria-valuetext={formatTime(time)}
                 onChange={(event) => seek(event.currentTarget.valueAsNumber)}
               />
               <span>{formatTime(duration)}</span>
             </div>
+            {fullscreen.available && (
+              <button
+                type="button"
+                className={classes.fullscreen}
+                aria-label={fullscreenLabel}
+                aria-keyshortcuts="F"
+                onClick={(event) => {
+                  event.currentTarget.focus({ preventScroll: true });
+                  fullscreen.toggle();
+                }}
+              >
+                <span />
+              </button>
+            )}
           </div>
         </div>
       )}

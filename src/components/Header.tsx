@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef } from "react";
+import INTERFACE_CONTENT from "../../data/interfaceContent";
 import { Link, NavLink } from "react-router-dom";
 import NAVIGATION_CONTENT from "../../data/navigationContent";
 import { navigationPages, paths } from "../paths";
@@ -74,7 +75,7 @@ export default function Header({ isOpen, setIsOpen }: HeaderProps) {
         className={classes.language}
         onClick={toggleLanguage}
         lang={content.languageSwitch.toLowerCase()}
-        aria-label={language === "PL" ? "EN – English" : "PL – Polski"}
+        aria-label={INTERFACE_CONTENT[language].switchLanguage}
       >
         {content.languageSwitch}
       </button>
@@ -84,7 +85,7 @@ export default function Header({ isOpen, setIsOpen }: HeaderProps) {
         ref={toggle}
         aria-expanded={isOpen}
         aria-controls="navigation"
-        aria-label={language === "PL" ? "Menu główne" : "Main menu"}
+        aria-label={INTERFACE_CONTENT[language].mainMenu}
         onClick={() => setIsOpen(!isOpen)}
       >
         <img src={isOpen ? closeMenuIcon : menu} alt="" />

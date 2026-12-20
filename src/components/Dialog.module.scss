@@ -1,12 +1,18 @@
+@use "../control";
+
 .dialog {
   --inset: clamp(8px, 2vmin, 1.5rem);
   --top: max(var(--inset), env(safe-area-inset-top));
+  --right: max(var(--inset), env(safe-area-inset-right));
   --bottom: max(var(--inset), env(safe-area-inset-bottom));
+  --left: max(var(--inset), env(safe-area-inset-left));
   --control-size: clamp(44px, 2.75rem, 52px);
+  --control-ring: clamp(36px, 2.25rem, 44px);
   --gap: min(0.5rem, 10px);
   --available: calc(
     100dvh - var(--top) - var(--bottom) - var(--control-size) - var(--gap)
   );
+  --available-width: calc(100vw - var(--left) - var(--right));
   position: fixed;
   inset: 0;
   width: 100%;
@@ -14,12 +20,13 @@
   height: 100dvh;
   max-height: none;
   border: none;
-  padding: var(--top) max(var(--inset), env(safe-area-inset-right))
-    var(--bottom) max(var(--inset), env(safe-area-inset-left));
+  padding: var(--top) var(--right) var(--bottom) var(--left);
   background: transparent;
   color: #fff;
   overscroll-behavior: contain;
 
+  // The first row keeps room for the close button above a frame that fills
+  // the second one.
   &[open] {
     display: grid;
     grid-template-rows: var(--control-size) minmax(0, 1fr);
@@ -33,7 +40,7 @@
   }
 }
 
-:global(#modal-reference) .dialog::backdrop {
+.dim::backdrop {
   animation: dimPage 220ms ease-out;
 }
 
@@ -43,20 +50,20 @@
   }
 }
 
-.close {
-  grid-area: 1 / 1;
-  justify-self: end;
-  width: var(--control-size);
-  height: var(--control-size);
-  border-radius: 50%;
-  background: var(--blue);
-  display: grid;
-  place-items: center;
+// The photo, film or letter on show. It takes the size of what it holds.
+.stage {
+  grid-row: 2;
+  position: relative;
+  min-width: 0;
+}
 
-  img {
-    width: 100%;
-    filter: brightness(0) invert(1);
-  }
+// The close button sits on the top right corner of the frame it closes. Its
+// ring lines up with the edge of the frame.
+.close {
+  @include control.ring(0.72);
+  position: absolute;
+  right: calc((var(--control-ring) - var(--control-size)) / 2);
+  bottom: calc(100% + var(--gap));
 }
 
 :global(html):has(.dialog[open]) {

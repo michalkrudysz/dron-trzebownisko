@@ -1,4 +1,5 @@
 import { productions, productionTitle } from "../../data/portfolioContent";
+import INTERFACE_CONTENT from "../../data/interfaceContent";
 import { useLanguage } from "../store/language/languageContext";
 import { typeset } from "../utils/typography";
 import VideoPreview from "./VideoPreview";
@@ -16,7 +17,7 @@ export default function FilmProductions() {
             <h3>{typeset(video.title[language])}</h3>
             <p>{typeset(video.description[language])}</p>
             <p className={classes.year}>
-              {language === "PL" ? "Rok produkcji" : "Year of production"}
+              {INTERFACE_CONTENT[language].yearOfProduction}
               :&nbsp;
               {video.year}
             </p>

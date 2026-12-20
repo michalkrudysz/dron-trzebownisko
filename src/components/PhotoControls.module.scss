@@ -1,3 +1,4 @@
+@use "../control";
 @use "../media";
 
 .controls {
@@ -14,60 +15,51 @@
     text-align: center;
   }
 
-  button {
-    display: grid;
-    place-items: center;
-    width: var(--control-size, clamp(44px, 2.875rem, 56px));
-    aspect-ratio: 1;
-    border-radius: 50%;
-    transition:
-      background-color 180ms ease,
-      border-color 180ms ease;
-
-    &:hover {
-      background: var(--panel);
-    }
-  }
-
-  img {
-    display: block;
-    width: 57%;
-  }
-
   &[data-placement="carousel"] {
     margin-top: 0.625rem;
 
     button {
+      display: grid;
+      place-items: center;
+      width: clamp(44px, 2.875rem, 56px);
+      aspect-ratio: 1;
+      border-radius: 50%;
       scroll-margin-block: 0.5rem;
+      transition: background-color 180ms ease;
+
+      &:hover {
+        background: var(--panel);
+      }
+    }
+
+    img {
+      display: block;
+      width: 57%;
     }
   }
 
   &[data-placement="dialog"] {
     margin-top: var(--gap);
-    color: #e5f1ff;
-    font-weight: 600;
-    gap: clamp(16px, 6vw, 32px);
+    gap: clamp(12px, 5vw, 28px);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
 
     button {
-      background: var(--panel);
-      border: 1px solid var(--blue);
-
-      &:is(:hover, :focus-visible, :active) {
-        background: var(--blue);
-
-        img {
-          filter: brightness(0) invert(1);
-        }
-      }
+      @include control.ring(0.54);
     }
 
     @include media.gallerySides {
       display: contents;
 
+      // The count shares the line of the close button above the frame.
       span {
         position: absolute;
         bottom: calc(100% + var(--gap));
         left: 50%;
+        display: grid;
+        place-items: center;
+        height: var(--control-size);
         translate: -50% 0;
       }
 

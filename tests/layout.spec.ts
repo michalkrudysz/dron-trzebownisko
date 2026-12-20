@@ -1,17 +1,14 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { bounds } from "./bounds.ts";
+import { holdRequests } from "./holdRequests.ts";
+import { expectNoOverflow } from "./expectNoOverflow.ts";
 
-async function bounds(locator: Locator) {
-  const box = await locator.boundingBox();
-  if (!box) throw new Error(`Missing layout box for ${locator.toString()}`);
-  return box;
-}
-
-async function expectNoOverflow(page: Page) {
-  const overflow = await page.evaluate(() => {
-    const { scrollWidth, clientWidth } = document.documentElement;
-    return scrollWidth - clientWidth;
+// The ring drawn inside a round control, which is smaller than its tap area.
+function ring(control: Locator) {
+  return control.evaluate((element) => {
+    const style = getComputedStyle(element, "::before");
+    return { width: parseFloat(style.width), fill: style.backgroundColor };
   });
-  expect(overflow).toBeLessThanOrEqual(1);
 }
 
 // The names in view once the queue has stepped a number of times.
@@ -295,7 +292,15 @@ test("keeps the document and its close button inside the viewport", async ({
   await expect(reference).toBeFocused();
   await reference.click();
   const documentLink = dialog.getByRole("link", { name: /Otwórz dokument/ });
-  await expect(documentLink).toHaveAttribute("href", /waran-reference/);
+  // The dialog shows a WebP sized for the screen and links to the original.
+  await expect(documentLink).toHaveAttribute(
+    "href",
+    /waran-reference-.{8}\.jpg$/
+  );
+  await expect(documentLink.getByRole("img")).toHaveAttribute(
+    "src",
+    /waran-reference-.{8}\.webp$/
+  );
   await expect(documentLink).toHaveAttribute("target", "_blank");
   await expect(dialog).toHaveText("");
   await page.setViewportSize({ width: 320, height: 480 });
@@ -310,6 +315,66 @@ test("keeps the document and its close button inside the viewport", async ({
   await expect(dialog).toHaveCount(0);
 });
 
+test("keeps the close button on the top right corner of each frame", async ({
+  page,
+}) => {
+  const dialog = page.getByRole("dialog");
+  const close = dialog.getByRole("button", { name: "Zamknij" });
+  const sizes = [
+    [1440, 900],
+    [1280, 650],
+    [390, 844],
+    [844, 390],
+  ] satisfies [number, number][];
+
+  // The ring is drawn smaller than the button. Its edge meets the edge of the
+  // frame, and the button rests just above the frame.
+  async function expectOnCorner(frame: Locator) {
+    for (const [width, height] of sizes) {
+      await page.setViewportSize({ width, height });
+      const [button, box, drawn] = await Promise.all([
+        bounds(close),
+        bounds(frame),
+        ring(close),
+      ]);
+      expect(drawn.width).toBeLessThan(button.width);
+      const edge = button.x + button.width - (button.width - drawn.width) / 2;
+      expect(Math.abs(edge - (box.x + box.width))).toBeLessThanOrEqual(1);
+      const lift = box.y - (button.y + button.height);
+      expect(lift).toBeGreaterThanOrEqual(0);
+      expect(lift).toBeLessThanOrEqual(12);
+    }
+  }
+
+  await page.goto("/portfolio");
+  await page
+    .locator("main section")
+    .first()
+    .locator("button[aria-haspopup=dialog]")
+    .click();
+  await expectOnCorner(dialog.locator("figure"));
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Odtwórz Film korporacyjny" }).click();
+  await expectOnCorner(dialog.locator("video"));
+  await page.keyboard.press("Escape");
+
+  // The letter holds its frame while the scan loads, so the button stays put.
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/references");
+  const scan = await holdRequests(page, /waran-reference[^/]*\.webp$/);
+  await page.getByRole("button", { name: /Waran Regały/ }).click();
+  await scan.requested;
+  await expect(dialog.getByRole("status")).toBeVisible();
+  const waiting = await bounds(close);
+  scan.release();
+  const letter = dialog.getByRole("link");
+  await expect(letter).toBeVisible();
+  const shown = await bounds(close);
+  expect(Math.abs(shown.x - waiting.x)).toBeLessThanOrEqual(1);
+  expect(Math.abs(shown.y - waiting.y)).toBeLessThanOrEqual(1);
+  await expectOnCorner(letter);
+});
+
 test("loads reference scans on demand and respects reduced motion", async ({
   page,
 }) => {
@@ -319,7 +384,7 @@ test("loads reference scans on demand and respects reduced motion", async ({
   page.on("request", (request) => {
     if (
       request.url().includes("-reference") &&
-      request.url().endsWith(".jpg")
+      /\.(?:webp|jpg)$/.test(request.url())
     ) {
       scans.push(request.url());
     }
@@ -693,6 +758,39 @@ test("fits the player into narrow and short windows with double-size text", asyn
   }
 });
 
+test("shapes the player to its film and keeps the controls on one row", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 650 });
+  await page.goto("/portfolio");
+  const dialog = page.getByRole("dialog");
+  for (const [clip, proportions] of [
+    ["Film korporacyjny", 16 / 9],
+    ["Marzena i Szczepan", 64 / 27],
+  ] satisfies [string, number][]) {
+    await page.getByRole("button", { name: `Odtwórz ${clip}` }).click();
+    const film = await bounds(dialog.locator("video"));
+    expect(film.width / film.height).toBeCloseTo(proportions, 1);
+    await expect(dialog.locator("video")).toBeInViewport({ ratio: 1 });
+
+    // Only playing keeps a solid button. Back and forward are drawn as rings
+    // on the same line as the timeline.
+    const slider = await bounds(dialog.getByRole("slider"));
+    const middle = slider.y + slider.height / 2;
+    const play = dialog.getByRole("button", { name: /^(Pauza|Odtwórz)$/ });
+    const back = dialog.getByRole("button", { name: "Cofnij o 10 sekund" });
+    for (const button of [back, play]) {
+      const box = await bounds(button);
+      expect(Math.abs(box.y + box.height / 2 - middle)).toBeLessThanOrEqual(1);
+      expect(box.width).toBeGreaterThanOrEqual(44);
+    }
+    const [quiet, solid] = await Promise.all([ring(back), ring(play)]);
+    expect(quiet.width).toBeLessThan(solid.width);
+    expect(quiet.fill).not.toBe(solid.fill);
+    await page.keyboard.press("Escape");
+  }
+});
+
 test("keeps quiz controls and scores reachable in short and narrow viewports", async ({
   page,
 }) => {
@@ -733,7 +831,7 @@ test("keeps quiz controls and scores reachable in short and narrow viewports", a
   }
 });
 
-test("loads small previews and opens the original only on request", async ({
+test("loads small previews and opens the full frame only on request", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -763,7 +861,19 @@ test("loads small previews and opens the original only on request", async ({
     const preview = page.locator("main button[aria-haspopup=dialog]").first();
     const { original, selected } = await expectPreview(preview.locator("img"));
     const image = page.getByRole("dialog").locator("figure img");
-    await page.route(original, (route) => route.abort(), { times: 1 });
+    // Every frame of this photo except the cached preview: the full WebP and
+    // the original PNG.
+    // Built files end in a dash and an eight-character hash.
+    const stem = new URL(original).pathname.replace(/-.{8}\.png$/, "");
+    const name = new RegExp(`^[^?]*${stem}-.{8}\\.(?:webp|png)$`);
+    const unavailable = (types: RegExp) =>
+      page.route(name, (route) =>
+        route.request().url() !== selected && types.test(route.request().url())
+          ? route.abort()
+          : route.fallback()
+      );
+
+    await unavailable(/\.(?:webp|png)$/);
     await preview.click();
     await expect(image).toHaveJSProperty("currentSrc", selected);
     await expect
@@ -775,12 +885,27 @@ test("loads small previews and opens the original only on request", async ({
       .toBeGreaterThan(0);
     const fallback = await bounds(image);
     await page.keyboard.press("Escape");
+    await page.unroute(name);
 
+    // Without the WebP the viewer still shows the original.
+    await unavailable(/\.webp$/);
     await preview.click();
     await expect(image).toHaveJSProperty("currentSrc", original);
     await expect(image).toHaveJSProperty("naturalWidth", 1920);
     expect(await bounds(image)).toEqual(fallback);
-    expect(requests.has(original)).toBe(true);
+    await page.keyboard.press("Escape");
+    await page.unroute(name);
+
+    requests.clear();
+    await preview.click();
+    await expect(image).toHaveJSProperty("naturalWidth", 1920);
+    const full = await image.evaluate((img) =>
+      img instanceof HTMLImageElement ? img.currentSrc : ""
+    );
+    expect(full).toMatch(/\.webp$/);
+    expect(requests.has(full)).toBe(true);
+    expect(requests.has(original)).toBe(false);
+    expect(await bounds(image)).toEqual(fallback);
     await page.keyboard.press("Escape");
   }
 });
@@ -792,12 +917,13 @@ test("allows a failed reference scan to be retried without leaving the dialog", 
   await page.goto("/references");
   const dialog = page.getByRole("dialog");
   await page.route(
-    /-reference[^/]*\.jpg$/,
+    /-reference[^/]*\.(?:webp|jpg)$/,
     async (route) => {
       await expect(dialog.getByRole("status")).toHaveText("Ładowanie skanu…");
       await route.abort();
     },
-    { times: 2 }
+    // The WebP and then the original fail, on the first visit and one retry.
+    { times: 4 }
   );
   const card = page.getByRole("button", { name: /Waran Regały/ });
   await card.click();
@@ -908,7 +1034,7 @@ test("brings references in from above once the scan is ready", async ({
   expect(delays[1]).toBeGreaterThan(delays[0] ?? 0);
 
   const dialog = page.getByRole("dialog");
-  await page.route(/waran-reference.*\.jpg$/, async (route) => {
+  await page.route(/waran-reference.*\.webp$/, async (route) => {
     await expect(dialog.getByRole("status")).toBeVisible();
     await expect(dialog.getByRole("link")).toHaveCount(0);
     await route.continue();

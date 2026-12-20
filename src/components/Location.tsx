@@ -1,4 +1,5 @@
 import type { Photo } from "../../data/photos";
+import INTERFACE_CONTENT from "../../data/interfaceContent";
 import type { MunicipalityLocation } from "../../data/municipalityOfTrzebownisko";
 import { useLanguage } from "../store/language/languageContext";
 import { typeset } from "../utils/typography";
@@ -25,7 +26,7 @@ export default function Location({
         </div>
       </div>
       <h3 className={classes.materials}>
-        {language === "PL" ? "Dostępne materiały" : "Available materials"}
+        {INTERFACE_CONTENT[language].availableMaterials}
       </h3>
       <PhotoGrid photos={location.materials} gallery={gallery} />
     </section>
