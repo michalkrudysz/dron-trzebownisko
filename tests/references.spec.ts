@@ -1,4 +1,5 @@
-import { expect, test, type Locator, type Page } from "@playwright/test";
+import { expect, test, type Locator } from "@playwright/test";
+import { expectNoOverflow } from "./expectNoOverflow.ts";
 
 async function bounds(locator: Locator) {
   await expect(locator).toBeVisible();
@@ -7,14 +8,6 @@ async function bounds(locator: Locator) {
     const { x, y, width, height } = element.getBoundingClientRect();
     return { x, y, width, height };
   });
-}
-
-async function expectNoOverflow(page: Page) {
-  const overflow = await page.evaluate(() => {
-    const { scrollWidth, clientWidth } = document.documentElement;
-    return scrollWidth - clientWidth;
-  });
-  expect(overflow).toBeLessThanOrEqual(1);
 }
 
 function lock(row: Locator) {

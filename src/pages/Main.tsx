@@ -16,9 +16,9 @@ function Page({ hasShownPage }: { hasShownPage: { current: boolean } }) {
   const section =
     navigationPages.find((name) => matchPath(paths[name], pathname)) ?? "quiz";
   const [menuOpen, setMenuOpen] = useState(false);
-  const [status, setStatus] = useState<"loading" | "ready" | "failed">(
-    "loading"
-  );
+  const [status, setStatus] = useState<
+    Exclude<PageStatus, "menu"> | "failed"
+  >("loading");
   const main = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {

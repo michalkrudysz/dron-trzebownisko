@@ -1,3 +1,6 @@
+// Width at which the home page and footer switch to their wide layout.
+$wide: 61rem;
+
 @mixin phone {
   @media (width <= 38rem), (height <= 30rem) and (width <= 60rem) {
     @content;

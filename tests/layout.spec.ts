@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { holdRequests } from "./holdRequests.ts";
+import { expectNoOverflow } from "./expectNoOverflow.ts";
 
 async function bounds(locator: Locator) {
   const box = await locator.boundingBox();
@@ -13,14 +14,6 @@ function ring(control: Locator) {
     const style = getComputedStyle(element, "::before");
     return { width: parseFloat(style.width), fill: style.backgroundColor };
   });
-}
-
-async function expectNoOverflow(page: Page) {
-  const overflow = await page.evaluate(() => {
-    const { scrollWidth, clientWidth } = document.documentElement;
-    return scrollWidth - clientWidth;
-  });
-  expect(overflow).toBeLessThanOrEqual(1);
 }
 
 // The names in view once the queue has stepped a number of times.

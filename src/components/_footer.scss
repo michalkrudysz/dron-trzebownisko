@@ -35,7 +35,7 @@
   }
 }
 
-@container (width > 61rem) {
+@container (width > #{media.$wide}) {
   @media (height <= 44rem) {
     .site-footer {
       padding-block: 0.5rem max(0.75rem, env(safe-area-inset-bottom));

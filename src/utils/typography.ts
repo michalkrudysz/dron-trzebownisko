@@ -9,7 +9,19 @@ const measure =
 const dayAndMonth =
   /(\d)\s+(?=(?:stycznia|lutego|marca|kwietnia|maja|czerwca|lipca|sierpnia|września|października|listopada|grudnia|January|February|March|April|May|June|July|August|September|October|November|December)(?!\p{L}))/gu;
 
+// The same copy is typeset again on every render, so keep each result.
+const typesetResults = new Map<string, string>();
+
 export function typeset(text: string) {
+  let result = typesetResults.get(text);
+  if (result === undefined) {
+    result = join(text);
+    typesetResults.set(text, result);
+  }
+  return result;
+}
+
+function join(text: string) {
   return text
     .replace(shortWord, "$1\u00a0")
     .replace(historicalPeriod, "$1\u00a0")
