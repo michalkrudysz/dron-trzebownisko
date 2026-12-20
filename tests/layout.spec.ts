@@ -1,12 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { bounds } from "./bounds.ts";
 import { holdRequests } from "./holdRequests.ts";
 import { expectNoOverflow } from "./expectNoOverflow.ts";
-
-async function bounds(locator: Locator) {
-  const box = await locator.boundingBox();
-  if (!box) throw new Error(`Missing layout box for ${locator.toString()}`);
-  return box;
-}
 
 // The ring drawn inside a round control, which is smaller than its tap area.
 function ring(control: Locator) {
