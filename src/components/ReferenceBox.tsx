@@ -4,7 +4,6 @@ import { useLanguage } from "../store/language/languageContext";
 import { typeset } from "../utils/typography";
 import Dialog from "./Dialog";
 import MediaError from "./MediaError";
-import dialogStyles from "./Dialog.module.scss";
 import classes from "./ReferenceBox.module.scss";
 
 type ScanState = "closed" | "loading" | "ready" | "failed";
@@ -63,55 +62,57 @@ export default function ReferenceBox({
             setScan("closed");
           }}
         >
-          <a
-            hidden={scan !== "ready"}
-            ref={(link) => {
-              if (link && scan === "ready" && focusAfterRetry.current) {
-                focusAfterRetry.current = false;
-                link.focus();
-              }
-            }}
-            className={classes.document}
-            href={referenceImage}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={
-              polish
-                ? "Otwórz dokument w nowej karcie"
-                : "Open document in a new tab"
-            }
-          >
-            {scan !== "failed" && (
-              <img
-                src={referenceImage}
-                alt={
-                  polish
-                    ? `Skan referencji · ${companyName}`
-                    : `Reference letter · ${companyName}`
+          <div className={classes.sheet} data-state={scan}>
+            <a
+              hidden={scan !== "ready"}
+              ref={(link) => {
+                if (link && scan === "ready" && focusAfterRetry.current) {
+                  focusAfterRetry.current = false;
+                  link.focus();
                 }
-                onLoad={() => setScan("ready")}
-                onError={() => setScan("failed")}
+              }}
+              className={classes.document}
+              href={referenceImage}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={
+                polish
+                  ? "Otwórz dokument w nowej karcie"
+                  : "Open document in a new tab"
+              }
+            >
+              {scan !== "failed" && (
+                <img
+                  src={referenceImage}
+                  alt={
+                    polish
+                      ? `Skan referencji · ${companyName}`
+                      : `Reference letter · ${companyName}`
+                  }
+                  onLoad={() => setScan("ready")}
+                  onError={() => setScan("failed")}
+                />
+              )}
+            </a>
+            {scan === "loading" && (
+              <p role="status" className={classes.loading}>
+                {polish ? "Ładowanie skanu…" : "Loading scan…"}
+              </p>
+            )}
+            {scan === "failed" && (
+              <MediaError
+                message={
+                  polish
+                    ? "Nie udało się wczytać skanu."
+                    : "The scan could not be loaded."
+                }
+                onRetry={() => {
+                  focusAfterRetry.current = true;
+                  setScan("loading");
+                }}
               />
             )}
-          </a>
-          {scan === "loading" && (
-            <p role="status" className={dialogStyles.feedback}>
-              {polish ? "Ładowanie skanu…" : "Loading scan…"}
-            </p>
-          )}
-          {scan === "failed" && (
-            <MediaError
-              message={
-                polish
-                  ? "Nie udało się wczytać skanu."
-                  : "The scan could not be loaded."
-              }
-              onRetry={() => {
-                focusAfterRetry.current = true;
-                setScan("loading");
-              }}
-            />
-          )}
+          </div>
         </Dialog>
       )}
     </>

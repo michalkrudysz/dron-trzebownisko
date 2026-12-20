@@ -15,6 +15,7 @@ type DialogProps = {
   label: string;
   onDismiss: () => void;
   onKeyDown?: KeyboardEventHandler<HTMLDialogElement>;
+  className?: string | undefined;
   children: ReactNode;
 };
 
@@ -23,6 +24,7 @@ export default function Dialog({
   label,
   onDismiss,
   onKeyDown,
+  className,
   children,
 }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -51,15 +53,17 @@ export default function Dialog({
         if (event.target === event.currentTarget) onDismiss();
       }}
     >
-      <button
-        type="button"
-        className={classes.close}
-        onClick={onDismiss}
-        aria-label={language === "PL" ? "Zamknij" : "Close"}
-      >
-        <img src={closeIcon} alt="" />
-      </button>
-      {children}
+      <div className={[classes.stage, className].filter(Boolean).join(" ")}>
+        <button
+          type="button"
+          className={classes.close}
+          onClick={onDismiss}
+          aria-label={language === "PL" ? "Zamknij" : "Close"}
+        >
+          <img src={closeIcon} alt="" />
+        </button>
+        {children}
+      </div>
     </dialog>,
     getMountElement(mount)
   );

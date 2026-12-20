@@ -125,49 +125,48 @@ export default function PhotoModal({
     <Dialog
       mount="photo"
       label={title}
+      className={classes.viewer}
       onDismiss={() => onDismiss(index)}
       onKeyDown={onKeyDown}
     >
-      <div className={classes.viewer}>
-        {/* Each scroll container owns the momentum of its own touch gesture. */}
-        <figure
-          key={photo.src}
-          ref={figure}
-          className={classes.photo}
-          tabIndex={0}
-          aria-label={title}
-          {...swipe}
-        >
-          <ViewerImage
-            src={photo.src}
-            alt={title}
-            preview={fallback}
-            initial={index === startIndex}
-          />
-          <figcaption className={classes.caption}>
-            <h2>{typeset(title)}</h2>
-            <p className={classes.date}>
-              {typeset(
-                polish
-                  ? "Rok z archiwalnego podpisu"
-                  : "Year in the original caption"
-              )}{" "}
-              ·&nbsp;{photo.year}
-            </p>
-            <h3>{polish ? "Ciekawostka" : "Fun fact"}</h3>
-            <p>{typeset(photo.info[language])}</p>
-            {photo.sources.map((source) => (
-              <SourceLink key={source.url} source={source} />
-            ))}
-          </figcaption>
-        </figure>
-        <PhotoControls
-          placement="dialog"
-          count={photos.length}
-          index={index}
-          onMove={move}
+      {/* Each scroll container owns the momentum of its own touch gesture. */}
+      <figure
+        key={photo.src}
+        ref={figure}
+        className={classes.photo}
+        tabIndex={0}
+        aria-label={title}
+        {...swipe}
+      >
+        <ViewerImage
+          src={photo.src}
+          alt={title}
+          preview={fallback}
+          initial={index === startIndex}
         />
-      </div>
+        <figcaption className={classes.caption}>
+          <h2>{typeset(title)}</h2>
+          <p className={classes.date}>
+            {typeset(
+              polish
+                ? "Rok z archiwalnego podpisu"
+                : "Year in the original caption"
+            )}{" "}
+            ·&nbsp;{photo.year}
+          </p>
+          <h3>{polish ? "Ciekawostka" : "Fun fact"}</h3>
+          <p>{typeset(photo.info[language])}</p>
+          {photo.sources.map((source) => (
+            <SourceLink key={source.url} source={source} />
+          ))}
+        </figcaption>
+      </figure>
+      <PhotoControls
+        placement="dialog"
+        count={photos.length}
+        index={index}
+        onMove={move}
+      />
     </Dialog>
   );
 }

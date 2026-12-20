@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { holdRequests } from "./holdRequests.ts";
 
 async function bounds(locator: Locator) {
   const box = await locator.boundingBox();
@@ -308,6 +309,66 @@ test("keeps the document and its close button inside the viewport", async ({
     );
   await dialog.click({ position: { x: 4, y: 150 } });
   await expect(dialog).toHaveCount(0);
+});
+
+test("keeps the close button on the top right corner of each frame", async ({
+  page,
+}) => {
+  const dialog = page.getByRole("dialog");
+  const close = dialog.getByRole("button", { name: "Zamknij" });
+  const sizes = [
+    [1440, 900],
+    [1280, 650],
+    [390, 844],
+    [844, 390],
+  ] satisfies [number, number][];
+
+  // The ring is drawn smaller than the button. Its edge meets the edge of the
+  // frame, and the button rests just above the frame.
+  async function expectOnCorner(frame: Locator) {
+    for (const [width, height] of sizes) {
+      await page.setViewportSize({ width, height });
+      const button = await bounds(close);
+      const box = await bounds(frame);
+      const ring = await close.evaluate((element) =>
+        parseFloat(getComputedStyle(element, "::before").width)
+      );
+      expect(ring).toBeLessThan(button.width);
+      const edge = button.x + button.width - (button.width - ring) / 2;
+      expect(Math.abs(edge - (box.x + box.width))).toBeLessThanOrEqual(1);
+      const lift = box.y - (button.y + button.height);
+      expect(lift).toBeGreaterThanOrEqual(0);
+      expect(lift).toBeLessThanOrEqual(12);
+    }
+  }
+
+  await page.goto("/portfolio");
+  await page
+    .locator("main section")
+    .first()
+    .locator("button[aria-haspopup=dialog]")
+    .click();
+  await expectOnCorner(dialog.locator("figure"));
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Odtwórz Film korporacyjny" }).click();
+  await expectOnCorner(dialog.locator("video"));
+  await page.keyboard.press("Escape");
+
+  // The letter holds its frame while the scan loads, so the button stays put.
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/references");
+  const scan = await holdRequests(page, /waran-reference[^/]*\.jpg$/);
+  await page.getByRole("button", { name: /Waran Regały/ }).click();
+  await scan.requested;
+  await expect(dialog.getByRole("status")).toBeVisible();
+  const waiting = await bounds(close);
+  scan.release();
+  const letter = dialog.getByRole("link");
+  await expect(letter).toBeVisible();
+  const shown = await bounds(close);
+  expect(Math.abs(shown.x - waiting.x)).toBeLessThanOrEqual(1);
+  expect(Math.abs(shown.y - waiting.y)).toBeLessThanOrEqual(1);
+  await expectOnCorner(letter);
 });
 
 test("loads reference scans on demand and respects reduced motion", async ({

@@ -92,8 +92,24 @@
   }
 }
 
+// The frame has the shape of a scanned letter before the scan arrives, so the
+// close button on its corner never moves. The scans are 4816 pixels wide and
+// 6869 to 6891 tall, which leaves a pixel of paper to trim at most.
+.sheet {
+  display: grid;
+  place-items: center;
+  width: min(var(--available-width), calc(var(--available) * 4816 / 6891));
+  aspect-ratio: 4816 / 6891;
+
+  &[data-state="failed"] {
+    width: auto;
+    aspect-ratio: auto;
+  }
+}
+
 .document {
-  max-width: 100%;
+  width: 100%;
+  height: 100%;
   cursor: zoom-in;
   clip-path: inset(0 round 0.375rem);
 
@@ -104,8 +120,9 @@
 
   img {
     display: block;
-    max-width: 100%;
-    max-height: var(--available);
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
     animation: revealScan 520ms cubic-bezier(0.25, 0.46, 0.27, 1);
   }
 }
@@ -117,6 +134,34 @@
   }
   55% {
     opacity: 1;
+  }
+}
+
+// The viewfinder holds the place of the letter. A scan that arrives at once
+// never shows it.
+.loading {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+  color: var(--muted);
+  text-align: center;
+  animation: holdPlace 240ms ease-out 200ms backwards;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    @include reticle.corners;
+  }
+}
+
+@keyframes holdPlace {
+  from {
+    opacity: 0;
   }
 }
 
