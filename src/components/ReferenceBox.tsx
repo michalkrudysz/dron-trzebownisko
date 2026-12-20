@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import type { Reference } from "../../data/references";
 import { useLanguage } from "../store/language/languageContext";
+import { focusTrigger } from "../utils/focusTrigger";
 import { scanImage } from "../utils/scanSources";
 import { typeset } from "../utils/typography";
 import Dialog from "./Dialog";
@@ -34,7 +35,7 @@ export default function ReferenceBox({
         data-locked={locked || undefined}
         aria-haspopup="dialog"
         onClick={(event) => {
-          event.currentTarget.focus({ preventScroll: true });
+          focusTrigger(event);
           setScan("loading");
         }}
       >
@@ -55,7 +56,7 @@ export default function ReferenceBox({
       </button>
       {scan !== "closed" && (
         <Dialog
-          mount="modal-reference"
+          dim
           label={companyName}
           onDismiss={() => {
             focusAfterRetry.current = false;

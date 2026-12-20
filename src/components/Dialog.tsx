@@ -5,15 +5,15 @@ import {
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
-import { getMountElement, type DialogMount } from "../utils/getMountElement";
 import { leaveFullscreen } from "../utils/useFullscreen";
 import { useLanguage } from "../store/language/languageContext";
 import closeIcon from "../assets/close-reference.png";
 import classes from "./Dialog.module.scss";
 
 type DialogProps = {
-  mount: DialogMount;
   label: string;
+  // Fades the page in behind the dialog instead of dimming it at once.
+  dim?: boolean;
   onDismiss: () => void;
   onKeyDown?: KeyboardEventHandler<HTMLDialogElement>;
   className?: string | undefined;
@@ -21,8 +21,8 @@ type DialogProps = {
 };
 
 export default function Dialog({
-  mount,
   label,
+  dim = false,
   onDismiss,
   onKeyDown,
   className,
@@ -43,9 +43,17 @@ export default function Dialog({
   return createPortal(
     <dialog
       ref={ref}
-      className={classes.dialog}
+      className={[classes.dialog, dim && classes.dim].filter(Boolean).join(" ")}
       aria-label={label}
-      onKeyDown={onKeyDown}
+      // React passes events from a portal up to the components that opened
+      // it. The dialog keeps its keys and touches to itself.
+      onKeyDown={(event) => {
+        onKeyDown?.(event);
+        event.stopPropagation();
+      }}
+      onTouchStart={stop}
+      onTouchEnd={stop}
+      onTouchCancel={stop}
       onCancel={(event) => {
         event.preventDefault();
         // Escape leaves full screen first and closes the dialog the next time.
@@ -67,6 +75,10 @@ export default function Dialog({
         {children}
       </div>
     </dialog>,
-    getMountElement(mount)
+    document.body
   );
+}
+
+function stop(event: { stopPropagation: () => void }) {
+  event.stopPropagation();
 }

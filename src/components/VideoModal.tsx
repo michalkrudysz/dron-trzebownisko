@@ -132,7 +132,6 @@ export default function VideoModal({
 
   return (
     <Dialog
-      mount="video-modal"
       label={title}
       onDismiss={onDismiss}
       onKeyDown={onKeyDown}

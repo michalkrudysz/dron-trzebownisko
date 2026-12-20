@@ -40,7 +40,7 @@
   }
 }
 
-:global(#modal-reference) .dialog::backdrop {
+.dim::backdrop {
   animation: dimPage 220ms ease-out;
 }
 

@@ -124,7 +124,6 @@ export default function PhotoModal({
 
   return (
     <Dialog
-      mount="photo"
       label={title}
       className={classes.viewer}
       onDismiss={() => onDismiss(index)}

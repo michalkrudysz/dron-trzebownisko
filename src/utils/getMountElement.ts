@@ -1,7 +1,4 @@
-export type DialogMount = "photo" | "video-modal" | "modal-reference";
-type MountId = "root" | DialogMount;
-
-export function getMountElement(id: MountId) {
+export function getMountElement(id: "root") {
   const element = document.getElementById(id);
   if (!element) {
     throw new Error(`Missing mount element #${id}`);

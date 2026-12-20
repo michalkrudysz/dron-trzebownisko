@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import type { Photo } from "../../data/photos";
 import { useLanguage } from "../store/language/languageContext";
+import { focusTrigger } from "../utils/focusTrigger";
 import { previewImage, thumbnail } from "../utils/previewSources";
 import PhotoModal from "./PhotoModal";
 import classes from "./PhotoGrid.module.scss";
@@ -34,7 +35,7 @@ export function PhotoButton({
         className={classes.preview}
         aria-haspopup="dialog"
         onClick={(event) => {
-          event.currentTarget.focus({ preventScroll: true });
+          focusTrigger(event);
           setOpened({
             startIndex: gallery.indexOf(photo),
             preview: image.current?.currentSrc ?? "",

@@ -24,12 +24,12 @@ test("persists the selected language and opens reference documents", async ({
   await page.getByRole("link", { name: "References" }).click();
   await expect(page.locator("ul > li")).toHaveCount(8);
   await page.getByText("Waran Regały", { exact: true }).click();
-  const modal = page.locator("#modal-reference");
+  const modal = page.getByRole("dialog");
   await expect(
     modal.getByRole("img", { name: "Reference letter · Waran Regały" })
   ).toHaveAttribute("src", /waran-reference/);
   await modal.getByRole("button", { name: "Close" }).click();
-  await expect(modal).toBeEmpty();
+  await expect(modal).toHaveCount(0);
 });
 
 test("keeps the document title and description in sync with navigation and language", async ({
@@ -84,7 +84,7 @@ test("filters locations, opens a photo and resets the filter on navigation", asy
   await expect(locations).toHaveCount(1);
   await expect(locations.locator("ul > li")).toHaveCount(6);
   await locations.locator("ul > li").first().click();
-  const modal = page.locator("#photo");
+  const modal = page.getByRole("dialog");
   await expect(
     modal.getByAltText(/Terminal pasażerski lotniska Rzeszów-Jasionka/)
   ).toBeVisible();
@@ -168,11 +168,11 @@ test("wraps around the portfolio carousel and opens the selected photo", async (
   await page.getByRole("button", { name: "Następne zdjęcie" }).click();
   await expect(position).toHaveText("1 / 50");
   await first.click();
-  const modal = page.locator("#photo");
+  const modal = page.getByRole("dialog");
   await expect(modal).toContainText(firstTitle);
   await expect(modal).toContainText("2019");
   await modal.getByRole("button", { name: "Zamknij" }).click();
-  await expect(modal).toBeEmpty();
+  await expect(modal).toHaveCount(0);
 });
 
 test("plays, pauses, seeks and resumes a production", async ({ page }) => {
@@ -181,7 +181,7 @@ test("plays, pauses, seeks and resumes a production", async ({ page }) => {
     name: "Odtwórz Film korporacyjny",
   });
   await preview.click();
-  const modal = page.locator("#video-modal");
+  const modal = page.getByRole("dialog");
   const video = modal.locator("video");
   const currentTime = () =>
     video.evaluate((element) => {
@@ -215,12 +215,12 @@ test("plays, pauses, seeks and resumes a production", async ({ page }) => {
   await expect(video).toHaveJSProperty("paused", false);
   await expect.poll(currentTime).toBeLessThan(5);
   await modal.getByRole("button", { name: "Zamknij" }).click();
-  await expect(modal).toBeEmpty();
+  await expect(modal).toHaveCount(0);
   await expect(preview).toBeFocused();
   await page.keyboard.press("Space");
   await expect(video).toBeVisible();
   await page.keyboard.press("Escape");
-  await expect(modal).toBeEmpty();
+  await expect(modal).toHaveCount(0);
 });
 
 test("shows a film full screen and leaves full screen before closing it", async ({
