@@ -12,6 +12,20 @@ type ExploreCopy = {
   noOptions: string;
   allLocalities: string;
   locationDescription: string;
+  // Spoken by screen readers while the village search is in use.
+  search: {
+    results: (count: number) => string;
+    listGuidance: string;
+    inputGuidance: string;
+    selected: (name: string) => string;
+    cleared: string;
+    option: (
+      name: string,
+      selected: boolean,
+      position: number,
+      total: number
+    ) => string;
+  };
 };
 
 const EXPLORE_MUNICIPALITY_CONTENT = {
@@ -30,6 +44,16 @@ const EXPLORE_MUNICIPALITY_CONTENT = {
     allLocalities: "Wszystkie miejscowości",
     locationDescription:
       "(Kliknięcie na zdjęcie odsłoni więcej informacji o tym miejscu)",
+    search: {
+      results: (count) => `Liczba wyników to ${count}.`,
+      listGuidance:
+        "Przeglądaj strzałkami. Enter zatwierdza wybór, Escape zamyka listę.",
+      inputGuidance: "Wpisz nazwę miejscowości lub otwórz listę strzałką w dół.",
+      selected: (name) => `Wybrana miejscowość to ${name}.`,
+      cleared: "Wyczyszczono wybór miejscowości.",
+      option: (name, selected, position, total) =>
+        `${name}${selected ? ", zaznaczona" : ""}, ${position} z ${total}.`,
+    },
   },
   EN: {
     header: "Explore the Municipality",
@@ -45,6 +69,17 @@ const EXPLORE_MUNICIPALITY_CONTENT = {
     allLocalities: "All localities",
     locationDescription:
       "(Clicking on the picture will reveal more information about this place)",
+    search: {
+      results: (count) =>
+        `${count} result${count === 1 ? "" : "s"} available.`,
+      listGuidance:
+        "Use the arrow keys to browse. Enter selects, Escape closes the list.",
+      inputGuidance: "Type a village name or open the list with the down arrow.",
+      selected: (name) => `Selected village: ${name}.`,
+      cleared: "Village selection cleared.",
+      option: (name, selected, position, total) =>
+        `${name}${selected ? ", selected" : ""}, ${position} of ${total}.`,
+    },
   },
 } satisfies Localized<ExploreCopy>;
 

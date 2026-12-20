@@ -116,6 +116,42 @@ test("announces village search and keyboard guidance in the selected language", 
   await expect(log).not.toContainText("wyników");
 });
 
+test("browses the village search with the keyboard", async ({ page }) => {
+  await page.goto("/discover");
+  const input = page.getByRole("combobox");
+  const list = page.getByRole("listbox");
+  const active = async () => {
+    const id = await input.getAttribute("aria-activedescendant");
+    return id ? page.locator(`[id="${id}"]`).innerText() : null;
+  };
+  await input.focus();
+  await expect(list).toBeHidden();
+  await input.press("ArrowDown");
+  await expect(list).toBeVisible();
+  await expect(input).toHaveAttribute("aria-expanded", "true");
+  expect(await active()).toBe("Trzebownisko");
+  await input.press("ArrowUp");
+  expect(await active()).toBe("Stobierna");
+  await input.press("Home");
+  expect(await active()).toBe("Trzebownisko");
+  await input.press("Escape");
+  await expect(list).toBeHidden();
+  // Searching ignores case and Polish letters.
+  await input.fill("lukaw");
+  await expect(page.getByRole("option")).toHaveText(["Łukawiec"]);
+  await input.press("Tab");
+  await expect(page.getByRole("heading", { name: "Łukawiec" })).toBeVisible();
+  await expect(page.locator("ol > li")).toHaveCount(1);
+  await input.focus();
+  await input.press("ArrowDown");
+  await expect(page.getByRole("option", { name: "Łukawiec" })).toHaveAttribute(
+    "aria-selected",
+    "true"
+  );
+  await input.fill("zzz");
+  await expect(list).toHaveText("Brak opcji");
+});
+
 test("wraps around the portfolio carousel and opens the selected photo", async ({
   page,
 }) => {
