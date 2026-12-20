@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef } from "react";
+import INTERFACE_CONTENT from "../../data/interfaceContent";
 import { useLanguage } from "../store/language/languageContext";
 import classes from "./Dialog.module.scss";
 import linkStyles from "./NavLink.module.scss";
@@ -23,7 +24,7 @@ export default function MediaError({ message, onRetry }: MediaErrorProps) {
         className={linkStyles.primary}
         onClick={onRetry}
       >
-        {language === "PL" ? "Spróbuj ponownie" : "Try again"}
+        {INTERFACE_CONTENT[language].retry}
       </button>
     </div>
   );

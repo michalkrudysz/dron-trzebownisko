@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import INTERFACE_CONTENT from "../../data/interfaceContent";
 import type { Video } from "../../data/portfolioContent";
 import { useLanguage } from "../store/language/languageContext";
 import { focusTrigger } from "../utils/focusTrigger";
@@ -18,7 +19,7 @@ export default function VideoPreview({ video }: { video: Video }) {
         type="button"
         className={classes.preview}
         aria-haspopup="dialog"
-        aria-label={`${language === "PL" ? "Odtwórz" : "Play"} ${title}`}
+        aria-label={INTERFACE_CONTENT[language].playFilm(title)}
         onClick={(event) => {
           focusTrigger(event);
           setPoster(preview.current?.currentSrc ?? video.poster);

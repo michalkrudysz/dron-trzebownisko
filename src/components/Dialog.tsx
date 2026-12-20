@@ -4,6 +4,7 @@ import {
   type KeyboardEventHandler,
   type ReactNode,
 } from "react";
+import INTERFACE_CONTENT from "../../data/interfaceContent";
 import { createPortal } from "react-dom";
 import { leaveFullscreen } from "../utils/useFullscreen";
 import { useLanguage } from "../store/language/languageContext";
@@ -68,7 +69,7 @@ export default function Dialog({
           type="button"
           className={classes.close}
           onClick={onDismiss}
-          aria-label={language === "PL" ? "Zamknij" : "Close"}
+          aria-label={INTERFACE_CONTENT[language].close}
         >
           <img src={closeIcon} alt="" />
         </button>

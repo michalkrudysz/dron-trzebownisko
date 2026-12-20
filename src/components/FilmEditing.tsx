@@ -1,4 +1,5 @@
 import { editingClips, editingCopy } from "../../data/portfolioContent";
+import INTERFACE_CONTENT from "../../data/interfaceContent";
 import { useLanguage } from "../store/language/languageContext";
 import { typeset } from "../utils/typography";
 import { previewImage } from "../utils/previewSources";
@@ -18,11 +19,7 @@ export default function FilmEditing() {
           className={classes.timeline}
           width="1919"
           height="1008"
-          alt={
-            language === "PL"
-              ? "Oś czasu montażu w Adobe Premiere Pro"
-              : "Editing timeline in Adobe Premiere Pro"
-          }
+          alt={INTERFACE_CONTENT[language].editingTimeline}
           {...previewImage(timeline, "(min-width: 58rem) 44vw, 94vw")}
         />
         <div>

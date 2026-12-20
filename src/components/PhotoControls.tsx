@@ -1,4 +1,5 @@
 import type { MouseEvent } from "react";
+import INTERFACE_CONTENT from "../../data/interfaceContent";
 import leftArrow from "../assets/left-arrow.png";
 import rightArrow from "../assets/right-arrow.png";
 import { useLanguage } from "../store/language/languageContext";
@@ -38,7 +39,7 @@ export default function PhotoControls({
     >
       <button
         type="button"
-        aria-label={language === "PL" ? "Poprzednie zdjęcie" : "Previous photo"}
+        aria-label={INTERFACE_CONTENT[language].previousPhoto}
         onClick={move(-1)}
       >
         <img src={leftArrow} alt="" draggable={false} />
@@ -48,7 +49,7 @@ export default function PhotoControls({
       </span>
       <button
         type="button"
-        aria-label={language === "PL" ? "Następne zdjęcie" : "Next photo"}
+        aria-label={INTERFACE_CONTENT[language].nextPhoto}
         onClick={move(1)}
       >
         <img src={rightArrow} alt="" draggable={false} />

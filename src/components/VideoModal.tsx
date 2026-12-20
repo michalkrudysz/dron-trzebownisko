@@ -7,6 +7,7 @@ import {
   type CSSProperties,
   type KeyboardEvent,
 } from "react";
+import INTERFACE_CONTENT from "../../data/interfaceContent";
 import { useLanguage } from "../store/language/languageContext";
 import { useFullscreen } from "../utils/useFullscreen";
 import { useIdle } from "../utils/useIdle";
@@ -44,7 +45,7 @@ export default function VideoModal({
   onDismiss,
 }: VideoModalProps) {
   const { language } = useLanguage();
-  const polish = language === "PL";
+  const ui = INTERFACE_CONTENT[language];
   const shell = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
@@ -113,20 +114,8 @@ export default function VideoModal({
     fullscreen.toggle();
   }
 
-  const playLabel = playing
-    ? polish
-      ? "Pauza"
-      : "Pause"
-    : polish
-      ? "Odtwórz"
-      : "Play";
-  const fullscreenLabel = fullscreen.active
-    ? polish
-      ? "Wyjdź z pełnego ekranu"
-      : "Exit full screen"
-    : polish
-      ? "Pełny ekran"
-      : "Full screen";
+  const playLabel = playing ? ui.pause : ui.play;
+  const fullscreenLabel = fullscreen.active ? ui.exitFullScreen : ui.fullScreen;
   const proportions: PlayerStyle = { "--ratio": clip.aspectRatio };
   const progress: TimelineStyle = { "--played": duration ? time / duration : 0 };
 
@@ -138,11 +127,7 @@ export default function VideoModal({
     >
       {failed ? (
         <MediaError
-          message={
-            polish
-              ? "Nie udało się wczytać filmu."
-              : "The video could not be loaded."
-          }
+          message={ui.videoFailed}
           onRetry={() => {
             setDuration(0);
             setTime(0);
@@ -178,7 +163,7 @@ export default function VideoModal({
             />
             {waiting && (
               <span role="status" className={classes.waiting}>
-                {polish ? "Ładowanie filmu…" : "Loading video…"}
+                {ui.videoLoading}
               </span>
             )}
           </div>
@@ -186,7 +171,7 @@ export default function VideoModal({
             <div className={classes.buttons}>
               <button
                 type="button"
-                aria-label={polish ? "Cofnij o 10 sekund" : "Back 10 seconds"}
+                aria-label={ui.back10}
                 onClick={() => skip(-10)}
               >
                 <img src={backwardIcon} alt="" />
@@ -202,9 +187,7 @@ export default function VideoModal({
               </button>
               <button
                 type="button"
-                aria-label={
-                  polish ? "Przewiń o 10 sekund" : "Forward 10 seconds"
-                }
+                aria-label={ui.forward10}
                 onClick={() => skip(10)}
               >
                 <img src={forwardIcon} alt="" />
@@ -219,7 +202,7 @@ export default function VideoModal({
                 step={0.1}
                 value={time}
                 style={progress}
-                aria-label={polish ? "Pozycja filmu" : "Video position"}
+                aria-label={ui.videoPosition}
                 aria-valuetext={formatTime(time)}
                 onChange={(event) => seek(event.currentTarget.valueAsNumber)}
               />

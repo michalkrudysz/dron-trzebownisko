@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react";
+import INTERFACE_CONTENT from "../../data/interfaceContent";
 import { fullImage, thumbnail } from "../utils/previewSources";
 import { usePhotoNavigation } from "../utils/usePhotoNavigation";
 import PhotoControls from "./PhotoControls";
@@ -79,7 +80,7 @@ function ViewerImage({ src, alt, preview, initial }: ViewerImageProps) {
           setFailed(false);
         }}
       >
-        {language === "PL" ? "Wczytaj zdjęcie ponownie" : "Reload photo"}
+        {INTERFACE_CONTENT[language].reloadPhoto}
       </button>
     );
   }
@@ -120,7 +121,7 @@ export default function PhotoModal({
   const fallback =
     index === startIndex && preview ? preview : thumbnail(photo.src);
   const title = photo.alt[language];
-  const polish = language === "PL";
+  const ui = INTERFACE_CONTENT[language];
 
   return (
     <Dialog
@@ -147,14 +148,10 @@ export default function PhotoModal({
         <figcaption className={classes.caption}>
           <h2>{typeset(title)}</h2>
           <p className={classes.date}>
-            {typeset(
-              polish
-                ? "Rok z archiwalnego podpisu"
-                : "Year in the original caption"
-            )}{" "}
+            {typeset(ui.captionYear)}{" "}
             ·&nbsp;{photo.year}
           </p>
-          <h3>{polish ? "Ciekawostka" : "Fun fact"}</h3>
+          <h3>{ui.funFact}</h3>
           <p>{typeset(photo.info[language])}</p>
           {photo.sources.map((source) => (
             <SourceLink key={source.url} source={source} />

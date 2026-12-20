@@ -1,4 +1,5 @@
 import { introduction } from "../../data/portfolioContent";
+import INTERFACE_CONTENT from "../../data/interfaceContent";
 import { portfolioPhotos } from "../../data/portfolioPhotos";
 import PhotoCarousel from "../components/PhotoCarousel";
 import FilmEditing from "../components/FilmEditing";
@@ -49,7 +50,7 @@ export default function Portfolio() {
       <FilmEditing />
       <FilmProductions />
       <section>
-        <h2>{language === "PL" ? "Zdjęcia warte uwagi" : "Featured photos"}</h2>
+        <h2>{INTERFACE_CONTENT[language].featuredPhotos}</h2>
         <PhotoGrid photos={portfolioPhotos} />
       </section>
     </div>

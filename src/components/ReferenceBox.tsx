@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import INTERFACE_CONTENT from "../../data/interfaceContent";
 import type { Reference } from "../../data/references";
 import { useLanguage } from "../store/language/languageContext";
 import { focusTrigger } from "../utils/focusTrigger";
@@ -24,7 +25,7 @@ export default function ReferenceBox({
   const [scan, setScan] = useState<ScanState>("closed");
   const focusAfterRetry = useRef(false);
   const { language } = useLanguage();
-  const polish = language === "PL";
+  const ui = INTERFACE_CONTENT[language];
   const { companyName, logo, referenceImage, description } = reference;
 
   return (
@@ -49,7 +50,7 @@ export default function ReferenceBox({
           </span>
           {placement === "list" && (
             <span className={classes.action}>
-              {polish ? "Pokaż dokument" : "View the document"}
+              {ui.viewDocument}
             </span>
           )}
         </span>
@@ -65,11 +66,7 @@ export default function ReferenceBox({
         >
           {scan === "failed" ? (
             <MediaError
-              message={
-                polish
-                  ? "Nie udało się wczytać skanu."
-                  : "The scan could not be loaded."
-              }
+              message={ui.scanFailed}
               onRetry={() => {
                 focusAfterRetry.current = true;
                 setScan("loading");
@@ -89,19 +86,11 @@ export default function ReferenceBox({
                 href={referenceImage}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={
-                  polish
-                    ? "Otwórz dokument w nowej karcie"
-                    : "Open document in a new tab"
-                }
+                aria-label={ui.openDocument}
               >
                 <img
                   src={scanImage(referenceImage)}
-                  alt={
-                    polish
-                      ? `Skan referencji · ${companyName}`
-                      : `Reference letter · ${companyName}`
-                  }
+                  alt={ui.scan(companyName)}
                   onLoad={() => setScan("ready")}
                   onError={({ currentTarget }) => {
                     // Fall back to the original scan before giving up.
@@ -113,7 +102,7 @@ export default function ReferenceBox({
               </a>
               {scan === "loading" && (
                 <p role="status" className={classes.loading}>
-                  {polish ? "Ładowanie skanu…" : "Loading scan…"}
+                  {ui.scanLoading}
                 </p>
               )}
             </div>
