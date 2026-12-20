@@ -4,6 +4,7 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  type CSSProperties,
 } from "react";
 import { useLanguage } from "../store/language/languageContext";
 import type { Video } from "../../data/portfolioContent";
@@ -22,6 +23,11 @@ type VideoModalProps = {
   poster: string;
   onDismiss: () => void;
 };
+
+// The style sheet sizes the player from the film's proportions and draws the
+// played part of the timeline from the share of the film already shown.
+type PlayerStyle = CSSProperties & { "--ratio": string };
+type TimelineStyle = CSSProperties & { "--played": number };
 
 function formatTime(seconds: number) {
   const minutes = Math.floor(seconds / 60);
@@ -98,6 +104,8 @@ export default function VideoModal({
     : polish
       ? "Odtwórz"
       : "Play";
+  const proportions: PlayerStyle = { "--ratio": clip.aspectRatio };
+  const progress: TimelineStyle = { "--played": duration ? time / duration : 0 };
 
   return (
     <Dialog mount="video-modal" label={title} onDismiss={onDismiss}>
@@ -115,11 +123,8 @@ export default function VideoModal({
           }}
         />
       ) : (
-        <div className={classes.player}>
-          <div
-            className={classes.frame}
-            style={{ aspectRatio: clip.aspectRatio }}
-          >
+        <div className={classes.player} style={proportions}>
+          <div className={classes.frame}>
             <video
               aria-label={title}
               ref={video}
@@ -162,6 +167,7 @@ export default function VideoModal({
               <button
                 type="button"
                 ref={playButton}
+                className={classes.play}
                 aria-label={playLabel}
                 onClick={togglePlayback}
               >
@@ -185,6 +191,7 @@ export default function VideoModal({
                 max={duration}
                 step={0.1}
                 value={time}
+                style={progress}
                 aria-label={polish ? "Pozycja filmu" : "Video position"}
                 aria-valuetext={formatTime(time)}
                 onChange={(event) => seek(event.currentTarget.valueAsNumber)}

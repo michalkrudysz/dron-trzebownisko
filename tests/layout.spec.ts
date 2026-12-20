@@ -754,6 +754,43 @@ test("fits the player into narrow and short windows with double-size text", asyn
   }
 });
 
+test("shapes the player to its film and keeps the controls on one row", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 650 });
+  await page.goto("/portfolio");
+  const dialog = page.getByRole("dialog");
+  for (const [clip, proportions] of [
+    ["Film korporacyjny", 16 / 9],
+    ["Marzena i Szczepan", 64 / 27],
+  ] satisfies [string, number][]) {
+    await page.getByRole("button", { name: `Odtwórz ${clip}` }).click();
+    const film = await bounds(dialog.locator("video"));
+    expect(film.width / film.height).toBeCloseTo(proportions, 1);
+    await expect(dialog.locator("video")).toBeInViewport({ ratio: 1 });
+
+    // Only playing keeps a solid button. Back and forward are drawn as rings
+    // on the same line as the timeline.
+    const slider = await bounds(dialog.getByRole("slider"));
+    const middle = slider.y + slider.height / 2;
+    const play = dialog.getByRole("button", { name: /^(Pauza|Odtwórz)$/ });
+    const back = dialog.getByRole("button", { name: "Cofnij o 10 sekund" });
+    const ring = (button: Locator) =>
+      button.evaluate((element) => {
+        const style = getComputedStyle(element, "::before");
+        return { width: parseFloat(style.width), fill: style.backgroundColor };
+      });
+    for (const button of [back, play]) {
+      const box = await bounds(button);
+      expect(Math.abs(box.y + box.height / 2 - middle)).toBeLessThanOrEqual(1);
+      expect(box.width).toBeGreaterThanOrEqual(44);
+    }
+    expect((await ring(back)).width).toBeLessThan((await ring(play)).width);
+    expect((await ring(back)).fill).not.toBe((await ring(play)).fill);
+    await page.keyboard.press("Escape");
+  }
+});
+
 test("keeps quiz controls and scores reachable in short and narrow viewports", async ({
   page,
 }) => {
