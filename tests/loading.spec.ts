@@ -42,7 +42,7 @@ test("shows the loader before startup and waits for fonts and offscreen photos",
   await page.setViewportSize({ width: 390, height: 844 });
   const originals = watchOriginals(page);
   const script = await holdRequests(page, /\/index-[^/]+\.js$/);
-  const font = await holdRequests(page, /Barlow-Bold-.*\.ttf$/);
+  const font = await holdRequests(page, /Barlow-Bold-.*\.woff2$/);
   const last = await holdRequests(page, /zakrzowek-2019-2-.*\.webp$/);
   await page.goto("/portfolio", { waitUntil: "commit" });
   await script.requested;
@@ -76,7 +76,7 @@ test("shows the loader before startup and waits for fonts and offscreen photos",
 
 test("keeps the home page usable if the web fonts fail", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.route(/\.ttf$/, (route) => route.abort());
+  await page.route(/\.woff2$/, (route) => route.abort());
   await page.goto("/");
   await expectReady(page);
   expect(
