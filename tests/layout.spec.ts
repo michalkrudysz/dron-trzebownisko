@@ -297,7 +297,15 @@ test("keeps the document and its close button inside the viewport", async ({
   await expect(reference).toBeFocused();
   await reference.click();
   const documentLink = dialog.getByRole("link", { name: /Otwórz dokument/ });
-  await expect(documentLink).toHaveAttribute("href", /waran-reference/);
+  // The dialog shows a WebP sized for the screen and links to the original.
+  await expect(documentLink).toHaveAttribute(
+    "href",
+    /waran-reference-.{8}\.jpg$/
+  );
+  await expect(documentLink.getByRole("img")).toHaveAttribute(
+    "src",
+    /waran-reference-.{8}\.webp$/
+  );
   await expect(documentLink).toHaveAttribute("target", "_blank");
   await expect(dialog).toHaveText("");
   await page.setViewportSize({ width: 320, height: 480 });
@@ -358,7 +366,7 @@ test("keeps the close button on the top right corner of each frame", async ({
   // The letter holds its frame while the scan loads, so the button stays put.
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/references");
-  const scan = await holdRequests(page, /waran-reference[^/]*\.jpg$/);
+  const scan = await holdRequests(page, /waran-reference[^/]*\.webp$/);
   await page.getByRole("button", { name: /Waran Regały/ }).click();
   await scan.requested;
   await expect(dialog.getByRole("status")).toBeVisible();
@@ -381,7 +389,7 @@ test("loads reference scans on demand and respects reduced motion", async ({
   page.on("request", (request) => {
     if (
       request.url().includes("-reference") &&
-      request.url().endsWith(".jpg")
+      /\.(?:webp|jpg)$/.test(request.url())
     ) {
       scans.push(request.url());
     }
@@ -914,12 +922,13 @@ test("allows a failed reference scan to be retried without leaving the dialog", 
   await page.goto("/references");
   const dialog = page.getByRole("dialog");
   await page.route(
-    /-reference[^/]*\.jpg$/,
+    /-reference[^/]*\.(?:webp|jpg)$/,
     async (route) => {
       await expect(dialog.getByRole("status")).toHaveText("Ładowanie skanu…");
       await route.abort();
     },
-    { times: 2 }
+    // The WebP and then the original fail, on the first visit and one retry.
+    { times: 4 }
   );
   const card = page.getByRole("button", { name: /Waran Regały/ });
   await card.click();
@@ -1030,7 +1039,7 @@ test("brings references in from above once the scan is ready", async ({
   expect(delays[1]).toBeGreaterThan(delays[0] ?? 0);
 
   const dialog = page.getByRole("dialog");
-  await page.route(/waran-reference.*\.jpg$/, async (route) => {
+  await page.route(/waran-reference.*\.webp$/, async (route) => {
     await expect(dialog.getByRole("status")).toBeVisible();
     await expect(dialog.getByRole("link")).toHaveCount(0);
     await route.continue();

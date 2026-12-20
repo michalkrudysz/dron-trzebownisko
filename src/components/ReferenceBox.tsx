@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import type { Reference } from "../../data/references";
 import { useLanguage } from "../store/language/languageContext";
+import { scanImage } from "../utils/scanSources";
 import { typeset } from "../utils/typography";
 import Dialog from "./Dialog";
 import MediaError from "./MediaError";
@@ -94,14 +95,19 @@ export default function ReferenceBox({
                 }
               >
                 <img
-                  src={referenceImage}
+                  src={scanImage(referenceImage)}
                   alt={
                     polish
                       ? `Skan referencji · ${companyName}`
                       : `Reference letter · ${companyName}`
                   }
                   onLoad={() => setScan("ready")}
-                  onError={() => setScan("failed")}
+                  onError={({ currentTarget }) => {
+                    // Fall back to the original scan before giving up.
+                    if (currentTarget.getAttribute("src") !== referenceImage)
+                      currentTarget.src = referenceImage;
+                    else setScan("failed");
+                  }}
                 />
               </a>
               {scan === "loading" && (
