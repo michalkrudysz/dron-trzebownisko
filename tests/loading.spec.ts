@@ -29,14 +29,21 @@ async function expectReady(page: Page) {
   await expect(page.getByRole("main")).toBeVisible();
   const status = await page.locator("#root").evaluate((root) => ({
     fonts: document.fonts.status,
+    // Lazy photos below the first screen and hidden preloads may still load.
     missing: Array.from(root.querySelectorAll("img"))
+      .filter(
+        (img) =>
+          !img.closest("[hidden]") &&
+          (img.loading !== "lazy" ||
+            img.getBoundingClientRect().top < innerHeight)
+      )
       .filter((img) => !img.complete || !img.naturalWidth)
       .map((img) => img.src),
   }));
   expect(status).toEqual({ fonts: "loaded", missing: [] });
 }
 
-test("shows the loader before startup and waits for fonts and offscreen photos", async ({
+test("shows the loader before startup and waits for fonts but not lazy photos", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -50,14 +57,9 @@ test("shows the loader before startup and waits for fonts and offscreen photos",
   await expect(page.getByText("Ładowanie…")).toBeVisible();
   expect(await footerGlow(page)).toBe("0.225");
   script.release();
-  await Promise.all([font.requested, last.requested]);
+  await font.requested;
   await expectLoading(page);
-  last.release();
-  await expect(page.locator("main ul li img").last()).toHaveJSProperty(
-    "naturalWidth",
-    512
-  );
-  await expectLoading(page);
+  // The page appears while the last grid photo is still on its way.
   font.release();
   await expectReady(page);
   expect(
@@ -71,6 +73,12 @@ test("shows the loader before startup and waits for fonts and offscreen photos",
     )
   ).toBe(true);
   await expect(page.locator("main ul li button img")).toHaveCount(50);
+  const lastPhoto = page.locator("main ul li img").last();
+  await expect(lastPhoto).toHaveAttribute("loading", "lazy");
+  await lastPhoto.scrollIntoViewIfNeeded();
+  await last.requested;
+  last.release();
+  await expect(lastPhoto).toHaveJSProperty("naturalWidth", 512);
   expect(originals).toEqual([]);
 });
 
@@ -120,8 +128,8 @@ test("respects saved English before the application script arrives", async ({
 });
 
 test("waits for the original if a thumbnail fails", async ({ page }) => {
-  const fallback = await holdRequests(page, /zakrzowek-2019-2-.*\.png$/);
-  await page.route(/zakrzowek-2019-2-.*\.webp$/, (route) => route.abort());
+  const fallback = await holdRequests(page, /cyprus-2019-2-.*\.png$/);
+  await page.route(/cyprus-2019-2-.*\.webp$/, (route) => route.abort());
   await page.goto("/portfolio", { waitUntil: "domcontentloaded" });
   await fallback.requested;
   await expectLoading(page);
@@ -129,22 +137,29 @@ test("waits for the original if a thumbnail fails", async ({ page }) => {
   await expectReady(page);
 });
 
-test("keeps the quiz clock stopped during a delayed fifth image", async ({
+test("keeps the quiz clock stopped during a delayed first image", async ({
   page,
 }) => {
   await page.clock.install();
   await page.setViewportSize({ width: 390, height: 844 });
-  const fifth = await holdRequests(page, /airport-2018-4-.*\.webp$/);
+  const first = await holdRequests(page, /airport-2018-3-.*\.webp$/);
+  const fifth: string[] = [];
+  page.on("request", (request) => {
+    if (request.url().includes('airport-2018-4-')) fifth.push(request.url());
+  });
   await page.goto("/quiz", { waitUntil: "domcontentloaded" });
-  await fifth.requested;
+  await first.requested;
   await expectLoading(page);
   await page.clock.fastForward(14000);
   await expectLoading(page);
   await expect(page.locator("progress")).toHaveAttribute("value", "10000");
-  fifth.release();
+  // The later photos wait until the first question is on screen.
+  expect(fifth).toEqual([]);
+  first.release();
   await expectReady(page);
   await expect(page.getByRole("status")).toHaveText("Pytanie 1 / 5");
   await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
+  await expect.poll(() => fifth.length).toBeGreaterThan(0);
   await page.clock.runFor(1000);
   await expect(page.getByRole("progressbar")).toHaveAttribute("value", "9000");
 });
@@ -163,7 +178,7 @@ test("replaces a pending route on Back and does not reveal stale content", async
   expect(await footerGlow(page)).toBe("1");
   await expect(page.getByRole("main")).toBeFocused();
   await expect(page.getByRole("heading", { name: /Cześć!/ })).toBeVisible();
-  const image = await holdRequests(page, /zakrzowek-2019-2-.*\.webp$/);
+  const image = await holdRequests(page, /cyprus-2019-2-.*\.webp$/);
   chunk.release();
   await page.goForward();
   await image.requested;
@@ -202,15 +217,15 @@ test("recovers a missing route module without a reload loop", async ({
 });
 
 test("shows a retry action when both image versions fail", async ({ page }) => {
-  const image = /airport-2018-4-.*\.(?:webp|png)$/;
+  const image = /cyprus-2019-2-.*\.(?:webp|png)$/;
   await page.route(image, (route) => route.abort());
-  await page.goto("/discover");
+  await page.goto("/portfolio");
   await expect(
     page.getByRole("heading", { name: "Nie udało się wczytać strony" })
   ).toBeFocused();
   await page.unroute(image);
   await page.getByRole("button", { name: "Spróbuj ponownie" }).click();
-  await expect(page.getByRole("combobox")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Portfolio");
   await expectReady(page);
 });
 
@@ -236,20 +251,20 @@ test("waits for the currently selected responsive image after rotation", async (
   const portrait = { width: 390, height: 844 },
     landscape = { width: 844, height: 390 };
   await page.setViewportSize(portrait);
-  const last = await holdRequests(page, /zakrzowek-2019-2-.*\.webp$/);
+  // A held film poster keeps the loader up while the window turns.
+  const poster = await holdRequests(
+    page,
+    /marzena-i-szczepan-photo-.*\.webp$/
+  );
   const originals = watchOriginals(page);
   await page.goto("/portfolio", { waitUntil: "domcontentloaded" });
-  await last.requested;
+  await poster.requested;
   const featured = page.locator("main img[sizes]").first();
-  const thumbnail = await page
-    .locator("main ul li button img")
-    .first()
-    .evaluate(async (img) => {
-      if (!(img instanceof HTMLImageElement))
-        throw new Error("Missing thumbnail");
-      await img.decode();
-      return img.currentSrc;
-    });
+  const thumbnail = await featured.evaluate((img) => {
+    if (!(img instanceof HTMLImageElement)) throw new Error("Missing photo");
+    const [first = ""] = img.srcset.split(" ");
+    return new URL(first, location.href).href;
+  });
   for (const viewport of [landscape, portrait, landscape]) {
     await page.setViewportSize(viewport);
     await page.evaluate(async () => {
@@ -260,15 +275,25 @@ test("waits for the currently selected responsive image after rotation", async (
     await expect(featured).toHaveJSProperty("currentSrc", thumbnail);
   }
 
-  const larger = await holdRequests(page, /cyprus-2019-2-.*\.webp$/);
+  // Let the small preview finish so the next request is the larger one.
+  await expect
+    .poll(() =>
+      featured.evaluate(
+        (img) =>
+          img instanceof HTMLImageElement && img.complete && img.naturalWidth > 0
+      )
+    )
+    .toBe(true);
+  // The lazy grid may fetch the same small preview, so hold only larger ones.
+  const small = thumbnail.slice(thumbnail.lastIndexOf("/") + 1);
+  const larger = await holdRequests(
+    page,
+    new RegExp(`/(?!${small.replace(".", "\\.")}$)cyprus-2019-2-[^/]*\\.webp$`)
+  );
   await page.setViewportSize({ width: 1280, height: 720 });
   const selected = (await larger.requested).url();
   expect(selected).not.toBe(thumbnail);
-  last.release();
-  await expect(page.locator("main ul li button img").last()).toHaveJSProperty(
-    "naturalWidth",
-    512
-  );
+  poster.release();
   await expectLoading(page);
   larger.release();
   await expectReady(page);
@@ -396,7 +421,7 @@ test("waits to offer a reload even when motion is reduced", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  const photo = await holdRequests(page, /zakrzowek-2019-2-.*\.webp$/);
+  const photo = await holdRequests(page, /cyprus-2019-2-.*\.webp$/);
   await page.goto("/portfolio", { waitUntil: "domcontentloaded" });
   await photo.requested;
   const reload = page.locator("#loading a");

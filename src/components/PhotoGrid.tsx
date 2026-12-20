@@ -10,6 +10,7 @@ type PhotoButtonProps = {
   gallery: readonly Photo[];
   onClose?: (index: number) => void;
   previewWidth?: number;
+  lazy?: boolean;
 };
 
 export function PhotoButton({
@@ -17,6 +18,7 @@ export function PhotoButton({
   gallery,
   onClose,
   previewWidth,
+  lazy = false,
 }: PhotoButtonProps) {
   const { language } = useLanguage();
   const image = useRef<HTMLImageElement>(null);
@@ -49,6 +51,7 @@ export function PhotoButton({
           }
           alt={photo.alt[language]}
           decoding="async"
+          loading={lazy ? "lazy" : undefined}
           {...previewImage(
             photo.src,
             previewWidth ? `${previewWidth}px` : undefined
@@ -80,7 +83,7 @@ export default function PhotoGrid({
     <ul className={classes.grid}>
       {photos.map((photo) => (
         <li key={photo.src}>
-          <PhotoButton photo={photo} gallery={gallery} />
+          <PhotoButton photo={photo} gallery={gallery} lazy />
         </li>
       ))}
     </ul>

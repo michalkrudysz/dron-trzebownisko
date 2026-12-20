@@ -17,8 +17,18 @@ async function decodedSource(image: HTMLImageElement) {
   }
 }
 
+// The first view waits for the photos it shows. Lazy photos further down
+// and hidden preloads arrive on their own.
+function shownFirst(image: HTMLImageElement) {
+  if (image.closest("[hidden]")) return false;
+  return (
+    image.loading !== "lazy" ||
+    image.getBoundingClientRect().top < window.innerHeight
+  );
+}
+
 export async function pageAssetsReady(root: HTMLElement) {
-  const images = Array.from(root.querySelectorAll("img"));
+  const images = Array.from(root.querySelectorAll("img")).filter(shownFirst);
   let decoded: (string | null)[];
   do {
     await nextFrame();
