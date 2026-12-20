@@ -46,6 +46,8 @@ The [home carousel](../src/pages/HomePage.tsx) rotates through eight client quot
 
 On the [references page](../src/pages/References.tsx), the author’s note stays in view on wide, tall screens. Phones initially show three lines. The [viewfinder](../src/utils/useRowTarget.ts) follows the pointer, keyboard focus or touch scrolling. Selecting a letter opens its scan. In the [quiz](../src/pages/Quiz.tsx), each question has a ten-second countdown. Opening the mobile menu pauses it until the question is visible again.
 
+A [dialog](../src/components/Dialog.tsx) keeps its close button on the top right corner of the photo, film or letter. The [film player](../src/components/VideoModal.tsx) takes the proportions of its film. In full screen, the controls lie over the film and fade after three seconds without input. Escape leaves full screen before it closes the film, and F switches the mode. An iPhone opens the film in the system player.
+
 ## TypeScript conventions
 
 `npm run typecheck` uses the [TypeScript 7.1 compiler](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/) through the `@typescript/native` npm alias. The `typescript` alias exposes the TypeScript 6 API to [typescript-eslint](https://typescript-eslint.io/users/dependency-versions/). This follows [Microsoft’s side-by-side setup](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-6-0).
@@ -118,6 +120,8 @@ Strona korzysta z React 18, React Router 7 i Vite 8. [Skrypt ekranu ładowania
 [Karuzela na stronie głównej](../src/pages/HomePage.tsx) co pięć sekund pokazuje kolejną z ośmiu opinii. Domyślnie widać trzy karty. Gdy kontener jest szerszy niż 61 rem, a okno ma co najmniej 48 rem wysokości, widać też czwartą kartę. Wraca ona z dołu na górę i ustępuje miejsca kolejnemu cytatowi. Najechanie kursorem na karty lub wybranie karty klawiszem Tab wstrzymuje obrót. Za otwartym listem opinie zmieniają się bez animacji. Włączenie w systemie ograniczenia ruchu wyłącza automatyczną zmianę opinii.
 
 Na [stronie referencji](../src/pages/References.tsx) wstęp pozostaje widoczny na dużych ekranach. Na telefonie widać początkowo trzy wiersze. [Ramka celownika](../src/utils/useRowTarget.ts) podąża za kursorem, wyborem z klawiatury lub przewijaniem palcem. Wybranie pozycji otwiera skan listu. W [quizie](../src/pages/Quiz.tsx) na odpowiedź na każde pytanie jest dziesięć sekund. Otwarcie mobilnego menu zatrzymuje zegar do czasu powrotu do pytania.
+
+[Okno](../src/components/Dialog.tsx) trzyma przycisk zamknięcia przy prawym górnym rogu zdjęcia, filmu lub listu. [Odtwarzacz](../src/components/VideoModal.tsx) przyjmuje proporcje filmu. W trybie pełnoekranowym sterowanie leży na filmie i znika po trzech sekundach bez ruchu. Klawisz Esc najpierw zamyka pełny ekran, a dopiero potem film. Klawisz F przełącza tryb. Na iPhonie film otwiera się w odtwarzaczu systemowym.
 
 ### Konwencje w TypeScripcie
 

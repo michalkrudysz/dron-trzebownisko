@@ -187,6 +187,85 @@ test("plays, pauses, seeks and resumes a production", async ({ page }) => {
   await expect(modal).toBeEmpty();
 });
 
+test("shows a film full screen and leaves full screen before closing it", async ({
+  page,
+}) => {
+  await page.clock.install();
+  await page.goto("/portfolio");
+  test.skip(
+    !(await page.evaluate(() => document.fullscreenEnabled)),
+    "This engine has no full screen."
+  );
+  await page.getByRole("button", { name: "Odtwórz Film korporacyjny" }).click();
+  const dialog = page.getByRole("dialog");
+  const video = dialog.locator("video");
+  const slider = dialog.getByRole("slider");
+  const controls = slider.locator("xpath=../..");
+  const enter = dialog.getByRole("button", { name: "Pełny ekran" });
+  const leave = dialog.getByRole("button", { name: "Wyjdź z pełnego ekranu" });
+  const fullScreen = () =>
+    page.evaluate(
+      () =>
+        document.fullscreenElement?.contains(document.querySelector("video")) ??
+        false
+    );
+  await expect(video).toHaveJSProperty("paused", false);
+  await expect(dialog.getByRole("status")).toHaveCount(0);
+
+  // The film covers the screen and keeps its own controls within reach.
+  await enter.click();
+  await expect.poll(fullScreen).toBe(true);
+  await expect(leave).toBeFocused();
+  const screen = await page.evaluate(() => ({
+    x: 0,
+    y: 0,
+    width: innerWidth,
+    height: innerHeight,
+  }));
+  expect(await video.boundingBox()).toEqual(screen);
+  for (const control of [
+    slider,
+    dialog.getByRole("button", { name: "Pauza" }),
+    leave,
+  ]) {
+    await expect(control).toBeInViewport({ ratio: 1 });
+  }
+
+  // Three quiet seconds send the controls away.
+  await page.mouse.move(700, 300);
+  await expect(controls).toHaveCSS("opacity", "1");
+  await page.clock.runFor(3100);
+  await expect(controls).toHaveCSS("opacity", "0");
+
+  // A finger on the resting screen only brings them back. The film plays on.
+  await video.evaluate((film) => {
+    film.dispatchEvent(
+      new PointerEvent("pointerdown", { bubbles: true, pointerType: "touch" })
+    );
+    if (film instanceof HTMLElement) film.click();
+  });
+  await expect(controls).toHaveCSS("opacity", "1");
+  await expect(video).toHaveJSProperty("paused", false);
+
+  // So does a move of the mouse.
+  await page.clock.runFor(3100);
+  await expect(controls).toHaveCSS("opacity", "0");
+  await page.mouse.move(720, 320);
+  await expect(controls).toHaveCSS("opacity", "1");
+
+  // Escape leaves full screen and keeps the film open. F toggles it too.
+  await page.keyboard.press("Escape");
+  await expect.poll(fullScreen).toBe(false);
+  await expect(enter).toBeVisible();
+  await expect(video).toHaveJSProperty("paused", false);
+  await page.keyboard.press("f");
+  await expect.poll(fullScreen).toBe(true);
+  await leave.click();
+  await expect.poll(fullScreen).toBe(false);
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+});
+
 test("scores correct, incorrect and timed-out answers and restarts the quiz", async ({
   page,
 }) => {

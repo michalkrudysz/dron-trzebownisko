@@ -5,8 +5,10 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type KeyboardEvent,
 } from "react";
 import { useLanguage } from "../store/language/languageContext";
+import { useFullscreen } from "../utils/useFullscreen";
 import type { Video } from "../../data/portfolioContent";
 import Dialog from "./Dialog";
 import MediaError from "./MediaError";
@@ -42,8 +44,11 @@ export default function VideoModal({
 }: VideoModalProps) {
   const { language } = useLanguage();
   const polish = language === "PL";
+  const shell = useRef<HTMLDivElement>(null);
+  const bar = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const playButton = useRef<HTMLButtonElement>(null);
+  const fullscreen = useFullscreen(shell, video);
   const title = clip.title[language];
   const [playback, setPlayback] = useState<Playback>("loading");
   const playing = playback === "playing" || playback === "buffering";
@@ -75,6 +80,55 @@ export default function VideoModal({
     };
   }, [failed]);
 
+  // In full screen the controls step aside once the film has played for three
+  // seconds without a move, a touch or a key. A mouse resting on them keeps
+  // them in view.
+  const immersed = fullscreen.active && playback === "playing";
+  useEffect(() => {
+    const frame = shell.current;
+    const buttons = bar.current;
+    if (!immersed || !frame || !buttons) return;
+    let timer = 0;
+    let resting = false;
+    let revealed = 0;
+    const rest = () => frame.toggleAttribute("data-idle", !resting);
+    const wait = () => {
+      frame.removeAttribute("data-idle");
+      clearTimeout(timer);
+      timer = window.setTimeout(rest, 3000);
+    };
+    const wake = (event: Event) => {
+      if (event instanceof PointerEvent) {
+        const mouse = event.pointerType === "mouse";
+        resting =
+          mouse &&
+          event.target instanceof Node &&
+          buttons.contains(event.target);
+        if (!mouse && event.type === "pointerdown" && frame.dataset.idle === "")
+          revealed = event.timeStamp;
+      }
+      wait();
+    };
+    // A finger on the resting screen only brings the controls back. Its tap
+    // does not reach the film or a control that was out of sight.
+    const reveal = (event: Event) => {
+      if (event.timeStamp - revealed > 700) return;
+      revealed = 0;
+      event.stopPropagation();
+      event.preventDefault();
+    };
+    const signs = ["pointermove", "pointerdown", "keydown"];
+    for (const sign of signs) frame.addEventListener(sign, wake);
+    frame.addEventListener("click", reveal, true);
+    wait();
+    return () => {
+      clearTimeout(timer);
+      frame.removeAttribute("data-idle");
+      for (const sign of signs) frame.removeEventListener(sign, wake);
+      frame.removeEventListener("click", reveal, true);
+    };
+  }, [immersed]);
+
   function togglePlayback() {
     const player = video.current;
     if (!player) return;
@@ -97,6 +151,13 @@ export default function VideoModal({
     if (video.current) seek(video.current.currentTime + seconds);
   }
 
+  function onKeyDown(event: KeyboardEvent<HTMLDialogElement>) {
+    if (event.key !== "f" && event.key !== "F") return;
+    if (event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
+    event.preventDefault();
+    fullscreen.toggle();
+  }
+
   const playLabel = playing
     ? polish
       ? "Pauza"
@@ -104,11 +165,23 @@ export default function VideoModal({
     : polish
       ? "Odtwórz"
       : "Play";
+  const fullscreenLabel = fullscreen.active
+    ? polish
+      ? "Wyjdź z pełnego ekranu"
+      : "Exit full screen"
+    : polish
+      ? "Pełny ekran"
+      : "Full screen";
   const proportions: PlayerStyle = { "--ratio": clip.aspectRatio };
   const progress: TimelineStyle = { "--played": duration ? time / duration : 0 };
 
   return (
-    <Dialog mount="video-modal" label={title} onDismiss={onDismiss}>
+    <Dialog
+      mount="video-modal"
+      label={title}
+      onDismiss={onDismiss}
+      onKeyDown={onKeyDown}
+    >
       {failed ? (
         <MediaError
           message={
@@ -123,7 +196,7 @@ export default function VideoModal({
           }}
         />
       ) : (
-        <div className={classes.player} style={proportions}>
+        <div ref={shell} className={classes.player} style={proportions}>
           <div className={classes.frame}>
             <video
               aria-label={title}
@@ -155,7 +228,7 @@ export default function VideoModal({
               </span>
             )}
           </div>
-          <div className={classes.controls}>
+          <div ref={bar} className={classes.controls}>
             <div className={classes.buttons}>
               <button
                 type="button"
@@ -198,6 +271,20 @@ export default function VideoModal({
               />
               <span>{formatTime(duration)}</span>
             </div>
+            {fullscreen.available && (
+              <button
+                type="button"
+                className={classes.fullscreen}
+                aria-label={fullscreenLabel}
+                aria-keyshortcuts="F"
+                onClick={(event) => {
+                  event.currentTarget.focus({ preventScroll: true });
+                  fullscreen.toggle();
+                }}
+              >
+                <span />
+              </button>
+            )}
           </div>
         </div>
       )}

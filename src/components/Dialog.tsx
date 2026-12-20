@@ -46,8 +46,11 @@ export default function Dialog({
       aria-label={label}
       onKeyDown={onKeyDown}
       onCancel={(event) => {
+        // Escape leaves full screen first and closes the dialog the next time.
+        const leaving = event.cancelable && Boolean(document.fullscreenElement);
         event.preventDefault();
-        onDismiss();
+        if (leaving) void document.exitFullscreen().catch(() => undefined);
+        else onDismiss();
       }}
       onClick={(event) => {
         if (event.target === event.currentTarget) onDismiss();
