@@ -1,6 +1,7 @@
 // A round control for the dialogs. The button keeps --control-size for the
 // finger while its ring is drawn smaller, which leaves air around it.
-// $glyph is the width of the icon file as a share of the ring.
+// $glyph is the width of the icon file as a share of the ring. A control can
+// repaint its ring with --control-line, --control-fill and --control-lit.
 @mixin ring($glyph: 0.6) {
   display: grid;
   place-items: center;
@@ -20,26 +21,25 @@
     content: "";
     width: var(--control-ring);
     height: var(--control-ring);
-    border: 1px solid var(--blue);
+    border: 1px solid var(--control-line, var(--blue));
     border-radius: 50%;
-    background: var(--panel);
+    background: var(--control-fill, var(--panel));
     transition: background-color 180ms ease;
   }
 
   img {
-    display: block;
     width: calc(var(--control-ring) * #{$glyph});
     filter: brightness(0) invert(1);
   }
 
   &:is(:focus-visible, :active)::before {
-    background: var(--blue);
+    background: var(--control-lit, var(--blue));
   }
 
   // A tap leaves no highlight behind on screens without a pointer.
   @media (hover: hover) {
     &:hover::before {
-      background: var(--blue);
+      background: var(--control-lit, var(--blue));
     }
   }
 }

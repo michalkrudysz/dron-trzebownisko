@@ -62,26 +62,38 @@ export default function ReferenceBox({
             setScan("closed");
           }}
         >
-          <div className={classes.sheet} data-state={scan}>
-            <a
-              hidden={scan !== "ready"}
-              ref={(link) => {
-                if (link && scan === "ready" && focusAfterRetry.current) {
-                  focusAfterRetry.current = false;
-                  link.focus();
-                }
-              }}
-              className={classes.document}
-              href={referenceImage}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={
+          {scan === "failed" ? (
+            <MediaError
+              message={
                 polish
-                  ? "Otwórz dokument w nowej karcie"
-                  : "Open document in a new tab"
+                  ? "Nie udało się wczytać skanu."
+                  : "The scan could not be loaded."
               }
-            >
-              {scan !== "failed" && (
+              onRetry={() => {
+                focusAfterRetry.current = true;
+                setScan("loading");
+              }}
+            />
+          ) : (
+            <div className={classes.sheet}>
+              <a
+                hidden={scan !== "ready"}
+                ref={(link) => {
+                  if (link && scan === "ready" && focusAfterRetry.current) {
+                    focusAfterRetry.current = false;
+                    link.focus();
+                  }
+                }}
+                className={classes.document}
+                href={referenceImage}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={
+                  polish
+                    ? "Otwórz dokument w nowej karcie"
+                    : "Open document in a new tab"
+                }
+              >
                 <img
                   src={referenceImage}
                   alt={
@@ -92,27 +104,14 @@ export default function ReferenceBox({
                   onLoad={() => setScan("ready")}
                   onError={() => setScan("failed")}
                 />
+              </a>
+              {scan === "loading" && (
+                <p role="status" className={classes.loading}>
+                  {polish ? "Ładowanie skanu…" : "Loading scan…"}
+                </p>
               )}
-            </a>
-            {scan === "loading" && (
-              <p role="status" className={classes.loading}>
-                {polish ? "Ładowanie skanu…" : "Loading scan…"}
-              </p>
-            )}
-            {scan === "failed" && (
-              <MediaError
-                message={
-                  polish
-                    ? "Nie udało się wczytać skanu."
-                    : "The scan could not be loaded."
-                }
-                onRetry={() => {
-                  focusAfterRetry.current = true;
-                  setScan("loading");
-                }}
-              />
-            )}
-          </div>
+            </div>
+          )}
         </Dialog>
       )}
     </>

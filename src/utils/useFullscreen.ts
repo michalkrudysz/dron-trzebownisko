@@ -1,4 +1,4 @@
-import { useState, useSyncExternalStore, type RefObject } from "react";
+import { useSyncExternalStore, type RefObject } from "react";
 
 type SystemPlayer = HTMLVideoElement & { webkitEnterFullscreen: () => void };
 
@@ -12,29 +12,35 @@ function subscribe(update: () => void) {
   return () => document.removeEventListener("fullscreenchange", update);
 }
 
+// Older iPhones leave fullscreenElement undefined instead of null.
+function isActive() {
+  return Boolean(document.fullscreenElement);
+}
+
 function ignore() {
   return undefined;
+}
+
+// Leaves full screen and tells whether there was one to leave.
+export function leaveFullscreen() {
+  if (!isActive()) return false;
+  void document.exitFullscreen().catch(ignore);
+  return true;
 }
 
 export function useFullscreen(
   frame: RefObject<HTMLElement>,
   video: RefObject<HTMLVideoElement>
 ) {
-  // Older iPhones leave fullscreenElement undefined instead of null.
-  const active = useSyncExternalStore(subscribe, () =>
-    Boolean(document.fullscreenElement)
-  );
-  const [available] = useState(
-    () =>
-      document.fullscreenEnabled ||
-      "webkitEnterFullscreen" in HTMLVideoElement.prototype
-  );
+  const active = useSyncExternalStore(subscribe, isActive);
+  const available =
+    document.fullscreenEnabled ||
+    "webkitEnterFullscreen" in HTMLVideoElement.prototype;
 
   function toggle() {
+    if (leaveFullscreen()) return;
     const film = video.current;
-    if (document.fullscreenElement) {
-      void document.exitFullscreen().catch(ignore);
-    } else if (document.fullscreenEnabled) {
+    if (document.fullscreenEnabled) {
       void frame.current?.requestFullscreen().catch(ignore);
     } else if (film && hasSystemPlayer(film)) {
       try {

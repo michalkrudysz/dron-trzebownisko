@@ -1,18 +1,20 @@
 @use "../control";
 @use "../reticle";
 
+// The controls need this much room to stay on one line.
+$one-row: 30rem;
+
 .player {
   --pad: clamp(6px, 1.5dvh, 12px);
   --bar: calc(var(--control-size) + 2 * var(--pad));
   display: flex;
   flex-direction: column;
   container-type: inline-size;
-  // As wide as the film can be shown whole above its controls, which need
-  // 30rem to stay on one line.
+  // As wide as the film can be shown whole above one line of controls.
   width: min(
     var(--available-width),
     74rem,
-    max(30rem, calc((var(--available) - var(--bar)) * var(--ratio)))
+    max(#{$one-row}, calc((var(--available) - var(--bar)) * var(--ratio)))
   );
   max-height: var(--available);
   background: #000;
@@ -71,42 +73,28 @@
   align-items: center;
   padding: var(--pad) var(--edge);
   background: var(--panel);
+
+  button {
+    @include control.ring(0.72);
+  }
 }
 
 .buttons {
   grid-area: buttons;
   display: flex;
-  justify-self: center;
   align-items: center;
   gap: clamp(2px, 1.5cqi, 8px);
 
-  button {
-    @include control.ring(0.72);
-  }
-
-  // Playing is the one action that keeps a solid blue button.
+  // Playing is the one action that keeps a solid blue button, as large as
+  // its tap area.
   .play {
-    outline-offset: 3px;
-
-    &::before {
-      width: var(--control-size);
-      height: var(--control-size);
-      border-color: transparent;
-      background: var(--blue);
-    }
+    --control-ring: var(--control-size);
+    --control-line: transparent;
+    --control-fill: var(--blue);
+    --control-lit: #145ab5;
 
     img {
-      width: calc(var(--control-size) * 0.5);
-    }
-
-    &:is(:focus-visible, :active)::before {
-      background: #145ab5;
-    }
-
-    @media (hover: hover) {
-      &:hover::before {
-        background: #145ab5;
-      }
+      width: calc(var(--control-ring) * 0.5);
     }
   }
 }
@@ -129,6 +117,7 @@
   input {
     --thumb: clamp(14px, 0.875rem, 20px);
     --track: 3px;
+    --halo: 0 0 0 3px var(--panel), 0 0 0 6px #9ccdff;
     flex: 1;
     min-width: 0;
     height: var(--control-size);
@@ -142,15 +131,11 @@
     }
 
     &:focus-visible::-webkit-slider-thumb {
-      box-shadow:
-        0 0 0 3px var(--panel),
-        0 0 0 6px #9ccdff;
+      box-shadow: var(--halo);
     }
 
     &:focus-visible::-moz-range-thumb {
-      box-shadow:
-        0 0 0 3px var(--panel),
-        0 0 0 6px #9ccdff;
+      box-shadow: var(--halo);
     }
 
     &::-webkit-slider-runnable-track {
@@ -197,7 +182,6 @@
 
 // Four corners of a frame open the full screen. There they turn inward.
 .fullscreen {
-  @include control.ring;
   grid-area: side;
   justify-self: end;
 
@@ -208,12 +192,11 @@
     --line: 2px;
     width: var(--side);
     height: var(--side);
-    @include reticle.corners(var(--arm));
-    border: var(--line) solid #fff;
+    @include reticle.corners(var(--arm), var(--line) solid #fff);
   }
 }
 
-@container (width >= 30rem) {
+@container (width >= #{$one-row}) {
   .controls {
     grid-template-columns: auto minmax(0, 1fr) auto;
     grid-template-areas: "buttons timeline side";
@@ -224,14 +207,11 @@
 // In full screen the film takes the whole screen and the controls lie over
 // its lower edge.
 .player:fullscreen {
-  width: 100%;
-  max-height: none;
   border-radius: 0;
   overflow: hidden;
 
   .frame {
     flex: 1 1 0;
-    min-height: 0;
   }
 
   .controls {
@@ -271,8 +251,6 @@
 
   // Once the film plays undisturbed, the controls and the pointer step aside.
   &[data-idle] {
-    cursor: none;
-
     video {
       cursor: none;
     }

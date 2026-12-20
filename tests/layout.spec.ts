@@ -7,6 +7,14 @@ async function bounds(locator: Locator) {
   return box;
 }
 
+// The ring drawn inside a round control, which is smaller than its tap area.
+function ring(control: Locator) {
+  return control.evaluate((element) => {
+    const style = getComputedStyle(element, "::before");
+    return { width: parseFloat(style.width), fill: style.backgroundColor };
+  });
+}
+
 async function expectNoOverflow(page: Page) {
   const overflow = await page.evaluate(() => {
     const { scrollWidth, clientWidth } = document.documentElement;
@@ -328,13 +336,13 @@ test("keeps the close button on the top right corner of each frame", async ({
   async function expectOnCorner(frame: Locator) {
     for (const [width, height] of sizes) {
       await page.setViewportSize({ width, height });
-      const button = await bounds(close);
-      const box = await bounds(frame);
-      const ring = await close.evaluate((element) =>
-        parseFloat(getComputedStyle(element, "::before").width)
-      );
-      expect(ring).toBeLessThan(button.width);
-      const edge = button.x + button.width - (button.width - ring) / 2;
+      const [button, box, drawn] = await Promise.all([
+        bounds(close),
+        bounds(frame),
+        ring(close),
+      ]);
+      expect(drawn.width).toBeLessThan(button.width);
+      const edge = button.x + button.width - (button.width - drawn.width) / 2;
       expect(Math.abs(edge - (box.x + box.width))).toBeLessThanOrEqual(1);
       const lift = box.y - (button.y + button.height);
       expect(lift).toBeGreaterThanOrEqual(0);
@@ -775,18 +783,14 @@ test("shapes the player to its film and keeps the controls on one row", async ({
     const middle = slider.y + slider.height / 2;
     const play = dialog.getByRole("button", { name: /^(Pauza|Odtwórz)$/ });
     const back = dialog.getByRole("button", { name: "Cofnij o 10 sekund" });
-    const ring = (button: Locator) =>
-      button.evaluate((element) => {
-        const style = getComputedStyle(element, "::before");
-        return { width: parseFloat(style.width), fill: style.backgroundColor };
-      });
     for (const button of [back, play]) {
       const box = await bounds(button);
       expect(Math.abs(box.y + box.height / 2 - middle)).toBeLessThanOrEqual(1);
       expect(box.width).toBeGreaterThanOrEqual(44);
     }
-    expect((await ring(back)).width).toBeLessThan((await ring(play)).width);
-    expect((await ring(back)).fill).not.toBe((await ring(play)).fill);
+    const [quiet, solid] = await Promise.all([ring(back), ring(play)]);
+    expect(quiet.width).toBeLessThan(solid.width);
+    expect(quiet.fill).not.toBe(solid.fill);
     await page.keyboard.press("Escape");
   }
 });

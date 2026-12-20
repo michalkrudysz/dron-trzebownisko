@@ -190,6 +190,8 @@ test("plays, pauses, seeks and resumes a production", async ({ page }) => {
 test("shows a film full screen and leaves full screen before closing it", async ({
   page,
 }) => {
+  // Without motion the controls change at once instead of fading.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.clock.install();
   await page.goto("/portfolio");
   test.skip(

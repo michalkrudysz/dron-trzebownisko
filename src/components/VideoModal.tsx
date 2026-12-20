@@ -9,6 +9,7 @@ import {
 } from "react";
 import { useLanguage } from "../store/language/languageContext";
 import { useFullscreen } from "../utils/useFullscreen";
+import { useIdle } from "../utils/useIdle";
 import type { Video } from "../../data/portfolioContent";
 import Dialog from "./Dialog";
 import MediaError from "./MediaError";
@@ -80,54 +81,8 @@ export default function VideoModal({
     };
   }, [failed]);
 
-  // In full screen the controls step aside once the film has played for three
-  // seconds without a move, a touch or a key. A mouse resting on them keeps
-  // them in view.
-  const immersed = fullscreen.active && playback === "playing";
-  useEffect(() => {
-    const frame = shell.current;
-    const buttons = bar.current;
-    if (!immersed || !frame || !buttons) return;
-    let timer = 0;
-    let resting = false;
-    let revealed = 0;
-    const rest = () => frame.toggleAttribute("data-idle", !resting);
-    const wait = () => {
-      frame.removeAttribute("data-idle");
-      clearTimeout(timer);
-      timer = window.setTimeout(rest, 3000);
-    };
-    const wake = (event: Event) => {
-      if (event instanceof PointerEvent) {
-        const mouse = event.pointerType === "mouse";
-        resting =
-          mouse &&
-          event.target instanceof Node &&
-          buttons.contains(event.target);
-        if (!mouse && event.type === "pointerdown" && frame.dataset.idle === "")
-          revealed = event.timeStamp;
-      }
-      wait();
-    };
-    // A finger on the resting screen only brings the controls back. Its tap
-    // does not reach the film or a control that was out of sight.
-    const reveal = (event: Event) => {
-      if (event.timeStamp - revealed > 700) return;
-      revealed = 0;
-      event.stopPropagation();
-      event.preventDefault();
-    };
-    const signs = ["pointermove", "pointerdown", "keydown"];
-    for (const sign of signs) frame.addEventListener(sign, wake);
-    frame.addEventListener("click", reveal, true);
-    wait();
-    return () => {
-      clearTimeout(timer);
-      frame.removeAttribute("data-idle");
-      for (const sign of signs) frame.removeEventListener(sign, wake);
-      frame.removeEventListener("click", reveal, true);
-    };
-  }, [immersed]);
+  // In full screen the controls step aside while the film plays undisturbed.
+  useIdle(shell, bar, fullscreen.active && playback === "playing");
 
   function togglePlayback() {
     const player = video.current;

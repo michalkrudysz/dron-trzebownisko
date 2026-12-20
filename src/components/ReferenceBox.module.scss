@@ -96,15 +96,10 @@
 // close button on its corner never moves. The scans are 4816 pixels wide and
 // 6869 to 6891 tall, which leaves a pixel of paper to trim at most.
 .sheet {
+  --letter: 4816 / 6891;
   display: grid;
-  place-items: center;
-  width: min(var(--available-width), calc(var(--available) * 4816 / 6891));
-  aspect-ratio: 4816 / 6891;
-
-  &[data-state="failed"] {
-    width: auto;
-    aspect-ratio: auto;
-  }
+  width: min(var(--available-width), calc(var(--available) * var(--letter)));
+  aspect-ratio: var(--letter);
 }
 
 .document {
@@ -151,11 +146,7 @@
   animation: holdPlace 240ms ease-out 200ms backwards;
 
   &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    @include reticle.corners;
+    @include reticle.frame;
   }
 }
 
@@ -206,12 +197,8 @@
   }
 
   &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
     opacity: var(--reference-lock);
-    pointer-events: none;
-    @include reticle.corners;
+    @include reticle.frame;
   }
 
   // One shared frame travels between the rows where the browser can anchor it.

@@ -6,6 +6,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { getMountElement, type DialogMount } from "../utils/getMountElement";
+import { leaveFullscreen } from "../utils/useFullscreen";
 import { useLanguage } from "../store/language/languageContext";
 import closeIcon from "../assets/close-reference.png";
 import classes from "./Dialog.module.scss";
@@ -46,11 +47,9 @@ export default function Dialog({
       aria-label={label}
       onKeyDown={onKeyDown}
       onCancel={(event) => {
-        // Escape leaves full screen first and closes the dialog the next time.
-        const leaving = event.cancelable && Boolean(document.fullscreenElement);
         event.preventDefault();
-        if (leaving) void document.exitFullscreen().catch(() => undefined);
-        else onDismiss();
+        // Escape leaves full screen first and closes the dialog the next time.
+        if (!(event.cancelable && leaveFullscreen())) onDismiss();
       }}
       onClick={(event) => {
         if (event.target === event.currentTarget) onDismiss();

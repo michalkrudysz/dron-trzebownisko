@@ -1,6 +1,6 @@
 // Draws only the four corners of the box, like a camera focus frame.
-@mixin corners($arm: 0.875rem) {
-  border: 1px solid var(--accent);
+@mixin corners($arm: 0.875rem, $line: 1px solid var(--accent)) {
+  border: $line;
   mask:
     linear-gradient(#000 0 0) top left,
     linear-gradient(#000 0 0) top right,
@@ -8,4 +8,13 @@
     linear-gradient(#000 0 0) bottom right;
   mask-size: $arm $arm;
   mask-repeat: no-repeat;
+}
+
+// Lays that frame over a box, from one of its pseudo-elements.
+@mixin frame {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  @include corners;
 }
